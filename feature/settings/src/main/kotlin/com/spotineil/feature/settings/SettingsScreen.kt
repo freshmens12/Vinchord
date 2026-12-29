@@ -1,5 +1,13 @@
 package com.spotineil.feature.settings
 
+import com.spotineil.core.designsystem.theme.LocalVinchord
+import com.spotineil.core.designsystem.theme.liquidPanel
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.spotineil.core.model.InterfaceTheme
 import com.spotineil.core.designsystem.component.MessageState
 import com.spotineil.core.designsystem.theme.dialogContainer
 import androidx.compose.foundation.background
@@ -386,7 +394,7 @@ fun SettingsRoute(
                     }
                 }
                 item {
-                    CategoryRow(Icons.Rounded.Palette, stringResource(R.string.settings_appearance), stringResource(settings.themeMode.label())) {
+                    CategoryRow(Icons.Rounded.Palette, stringResource(R.string.settings_appearance), settings.interfaceTheme.name + " · " + stringResource(settings.themeMode.label())) {
                         pageName = SettingsPage.Appearance.name
                     }
                 }
@@ -451,8 +459,8 @@ fun SettingsRoute(
             settingItem(R.string.settings_theme) {
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.settings_theme)) },
-                    supportingContent = { Text(stringResource(settings.themeMode.label())) },
-                    modifier = Modifier.clickable { dialog = "theme" },
+                    supportingContent = { Text(settings.interfaceTheme.name + " · " + stringResource(settings.themeMode.label())) },
+                    modifier = Modifier.clickable { dialog = "theme" }.testTag("settings_theme"),
                 )
             }
             settingItem(R.string.settings_background, R.string.settings_background_desc) {
@@ -483,19 +491,21 @@ fun SettingsRoute(
             settingItem(R.string.settings_accent, R.string.settings_theme) {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     Text(stringResource(R.string.settings_accent), style = MaterialTheme.typography.bodyLarge)
-                    LazyRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyRow(Modifier.padding(top = 12.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(AccentColor.entries.toList(), key = { it.name }) { accent ->
                             val selected = accent == settings.accent
+                            val colorName = stringResource(accent.label())
                             Box(
                                 Modifier
                                     .size(40.dp)
                                     .clip(CircleShape)
                                     .background(Color(accent.argb))
                                     .border(if (selected) 3.dp else 0.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
-                                    .clickable { viewModel.setAccent(accent) },
+                                    .selectable(selected, role = Role.RadioButton, onClick = { viewModel.setAccent(accent) })
+                                    .semantics { contentDescription = colorName },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                if (selected) Icon(Icons.Rounded.Check, accent.name, tint = Color.Black)
+                                if (selected) Icon(Icons.Rounded.Check, null, tint = Color.Black)
                             }
                         }
                     }
@@ -1306,7 +1316,7 @@ fun SettingsRoute(
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.settings_backup)) },
                     supportingContent = { Text(stringResource(R.string.settings_backup_desc)) },
-                    modifier = Modifier.clickable { exportLauncher.launch("Spotineil-backup-${java.time.LocalDate.now()}.json") },
+                    modifier = Modifier.clickable { exportLauncher.launch("Vinchord-backup-${java.time.LocalDate.now()}.json") },
                 )
             }
             settingItem(R.string.settings_restore, R.string.settings_restore_desc) {
@@ -1333,7 +1343,7 @@ fun SettingsRoute(
                         headlineContent = { Text(stringResource(R.string.settings_auto_backup_file)) },
                         supportingContent = { Text(fileName ?: stringResource(R.string.settings_auto_backup_choose)) },
                         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
-                        modifier = Modifier.clickable { autoBackupLauncher.launch("Spotineil-backup-auto.json") }.testTag("settings_auto_backup_file"),
+                        modifier = Modifier.clickable { autoBackupLauncher.launch("Vinchord-backup-auto.json") }.testTag("settings_auto_backup_file"),
                     )
                 }
                 settingItem(R.string.settings_auto_backup_frequency) {
@@ -1463,6 +1473,12 @@ fun SettingsRoute(
             selected = settings.themeMode,
             label = { stringResource(it.label()) },
             swatch = { ThemeSwatch(it) },
+            header = {
+                InterfaceSelector(settings.interfaceTheme) {
+                    viewModel.setInterfaceTheme(it)
+                    dialog = null
+                }
+            },
             onSelect = { viewModel.setTheme(it); dialog = null },
             onDismiss = { dialog = null },
         )
@@ -2032,6 +2048,18 @@ private fun com.spotineil.core.model.MiniPlayerDisplay.label() = when (this) {
     com.spotineil.core.model.MiniPlayerDisplay.FloatingBar -> R.string.settings_player_display_floating_bar
 }
 
+private fun AccentColor.label() = when (this) {
+    AccentColor.Rose -> R.string.settings_accent_rose
+    AccentColor.Green -> R.string.settings_accent_green
+    AccentColor.Coral -> R.string.settings_accent_coral
+    AccentColor.Teal -> R.string.settings_accent_teal
+    AccentColor.Blue -> R.string.settings_accent_blue
+    AccentColor.Purple -> R.string.settings_accent_purple
+    AccentColor.Pink -> R.string.settings_accent_pink
+    AccentColor.Orange -> R.string.settings_accent_orange
+    AccentColor.Yellow -> R.string.settings_accent_yellow
+}
+
 private fun ThemeMode.label() = when (this) {
     ThemeMode.System -> R.string.settings_theme_system
     ThemeMode.Light -> R.string.settings_theme_light
@@ -2039,6 +2067,7 @@ private fun ThemeMode.label() = when (this) {
     ThemeMode.Amoled -> R.string.settings_theme_amoled
     ThemeMode.Glass -> R.string.settings_theme_glass
     ThemeMode.SoftGlass -> R.string.settings_theme_soft_glass
+    ThemeMode.LiquidGlass -> R.string.settings_theme_liquid_glass
     ThemeMode.Midnight -> R.string.settings_theme_midnight
     ThemeMode.Sepia -> R.string.settings_theme_sepia
     ThemeMode.HighContrast -> R.string.settings_theme_high_contrast
@@ -2052,6 +2081,7 @@ private fun ThemeMode.previewBackground(): Brush = when (this) {
     ThemeMode.Amoled -> SolidColor(Color.Black)
     ThemeMode.Glass -> Brush.linearGradient(listOf(Color(0xFF0D1230), Color(0xFF1A1745), Color(0xFF0B2E3E)))
     ThemeMode.SoftGlass -> Brush.linearGradient(listOf(Color(0xFF23232B), Color(0xFF0B0B0F), Color(0xFF17171D)))
+    ThemeMode.LiquidGlass -> Brush.linearGradient(listOf(Color(0xFFFC9387), Color(0xFF37316B), Color(0xFF55DBDF)))
     ThemeMode.Midnight -> SolidColor(Color(0xFF0E1630))
     ThemeMode.Sepia -> SolidColor(Color(0xFFF4ECD8))
     ThemeMode.HighContrast -> SolidColor(Color.Black)
@@ -2061,7 +2091,8 @@ private fun ThemeMode.previewBackground(): Brush = when (this) {
 private fun ThemeMode.previewText(): Color = when (this) {
     ThemeMode.System -> Color(0xFF8A8A8A)
     ThemeMode.Light, ThemeMode.Sepia -> Color(0xFF121212)
-    ThemeMode.Dark, ThemeMode.Amoled, ThemeMode.Glass, ThemeMode.SoftGlass, ThemeMode.Midnight, ThemeMode.HighContrast -> Color.White
+    ThemeMode.Dark, ThemeMode.Amoled, ThemeMode.Glass, ThemeMode.SoftGlass, ThemeMode.LiquidGlass,
+    ThemeMode.Midnight, ThemeMode.HighContrast -> Color.White
 }
 
 /** A round chip of the theme's background, with a dot of its text colour in the middle. */
@@ -2407,9 +2438,22 @@ private fun CategoryRow(
     ListItem(
         headlineContent = { Text(title) },
         supportingContent = { Text(subtitle) },
-        leadingContent = { Icon(icon, null) },
+        leadingContent = {
+            if (LocalVinchord.current) {
+                Box(Modifier.size(42.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center) {
+                    Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                }
+            } else Icon(icon, null)
+        },
         trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = if (LocalVinchord.current) Modifier.padding(horizontal = 14.dp, vertical = 3.dp)
+            .liquidPanel(MaterialTheme.shapes.medium)
+            .clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clickable(onClick = onClick) else Modifier.clickable(onClick = onClick),
+        colors = androidx.compose.material3.ListItemDefaults.colors(
+            containerColor = if (LocalVinchord.current) Color.Transparent else MaterialTheme.colorScheme.surface,
+        ),
     )
 }
 
@@ -2424,6 +2468,40 @@ internal fun Header(text: String) {
 }
 
 @Composable
+private fun InterfaceSelector(current: InterfaceTheme, onSelect: (InterfaceTheme) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Text(stringResource(R.string.settings_interface_theme), style = MaterialTheme.typography.labelLarge, color = colors.primary)
+    Column(Modifier.selectableGroup().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        InterfaceTheme.entries.forEach { theme ->
+            val active = theme == current
+            Row(
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+                    .background(if (active) colors.primaryContainer else colors.surfaceContainer)
+                    .selectable(active, role = Role.RadioButton, onClick = { onSelect(theme) })
+                    .padding(start = 12.dp).heightIn(min = 56.dp).testTag("theme_" + theme.name),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (theme == InterfaceTheme.Vinchord) {
+                    androidx.compose.foundation.Image(
+                        androidx.compose.ui.res.painterResource(com.spotineil.core.designsystem.R.drawable.ic_vinchord),
+                        null, Modifier.size(32.dp),
+                    )
+                } else {
+                    Box(Modifier.size(32.dp).clip(CircleShape).background(Color(0xFF1ED760)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Rounded.MusicNote, null, tint = Color.Black)
+                    }
+                }
+                Text(theme.name, Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.titleMedium)
+                RadioButton(selected = active, onClick = null, modifier = Modifier.padding(12.dp))
+            }
+        }
+    }
+    HorizontalDivider()
+    Text(stringResource(R.string.settings_color_palette), Modifier.padding(top = 12.dp),
+        style = MaterialTheme.typography.labelLarge, color = colors.primary)
+}
+
+@Composable
 private fun <T> ChoiceDialog(
     title: String,
     options: List<T>,
@@ -2433,12 +2511,14 @@ private fun <T> ChoiceDialog(
     onDismiss: () -> Unit,
     hint: (@Composable (T) -> String)? = null,
     swatch: (@Composable (T) -> Unit)? = null,
+    header: (@Composable () -> Unit)? = null,
 ) {
     AlertDialog(containerColor = dialogContainer(), 
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
+                header?.invoke()
                 options.forEach { option ->
                     Row(
                         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable { onSelect(option) }.padding(vertical = 4.dp),
@@ -2479,9 +2559,10 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."""
 
 private val libraryCredits = listOf(
-    Credit("Spotineil", "This app: free software, you can share and change it", "GNU GPL v3.0 · the full text is in the LICENSE file of the source code"),
+    Credit("Vinchord", "This app: free software, you can share and change it", "GNU GPL v3.0 · the full text is in the LICENSE file of the source code"),
     Credit("InnerTube X (MetrolistGroup)", "Search, charts and streams of the music catalog", "GNU GPL v3.0 · github.com/MetrolistGroup/innertubex"),
     Credit("Jetpack Compose, Material 3, Navigation", "The app's screens and navigation", "Apache License 2.0"),
+    Credit("Backdrop and Shapes by Kyant", "Liquid Glass blur, lens and highlights", "Apache License 2.0 · github.com/Kyant0/AndroidLiquidGlass"),
     Credit("AndroidX Core, AppCompat, Activity, Lifecycle, Splash Screen", "App foundations", "Apache License 2.0"),
     Credit("Media3 (ExoPlayer, MediaSession)", "Audio playback, notification and lock-screen controls", "Apache License 2.0"),
     Credit("Jetpack Glance", "Home screen widgets", "Apache License 2.0"),
@@ -2568,15 +2649,15 @@ private fun CreditRow(credit: Credit) {
 
 private const val SUPPORT_URL = "https://vincentos.vercel.app/#/wallet"
 
-private const val SITE_URL = "https://spotineil.vercel.app/"
+private const val SITE_URL = "https://vinchord.vercel.app/"
 
 /** Opens the developer's support page in the browser. Shared with the Support the Developer popup. */
 fun openSupportPage(context: Context) {
     openUrl(context, SUPPORT_URL)
 }
 
-private const val SOURCE_URL = "https://github.com/freshmens12/Spotineil"
-private const val APP_PAGE_URL = "https://github.com/freshmens12/Spotineil/releases/latest"
+private const val SOURCE_URL = "https://github.com/freshmens12/Vinchord"
+private const val APP_PAGE_URL = "https://github.com/freshmens12/Vinchord/releases/latest"
 
 /** About: the version, a link to the source code, and the open-source licenses. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -2833,7 +2914,7 @@ fun EqualizerScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.eq_export)) },
                     supportingContent = { Text(stringResource(R.string.eq_export_desc)) },
-                    modifier = Modifier.clickable { exportLauncher.launch("spotineil-eq-presets.json") },
+                    modifier = Modifier.clickable { exportLauncher.launch("vinchord-eq-presets.json") },
                 )
             }
             item {

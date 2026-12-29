@@ -660,7 +660,7 @@ class YouTubeDownloader @Inject constructor(
                     instanceFollowRedirects = true
                     connectTimeout = 20_000
                     readTimeout = 30_000
-                    setRequestProperty("User-Agent", "Spotineil (Android)")
+                    setRequestProperty("User-Agent", "Vinchord (Android)")
                     if (done > 0) setRequestProperty("Range", "bytes=$done-")
                 }
                 val code = conn.responseCode
@@ -1060,7 +1060,7 @@ class YouTubeDownloader @Inject constructor(
     private fun partFile(id: String) = File(dir, "$id.part")
 
     private fun mediaStorePath(folder: String?) =
-        Environment.DIRECTORY_MUSIC + "/Spotineil" + (folder?.let { "/$it" } ?: "") + "/"
+        Environment.DIRECTORY_MUSIC + "/Vinchord" + (folder?.let { "/$it" } ?: "") + "/"
 
     /**
      * Once every song of an album or playlist is done (saved or failed), writes its playlist file
@@ -1195,7 +1195,7 @@ class YouTubeDownloader @Inject constructor(
         if (count == 0) return null
         fun folder(picked: String?, usual: String) = picked?.let { DownloadFolder.displayPath(Uri.parse(it)) } ?: usual
         val where = listOfNotNull(
-            folder(folderUri, "Music/Spotineil").takeIf { songs > 0 },
+            folder(folderUri, "Music/Vinchord").takeIf { songs > 0 },
             folder(videoFolderUri, VIDEO_FOLDER).takeIf { videos > 0 },
         ).distinct().joinToString(" + ")
         val text = if (videos > 0) R.plurals.yt_download_done_files else R.plurals.yt_download_done_many
@@ -1359,7 +1359,7 @@ class YouTubeDownloader @Inject constructor(
         internal const val NOTIFICATION_ID = 0x5D001
         private const val FINISHED_ID = 0x5D002
         private const val CHUNK_BYTES = 1L shl 20
-        internal const val VIDEO_FOLDER = "Movies/Spotineil"
+        internal const val VIDEO_FOLDER = "Movies/Vinchord"
         private const val SPARE_BYTES = 100L shl 20
 
         /** The YouTube video id of [media], or null when it isn't a YouTube song. */

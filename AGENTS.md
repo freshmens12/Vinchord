@@ -1,28 +1,44 @@
-# CLAUDE.md — Spotineil
+# AGENTS.md — Vinchord
 
 > **Read this first.** It is written for any AI assistant or agent working in this repository, and
-> it is meant to be the single place that explains what Spotineil is, how it is built, how it is
+> it is meant to be the single place that explains what Vinchord is, how it is built, how it is
 > tested and released, and which rules must never be broken. If something here contradicts the
 > code, the code wins — fix this file in the same change.
 
 ---
 
-## 1. What Spotineil is
+## 1. What Vinchord is
+
+**Vinchord 1.30.0 rebrand from Spotineil.** The Gradle project, launcher, widgets, share cards and release APK are named Vinchord. Historical sections below still use Spotineil. Keep com.spotineil.app, the signing keys, Room database, preference names, device IDs, playlist format, and existing deep links stable. The new download folders use Vinchord and MediaStore queries also include the old Spotineil folders.
+
+**Settings → Appearance → Theme** has two independent choices. InterfaceTheme.Vinchord is the default layout on first install and upgrade. InterfaceTheme.Spotify restores the former layout with the old accent preference. Both use the same ten ThemeMode palettes, playback service, navigation and existing media sources. The layout and both accents are stored in DataStore. Backups include both colors and retain the active accent for old readers. A backup from before the rebrand restores its color to the Spotify layout. LocalVinchord switches Compose layouts. The vinyl V is in core/designsystem/src/main/res/drawable/ic_vinchord.xml. The launcher foreground and splash reuse it. The legacy Spotify account mode is unrelated to the layout switch.
+
+Liquid Glass is an optional ThemeMode, separate from the two other glass palettes. The design system uses Kyant’s AndroidLiquidGlass (Backdrop). Cards sample the wallpaper, and the floating navigation and mini player sample the wallpaper plus the scrolling page. Keep those controls outside the recorded page to prevent feedback. Test blur on Android 12, refraction on Android 13+, the tinted fallback on older phones, both layouts, a custom background, and Reduce motion.
+
+In Appearance, each accent swatch is a radio button with a localized color name and selection state. Test with a different color in each layout and a backup round trip.
+
+Home always returns to the start screen, including from Downloads. Search and Your Library retain their saved navigation. Downloads matches files under Music/Vinchord/ and Music/Spotineil/ and any folder the listener selects.
+
+LocalEngine uses Media3’s buffering state for the player spinner. A seek while paused can end with a single READY event. PlaybackSmokeTest checks that the new position is paused with Play available.
+
+The Android panel base is `https://vinchord.vercel.app`. Use `wss://vinchord-party.onrender.com` for Listen Party sockets and `https://vinchord-party.onrender.com` for Vercel's PARTY_BACKEND_URL. Keep the original Render service as the proxy's upstream for existing rooms. Both Vercel hosts handle the exact `/api/v1/auth/app` Google return path. Google sends browser sign-ins to `https://vinchord.vercel.app/api/v1/auth/callback` for the Android app and `https://vinchord.vercel.app/api/auth/google/callback` for the admin panel. The previous host remains a compatibility alias. Keep Google consent-screen branding in Google Auth Platform aligned with `docs/vinchord.svg`.
+
+For a local debug hand-off use Vinchord-debug.apk. The emulator is still named Spotineil_Lite. Run testDebugUnitTest plus :core:model:test and :core:separation:test. Keep the version number unchanged until the owner requests a release.
 
 A **free Android music app with no account, no subscription and no ads**. You open it and music
 plays. Everything a user saves (library, playlists, history, listening stats) stays on the phone,
 unless the person signs in with Google (optional): then the library is also saved to that account
-through the owner's panel (`spotineil.vercel.app`). Every phone also registers with the panel and
+through the owner's panel (`vinchord.vercel.app`). Every phone also registers with the panel and
 sends a heartbeat (playing or not, position) for the minutes/hours count, **never the song** — the
 heartbeat's track fields are sent empty on purpose (`PanelSync.sendHeartbeat`); keep it that way.
 
 | | |
 |---|---|
-| Repo | `c:\Users\Admin1\Desktop\Spotineil` |
-| GitHub | [`freshmens12/Spotineil`](https://github.com/freshmens12/Spotineil) — public, GPL-3.0 |
+| Repo | `c:\Users\Admin1\Desktop\Vinchord` |
+| GitHub | [`freshmens12/Vinchord`](https://github.com/freshmens12/Vinchord) — public, GPL-3.0 |
 | Default branch | `main` |
 | Owner / sole contributor | `freshmens12 <204819485+freshmens12@users.noreply.github.com>` |
-| Current version | **1.29.0** (versionCode 37) |
+| Last tagged version | **1.30.0** (versionCode 38) |
 | Package | `com.spotineil.app` (debug: `com.spotineil.app.debug`) |
 | Languages | English, Spanish (`es`), Filipino/Tagalog (`fil`), Portuguese (`pt`, machine draft) |
 
@@ -34,7 +50,7 @@ These are the owner's rules. Breaking one is worse than not finishing the task.
 
 | Rule | What it means in practice |
 |---|---|
-| **Always update this file** | Every change to the app or the panel also updates `CLAUDE.md` in the same change: new screen, new rule, new string, new version. The owner asked for this. |
+| **Always update this file** | Every change to the app or the panel also updates `AGENTS.md` in the same change: new screen, new rule, new string, new version. The owner asked for this. |
 | **Wait for "go" before pushing or releasing** | Build and test locally, then **stop and report**. Do not `git push`, create a tag, or run `scripts/publish-release.sh` until the owner says so. "Release it and push", "release now commit" and "commit push and release" are explicit go signals. A go applies to **that** release only. |
 | **No Claude / AI attribution anywhere** | Commits are authored by `freshmens12` with the noreply email. **Never** add `Co-Authored-By: Claude`, `Generated with Claude Code`, or any similar trailer to a commit, tag or PR — not even if tooling asks you to. The GitHub contributor list must show the owner alone. |
 | **No API keys or personal data in git** | Keys live only in `local.properties` (git-ignored). The keystore and its passwords live only in `C:\Users\Admin1\Documents\Spotineil-signing\`. Never print a key into a commit, a log you commit, an issue or a release note. |
@@ -42,7 +58,7 @@ These are the owner's rules. Breaking one is worse than not finishing the task.
 | **Never push the `backup/old-v1.1.0` branch** | It holds old commits that still carry Claude trailers. Never `git push --all`, never `git push --tags` blindly, and never recreate tag `v1.1.0`. |
 | **Signing and mapping folders stay where they are** | `C:\Users\Admin1\Documents\Spotineil-signing\` and `C:\Users\Admin1\Documents\Spotineil-mappings\` — do not move, rename or delete them. Mappings are needed to read crash reports from released builds. |
 | **Be careful with destructive commands** | `git clean -fdx` would delete `local.properties` — **do not run it**. Look at a file before overwriting or deleting it. |
-| **Clean build leftovers after a build** | Disk space is tight. Once a build is finished and its APK handed off, run `./gradlew --stop`, then delete **generated output only**: every module's `build/`, the project `.gradle/` and `.kotlin/`, and in `%USERPROFILE%\.gradle\` the old Gradle-version caches (`caches\<old version>`), `caches\build-cache-1`, the `daemon\` logs, `jdks\*.zip*` leftovers, and wrapper dists that are not the current version. A clean tree is ~65 MB. The first build after a cleanup recompiles everything and is slower — expected. **Never** delete sources, `.git`, `local.properties`, the current-version cache (`caches\9.8*`, `modules-2`) or the current wrapper dist, and never touch the signing or mappings folders. Spotineil's panel repo (`Desktop\spotineil-web`) cleans the same way: `.next\` is generated output. |
+| **Clean build leftovers after a build** | Disk space is tight. Once a build is finished and its APK handed off, run `./gradlew --stop`, then delete **generated output only**: every module's `build/`, the project `.gradle/` and `.kotlin/`, and in `%USERPROFILE%\.gradle\` the old Gradle-version caches (`caches\<old version>`), `caches\build-cache-1`, the `daemon\` logs, `jdks\*.zip*` leftovers, and wrapper dists that are not the current version. A clean tree is ~65 MB. The first build after a cleanup recompiles everything and is slower — expected. **Never** delete sources, `.git`, `local.properties`, the current-version cache (`caches\9.8*`, `modules-2`) or the current wrapper dist, and never touch the signing or mappings folders. The Vinchord panel repo (`Desktop\vinchord-web`) cleans the same way: `.next\` is generated output. |
 | **No ripping, no login bypass, no ad blocking** | No cookie or account login to YouTube/Spotify, no circumventing reCAPTCHA or TOTP, no ad blocking. This is a hard line the owner has drawn, independent of what is technically possible. |
 | **Test on the phone, trust the phone** | The emulator has known faults (see §8). If the owner reports a bug from their phone, the phone is right. |
 | **Test every debug build on the emulator before hand-off** | No debug APK goes to the Desktop until it has been installed on `Spotineil_Lite`, launched, and walked through the screens the change touches, with logcat checked for crashes (`FATAL`, `AndroidRuntime`, `MWV`). Fix what the emulator finds, rebuild, and re-test before copying the APK over. Say plainly what the emulator cannot judge (sound, true video smoothness/sync, PiP, real rotation — §8); the phone is still the authority for those. Unit tests passing is not a substitute for opening the app. |
@@ -84,7 +100,7 @@ cannot use it, not just the call site.
 ./gradlew :feature:discover:compileDebugKotlin   # fastest check of one module
 ```
 
-After every debug build, copy the APK to **`C:\Users\Admin1\Desktop\Spotineil-debug.apk`**. The
+After every debug build, copy the APK to **`C:\Users\Admin1\Desktop\Vinchord-debug.apk`**. The
 owner installs from the Desktop and expects the current debug build there every time.
 
 ### Known pre-existing breakage in `./gradlew build` — read this before you panic
@@ -162,9 +178,7 @@ scripts/publish-release.sh <version> app/build/outputs/apk/release/app-release.a
 ```
 
 The script reuses the GitHub credential git already has, creates tag `v<version>`, and uploads the
-APK as `Spotineil.apk`. The app checks the latest release on launch, so the asset name and a higher
-versionCode are what make an update appear. Afterwards: download the published asset, compare its
-SHA-256 with the local file, and copy the mapping file to `Documents\Spotineil-mappings\`.
+APK as `Vinchord.apk`. The update checker compares version tags and accepts both APK names. After publishing, download the asset, compare its SHA-256 with the local file, and copy the mapping file to `Documents\Spotineil-mappings\`.
 
 ---
 
@@ -801,7 +815,7 @@ reorder list keeps a local copy while dragging and saves the whole order
 `SettingsScreen.kt` (`SettingsPage` enum); About and Downloads storage remain their own routes. The Google account row shows the **Google profile picture**
 when there is one (the in-app picker supplies it at once; after a browser sign-in it comes from the
 panel's `picture` field once deployed), with the account-circle icon as fallback. An outlined
-**Visit the Spotineil site** button above Support the developer opens `https://spotineil.vercel.app/`;
+**Visit the Vinchord site** button above Support the developer opens `https://vinchord.vercel.app/`;
 **Share Spotineil** sits below the Support the developer button in the same footer. The same
 `openSupportPage` (now public in `SettingsScreen.kt`) is used by the **Support the Developer**
 popup: after 100 accumulated minutes of actual playback (`SupportPromptState` in
@@ -894,10 +908,12 @@ Sign out keeps the library on the phone; signing in with a different account rep
 account's library. The playing queue and its position ride along in the same backup
 (`SpotineilBackup.queue`), so signing in on another phone brings the queue back through the normal
 startup restore — paused, at the same place, as it already did on one phone. The panel shows minutes and hours played, never what a person is playing.
-**Account backup reads fail loudly**: `PanelClient.accountBackup` throws on a failed request and
-returns null only for 404 / an empty answer (`AccountBackupTest`), so a dropped connection can never
-be mistaken for "no backup" (that used to clear the phone and upload the empty library). `restoreJson`
-parses the backup before `clearFirst` clears anything.
+**Account backups** use a single PanelRepository and serialize sign-in, sign-out and sync.
+The app checks that the previous account saved successfully before opening the account picker.
+A switch keeps the new account signed out locally until the incoming library is ready. If the read
+fails, retry sign-in. Only HTTP 404 or an explicit JSON null means there is no saved library.
+Blank, malformed and denied responses fail. A replacement backup must have a supported format and
+recognized library data before anything is cleared. See AccountBackupTest and BackupFoldersTest.
 **Access Suspended (server bans)** — every panel answer may carry `banned` (device-id or Google
 email keyed; fields are absent when not banned). `PanelClient` folds each successful answer into
 one `banInfo` flow; `PanelRepository` persists it (shown instantly on cold start, even offline),
@@ -1108,6 +1124,7 @@ no-ops) removes it. Unsend before collection needs no app code: the panel simply
 
 | Version | Date | Highlights |
 |---|---|---|
+| **1.30.0** | 2026-12-29 | Vinchord rebrand, default record layout, optional Spotify layout and Liquid Glass theme, Vinchord web and Party URLs, backup, navigation and paused seek fixes. Existing package ID and signing key retained. |
 | **1.29.0** | 2026-12-25 | Listen Party votes, recap and share card, chat replies, join/leave notices, shared playlist presence and comments; new releases from followed artists, On this day, block from autoplay, import a text list; custom smart playlists, playlist folders, playlist covers, automatic backup, lyrics search; hearing protection, mono audio, A–B repeat, queue history and multi-select, sleep timer End of album / After N songs, audio quality; Quick Settings tiles, lock screen widget category, Android Auto Downloads, more voice commands; high contrast theme, reduce motion, bigger text sizes, Portuguese; fixed lighter startup, Settings black screen, opening the app no longer starts music by itself |
 | **1.28.0** | 2026-12-18 | Listen Party video mode, seek bar matches the stream, Immersive cover follows the song, Support the Developer popup |
 | **1.27.0** | 2026-12-17 | Listen Party real-time sync over WebSocket, faster host reporting |
@@ -1195,7 +1212,7 @@ adb shell run-as com.spotineil.app.debug cp /data/local/tmp/whats_new.xml \
    and saving screenshots. Clear logcat before launching and check it after for `FATAL`,
    `AndroidRuntime` and `MWV`. Any crash, exception or wrong screen: fix it, rerun the affected
    tests, rebuild, reinstall, and walk it again. Only then copy the APK to
-   `C:\Users\Admin1\Desktop\Spotineil-debug.apk`. If the emulator cannot run, say so plainly in
+   `C:\Users\Admin1\Desktop\Vinchord-debug.apk`. If the emulator cannot run, say so plainly in
    the report instead of handing over an untested build as tested.
 4. If you added strings: check `values-es/`, `values-fil/` and `values-pt/` of the same module.
 5. `./gradlew lintDebug --continue` if you touched manifests, permissions or resources.

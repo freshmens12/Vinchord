@@ -77,7 +77,7 @@ class FreeSourcesTest {
         val first = sections.audius.first()
         assertEquals(StreamSource.Audius, first.source)
         assertEquals(185_000L, first.durationMs)
-        assertEquals("https://api.audius.co/v1/tracks/abc/stream?app_name=Spotineil", first.streamUrl)
+        assertEquals("https://api.audius.co/v1/tracks/abc/stream?app_name=Vinchord", first.streamUrl)
         assertTrue(first.canDownload)
         assertEquals("Indie Artist - Night Drive.wav", first.downloadFileName)
         assertFalse("no download unless the artist allows it", sections.audius[1].canDownload)

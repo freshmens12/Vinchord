@@ -282,6 +282,6 @@ internal class VoiceModelStore(context: Context) {
 
     private companion object {
         /** The model files are published with Spotineil (MIT license from Deezer's Spleeter). */
-        const val BASE_URL = "https://github.com/freshmens12/Spotineil/releases/download/karaoke-model-1"
+        const val BASE_URL = "https://github.com/freshmens12/Vinchord/releases/download/karaoke-model-1"
     }
 }

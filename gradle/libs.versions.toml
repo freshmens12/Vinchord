@@ -32,7 +32,8 @@ googleId = "1.1.1"
 androidxTestCore = "1.6.1"
 androidxTestExt = "1.2.1"
 androidxTestRunner = "1.6.2"
-composeBom = "2024.12.01"
+composeBom = "2026.02.00"
+kyantBackdrop = "1.0.6"
 
 # DI / async / serialization
 hilt = "2.60.1"
@@ -61,6 +62,7 @@ jump3r = "1.0.5"
 concentus = "1.0.2"
 
 [libraries]
+kyant-backdrop = { module = "io.github.kyant0:backdrop", version.ref = "kyantBackdrop" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
 androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "androidxProfileinstaller" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppCompat" }

@@ -8,10 +8,10 @@
 # Uses the GitHub sign-in that git already has stored (no extra token needed).
 set -euo pipefail
 
-REPO="${REPO:-freshmens12/Spotineil}"
+REPO="${REPO:-freshmens12/Vinchord}"
 VERSION="${1:?version, e.g. 1.3.0}"
 APK="${2:?path to the APK}"
-NOTES="${3:-Spotineil $VERSION}"
+NOTES="${3:-Vinchord $VERSION}"
 TAG="v${VERSION#v}"
 
 [ -f "$APK" ] || { echo "APK not found: $APK" >&2; exit 1; }
@@ -21,7 +21,7 @@ auth=(-H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json"
 
 # JSON-escape the notes (backslashes, quotes, newlines).
 esc=$(printf '%s' "$NOTES" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | awk '{printf "%s\\n", $0}')
-body=$(printf '{"tag_name":"%s","name":"Spotineil %s","body":"%s","draft":false,"prerelease":false}' "$TAG" "${TAG#v}" "$esc")
+body=$(printf '{"tag_name":"%s","name":"Vinchord %s","body":"%s","draft":false,"prerelease":false}' "$TAG" "${TAG#v}" "$esc")
 
 out=$(mktemp)
 # Sent from a file: on Windows, non-ASCII text (→, …) in a command-line argument gets garbled.
@@ -37,9 +37,9 @@ if [ "$code" != "201" ]; then
 fi
 id=$(grep -o '"id": *[0-9]*' "$out" | head -1 | grep -o '[0-9]*')
 
-code=$(curl -s -o "$out" -w '%{http_code}' -X POST "https://uploads.github.com/repos/$REPO/releases/$id/assets?name=Spotineil.apk" \
+code=$(curl -s -o "$out" -w '%{http_code}' -X POST "https://uploads.github.com/repos/$REPO/releases/$id/assets?name=Vinchord.apk" \
   "${auth[@]}" -H "Content-Type: application/vnd.android.package-archive" --data-binary @"$APK")
 [ "$code" = "201" ] || { echo "Could not upload the APK (HTTP $code):" >&2; cat "$out" >&2; exit 1; }
 
 echo "Published $TAG"
-echo "Download: https://github.com/$REPO/releases/download/$TAG/Spotineil.apk"
+echo "Download: https://github.com/$REPO/releases/download/$TAG/Vinchord.apk"

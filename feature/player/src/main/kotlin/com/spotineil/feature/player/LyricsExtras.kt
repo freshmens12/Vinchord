@@ -317,7 +317,7 @@ fun shareLyricLine(context: Context, line: String, title: String, artist: String
     val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val c = Canvas(bmp)
     c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply {
-        shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), 0xFF1DB954.toInt(), 0xFF191414.toInt(), Shader.TileMode.CLAMP)
+        shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), 0xFFDC392A.toInt(), 0xFF191414.toInt(), Shader.TileMode.CLAMP)
     })
     val pad = 90f
     val big = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE; textSize = 76f; typeface = Typeface.DEFAULT_BOLD }
@@ -334,10 +334,10 @@ fun shareLyricLine(context: Context, line: String, title: String, artist: String
     c.drawText(artist.take(40), pad, h - 135f, small)
     small.textSize = 30f
     small.alpha = 170
-    c.drawText("Spotineil", pad, h - 70f, small)
+    c.drawText("Vinchord", pad, h - 70f, small)
 
     val dir = File(context.cacheDir, "share").apply { mkdirs() }
-    val file = File(dir, "spotineil-lyric.png")
+    val file = File(dir, "vinchord-lyric.png")
     file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     val uri = FileProvider.getUriForFile(context, context.packageName + ".updates", file)
     val send = Intent(Intent.ACTION_SEND).apply {

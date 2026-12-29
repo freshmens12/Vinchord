@@ -1,7 +1,7 @@
 package com.spotineil.core.common
 
 /**
- * The Spotineil panel: the web app that shows the listeners, the users and the messages.
+ * The Vinchord panel: the web app that shows the listeners, the users and the messages.
  * [apiKey] is the same shared key that the panel has in its environment.
  * [googleClientId] is the panel's Google web client id: the app shows Google's account picker and
  * the panel checks that the account it gets belongs to that client id.
@@ -24,6 +24,6 @@ data class PanelConfig(
     val isPartySocketConfigured: Boolean get() = isConfigured && partyWsUrl.isNotBlank()
 
     companion object {
-        const val DEFAULT_URL = "https://spotineil.vercel.app"
+        const val DEFAULT_URL = "https://vinchord.vercel.app"
     }
 }

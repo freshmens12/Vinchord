@@ -1,5 +1,6 @@
 package com.spotineil.app.ui
 
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -57,7 +58,9 @@ fun WelcomeScreen(
         Modifier
             .fillMaxSize()
             .background(
-                Brush.verticalGradient(
+                if (LocalVinchord.current) Brush.radialGradient(
+                    listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f), MaterialTheme.colorScheme.background),
+                ) else Brush.verticalGradient(
                     listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.40f), MaterialTheme.colorScheme.background),
                 ),
             ),
@@ -75,7 +78,7 @@ fun WelcomeScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Spacer(Modifier.height(32.dp))
-                Image(painterResource(R.drawable.ic_spotineil_mark), null, Modifier.size(112.dp))
+                Image(painterResource(com.spotineil.core.designsystem.R.drawable.ic_vinchord), null, Modifier.size(112.dp))
                 Spacer(Modifier.height(20.dp))
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold)
                 Text(

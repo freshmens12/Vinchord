@@ -57,10 +57,10 @@ jobs:
           done
 
       - name: Assemble debug & run unit tests (incl. Robolectric Compose UI tests)
-        run: ./gradlew assembleDebug testDebugUnitTest :core:separation:test --stacktrace
+        run: ./gradlew assembleDebug testDebugUnitTest :core:model:test :core:separation:test --stacktrace
 
       # Android Lint, gated, for the modules with no known debt. core:player still carries ~85
-      # pre-existing UnsafeOptInUsageError findings (see CLAUDE.md §3), so a whole-project lint gate
+      # pre-existing UnsafeOptInUsageError findings (see AGENTS.md §3), so a whole-project lint gate
       # is not possible yet; add modules here as their debt is paid.
       - name: Lint (modules with a clean baseline)
         run: >
@@ -87,7 +87,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: spotineil-debug
+          name: vinchord-debug
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14
 

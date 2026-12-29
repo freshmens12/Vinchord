@@ -100,6 +100,9 @@ private class FakeCatalog : com.spotineil.core.data.innertube.InnerTubeCatalogRe
 /** Settings that never change; the player tests do not exercise the settings flows. */
 private class FakeSettingsRepository : com.spotineil.core.data.repository.SettingsRepository {
     override val settings = kotlinx.coroutines.flow.flowOf(com.spotineil.core.model.UserSettings())
+    override suspend fun setInterfaceTheme(theme: com.spotineil.core.model.InterfaceTheme) = Unit
+    override suspend fun backupAppearance() = emptyMap<String, String>()
+    override suspend fun restoreAppearance(values: Map<String, String>) = Unit
     override suspend fun setThemeMode(mode: com.spotineil.core.model.ThemeMode) = Unit
     override suspend fun setBackground(uri: String?, isVideo: Boolean) = Unit
     override suspend fun setAccent(accent: com.spotineil.core.model.AccentColor) = Unit

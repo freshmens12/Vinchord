@@ -4,7 +4,7 @@ package com.spotineil.core.common
 data class FreeSourcesConfig(
     val jamendoClientId: String,
     /** Identifies Spotineil to the Audius API (required `app_name` parameter). */
-    val audiusAppName: String = "Spotineil",
+    val audiusAppName: String = "Vinchord",
     /** Last.fm API key: enables the "Last.fm top tracks" chart (metadata only). */
     val lastFmApiKey: String = "",
 ) {

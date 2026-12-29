@@ -15,5 +15,6 @@ dependencies {
     api(libs.androidx.compose.ui)
     api(libs.coil.compose)
     implementation(libs.androidx.palette)
+    implementation(libs.kyant.backdrop)
     implementation(libs.androidx.core.ktx)
 }

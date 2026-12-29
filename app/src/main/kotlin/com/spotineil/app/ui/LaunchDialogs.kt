@@ -128,7 +128,7 @@ fun WhatsNewDialog(enabled: Boolean): Boolean {
         onPrimary = dismiss,
         secondary = stringResource(R.string.whats_new_more),
         onSecondary = {
-            openUrl(context, "https://github.com/freshmens12/Spotineil/releases/tag/v${BuildConfig.VERSION_NAME}")
+            openUrl(context, "https://github.com/freshmens12/Vinchord/releases/tag/v${BuildConfig.VERSION_NAME}")
             dismiss()
         },
         onDismiss = dismiss,
@@ -141,7 +141,7 @@ private const val KEY_SEEN = "seen_version_code"
 /** The release notes of [version] from GitHub, or null when offline. */
 private suspend fun releaseNotes(version: String): String? = withContext(Dispatchers.IO) {
     runCatching {
-        val c = URL("https://api.github.com/repos/freshmens12/Spotineil/releases/tags/v$version").openConnection() as HttpURLConnection
+        val c = URL("https://api.github.com/repos/freshmens12/Vinchord/releases/tags/v$version").openConnection() as HttpURLConnection
         c.connectTimeout = 8_000
         c.readTimeout = 8_000
         c.setRequestProperty("Accept", "application/vnd.github+json")
@@ -155,7 +155,7 @@ private fun openUrl(context: Context, url: String) {
 }
 
 private fun copy(context: Context, text: String) {
-    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Spotineil crash report", text))
+    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Vinchord crash report", text))
 }
 
 /**

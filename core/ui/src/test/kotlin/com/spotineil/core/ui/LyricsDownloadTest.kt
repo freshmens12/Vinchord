@@ -12,7 +12,7 @@ class LyricsDownloadTest {
         val lyrics = Lyrics(listOf(LyricLine(0, "Intro"), LyricLine(65_432, "Hello"), LyricLine(3_723_999, "")), isSynced = true)
         val file = lyricsFile(lyrics, "Song", "Singer")
         assertEquals("Singer - Song.lrc", file.name)
-        assertEquals("[ti:Song]\n[ar:Singer]\n[re:Spotineil]\n[00:00.00]Intro\n[01:05.43]Hello\n[62:03.99]\n", file.text)
+        assertEquals("[ti:Song]\n[ar:Singer]\n[re:Vinchord]\n[00:00.00]Intro\n[01:05.43]Hello\n[62:03.99]\n", file.text)
     }
 
     @Test

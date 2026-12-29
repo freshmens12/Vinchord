@@ -35,7 +35,7 @@ class PlaylistTransferRepository @Inject constructor(
     suspend fun exportM3u(target: Uri, playlistId: String) = export(target, playlistId, m3u = true)
 
     private suspend fun export(target: Uri, playlistId: String, m3u: Boolean) = withContext(Dispatchers.IO) {
-        val name = playlists.nameOf(playlistId) ?: "Spotineil playlist"
+        val name = playlists.nameOf(playlistId) ?: "Vinchord playlist"
         val songs = playlists.currentSongs(playlistId)
         val text = if (m3u) PortablePlaylistFile.encodeM3u(name, songs) else PortablePlaylistFile.encodeJson(name, songs)
         val out = context.contentResolver.openOutputStream(target, "wt") ?: error("Cannot write the file")

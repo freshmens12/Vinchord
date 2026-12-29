@@ -19,7 +19,7 @@
     <string name="library_no_liked">Dito lalabas ang mga kantang nagustuhan mo.</string>
     <string name="library_no_local">Walang nahanap na audio file sa device na ito.</string>
     <string name="library_permission_title">Payagan ang access sa iyong musika</string>
-    <string name="library_permission_body">Kailangan ng Spotineil ng pahintulot para mabasa ang mga audio file sa device na ito at mapatugtog ang mga ito.</string>
+    <string name="library_permission_body">Kailangan ng Vinchord ng pahintulot para mabasa ang mga audio file sa device na ito at mapatugtog ang mga ito.</string>
     <string name="library_grant">Payagan</string>
     <string name="library_create_playlist">Gumawa ng playlist</string>
     <string name="library_name">Pangalan</string>

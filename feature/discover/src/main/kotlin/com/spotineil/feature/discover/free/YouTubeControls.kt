@@ -1,5 +1,6 @@
 package com.spotineil.feature.discover.free
 
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,11 +52,15 @@ internal fun YouTubePlaybackControls(
         FilledIconButton(
             onClick = onTogglePlayPause,
             modifier = Modifier.size(64.dp).testTag("yt_play_pause"),
-            colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.onSurface),
+            shape = if (LocalVinchord.current) androidx.compose.foundation.shape.RoundedCornerShape(22.dp)
+                else androidx.compose.foundation.shape.CircleShape,
+            colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            ),
         ) {
             if (loading) {
                 CircularProgressIndicator(
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
+                    color = if (LocalVinchord.current) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.inverseOnSurface,
                     strokeWidth = 4.dp,
                     modifier = Modifier.size(36.dp),
                 )
@@ -64,7 +69,7 @@ internal fun YouTubePlaybackControls(
                     if (playing || buffering) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     stringResource(if (playing || buffering) R.string.yt_pause else R.string.free_play),
                     Modifier.size(36.dp),
-                    tint = MaterialTheme.colorScheme.inverseOnSurface,
+                    tint = if (LocalVinchord.current) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.inverseOnSurface,
                 )
             }
         }

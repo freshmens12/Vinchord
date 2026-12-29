@@ -48,7 +48,7 @@ internal fun lyricsFile(lyrics: Lyrics, title: String, artist: String): LyricsFi
         val text = buildString {
             if (title.isNotBlank()) append("[ti:").append(title).append("]\n")
             if (artist.isNotBlank()) append("[ar:").append(artist).append("]\n")
-            append("[re:Spotineil]\n")
+            append("[re:Vinchord]\n")
             for (line in lyrics.lines) append(lrcTime(line.timeMs)).append(line.text).append('\n')
         }
         LyricsFile("$base.lrc", text)
@@ -83,7 +83,7 @@ internal suspend fun saveLyrics(context: Context, lyrics: Lyrics, title: String,
             put(MediaStore.Downloads.DISPLAY_NAME, file.name)
             // .lrc has no MIME type of its own; octet-stream keeps Android from adding ".txt".
             put(MediaStore.Downloads.MIME_TYPE, if (file.name.endsWith(".lrc")) "application/octet-stream" else "text/plain")
-            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Spotineil")
+            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Vinchord")
             put(MediaStore.Downloads.IS_PENDING, 1)
         }
         val uri = runCatching { resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) }.getOrNull()

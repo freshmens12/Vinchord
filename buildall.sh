@@ -1,5 +1,5 @@
 #!/bin/bash
-# Spotineil build script: runs all tests + debug assemble
+# Vinchord build script: runs all tests + debug assemble
 # Usage: ./buildall.sh <logfile>
 # Output: Reads printed "exit N" and test totals
 
@@ -8,7 +8,7 @@ set -e
 LOGFILE="${1:-buildlog.txt}"
 exec > >(tee -a "$LOGFILE") 2>&1
 
-echo "=== Spotineil build started at $(date) ==="
+echo "=== Vinchord build started at $(date) ==="
 
 # Set up environment
 export JAVA_HOME="${JAVA_HOME:-/c/Program Files/Eclipse Adoptium/jdk-21.0.6.7-hotspot}"

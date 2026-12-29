@@ -1,5 +1,8 @@
 package com.spotineil.app.ui
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -77,6 +80,9 @@ import com.spotineil.app.auth.openSpotifyInPlayStore
 import com.spotineil.core.model.CoverStyle
 import com.spotineil.core.designsystem.theme.LocalBottomContentPadding
 import com.spotineil.core.designsystem.theme.LocalGlass
+import com.spotineil.core.designsystem.theme.LocalLiquidGlass
+import com.spotineil.core.designsystem.theme.liquidPage
+import com.spotineil.core.designsystem.theme.liquidSelection
 import com.spotineil.core.designsystem.theme.glassPanel
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.spotineil.core.designsystem.theme.LocalPipState
@@ -363,6 +369,7 @@ private fun MainShell(mainViewModel: MainViewModel, free: Boolean, launchDialogS
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
+            modifier = Modifier.liquidPage(),
             snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = bottomPadding)) },
             contentWindowInsets = WindowInsets(0),
         ) { _ ->
@@ -422,8 +429,24 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
     val destination = backStack?.destination
     val background = MaterialTheme.colorScheme.background
     val glass = LocalGlass.current
+    val liquid = LocalLiquidGlass.current
+    val vinchord = LocalVinchord.current
+    val colors = MaterialTheme.colorScheme
+    val selectedTab = tabs.indexOfFirst { tab -> destination?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true }
+    val highlight = if (liquid) Modifier.liquidSelection(selectedTab, tabs.size) else Modifier
     Row(
-        if (glass) {
+        if (vinchord) {
+            val shape = RoundedCornerShape(27.dp)
+            modifier.fillMaxWidth()
+                .then(if (glass) Modifier else Modifier.background(
+                    Brush.verticalGradient(listOf(background.copy(alpha = 0.3f), background, background)))
+                )
+                .navigationBarsPadding().height(NavBarHeight)
+                .padding(horizontal = 12.dp, vertical = 3.dp)
+                .then(if (glass) Modifier.glassPanel(shape, fill = 0.14f, scrim = 0.94f)
+                    else Modifier.clip(shape).background(colors.surfaceContainer).border(1.dp, colors.outlineVariant, shape))
+                .padding(4.dp).then(highlight).selectableGroup()
+        } else if (glass) {
             // A floating frosted bar instead of the fade-out gradient.
             modifier
                 .fillMaxWidth()
@@ -431,6 +454,7 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
                 .height(NavBarHeight)
                 .padding(horizontal = 12.dp, vertical = 4.dp)
                 .glassPanel(RoundedCornerShape(28.dp), fill = 0.10f, scrim = 0.94f)
+                .then(if (liquid) Modifier.padding(4.dp).then(highlight) else Modifier)
                 .selectableGroup()
         } else {
             modifier
@@ -442,16 +466,25 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
         },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        tabs.forEach { item ->
-            val selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true
-            val color by animateColorAsState(
-                if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                label = "tabColor",
-            )
+        tabs.forEachIndexed { index, item ->
+            val selected = index == selectedTab
+            val color = if (liquid) {
+                if (selected) colors.onSurface else colors.onSurfaceVariant
+            } else if (vinchord) {
+                if (selected) colors.onPrimary else colors.onSurfaceVariant
+            } else {
+                animateColorAsState(
+                    if (selected) colors.onSurface else colors.onSurfaceVariant,
+                    label = "tabColor",
+                ).value
+            }
             Column(
                 Modifier
                     .weight(1f)
                     .fillMaxHeight()
+                    .then(if (liquid) Modifier.clip(RoundedCornerShape(24.dp))
+                    else if (vinchord) Modifier.clip(RoundedCornerShape(24.dp))
+                        .background(if (selected) colors.primary else androidx.compose.ui.graphics.Color.Transparent) else Modifier)
                     .selectable(
                         selected = selected,
                         role = Role.Tab,
@@ -462,7 +495,9 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
                                 navController.navigate(item.route) {
                                     popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                                     launchSingleTop = true
-                                    restoreState = true
+                                    // Restoring the start tab also restores the detail screen just popped
+                                    // from it. Home must always return to the top of the graph.
+                                    restoreState = item != tabs.first()
                                 }
                             }
                         },
@@ -470,7 +505,7 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Icon(if (selected) item.selectedIcon else item.icon, null, tint = color, modifier = Modifier.size(26.dp))
+                Icon(if (selected) item.selectedIcon else item.icon, null, tint = color, modifier = Modifier.size(if (vinchord) 21.dp else 26.dp))
                 Text(
                     stringResource(item.label),
                     style = MaterialTheme.typography.labelSmall,

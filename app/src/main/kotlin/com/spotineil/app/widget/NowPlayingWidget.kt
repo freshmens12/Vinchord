@@ -41,7 +41,7 @@ class NowPlayingWidget : GlanceAppWidget() {
 }
 
 private val lyricStripStyle = TextStyle(
-    color = ColorProvider(Color(0xFF1ED760)),
+    color = ColorProvider(Color(0xFFFF624F)),
     fontSize = 12.sp,
     fontWeight = FontWeight.Bold,
 )

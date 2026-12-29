@@ -99,7 +99,7 @@ data class SavedVideo(
 ) {
     private val parts get() = NAME.matchEntire(name)?.groupValues
 
-    /** It has the kind of name Spotineil gives: "Artist - Song (Music Video, 1080p).mp4". */
+    /** It has the kind of name Vinchord gives: "Artist - Song (Music Video, 1080p).mp4". */
     val isOurs: Boolean get() = parts != null
 
     val title: String get() = parts?.get(1) ?: name.substringBeforeLast('.')

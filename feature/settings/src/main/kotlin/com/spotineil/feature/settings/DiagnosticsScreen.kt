@@ -119,7 +119,7 @@ fun DiagnosticsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
 
 /** Everything the screen shows, as the text that goes into a bug report. */
 internal fun diagnosticsReport(context: Context, version: String): String = buildString {
-    appendLine("App: Spotineil $version")
+    appendLine("App: Vinchord $version")
     appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
     appendLine("Phone: ${Build.MANUFACTURER} ${Build.MODEL} (${Build.SUPPORTED_ABIS.firstOrNull().orEmpty()})")
     appendLine("Time: ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())}")

@@ -7,7 +7,7 @@
     <string name="settings_search">Buscar ajustes</string>
     <string name="settings_search_empty">No se encontraron ajustes</string>
     <string name="settings_search_close">Cerrar búsqueda</string>
-    <string name="settings_visit_site">Visitar el sitio de Spotineil</string>
+    <string name="settings_visit_site">Visitar el sitio de Vinchord</string>
     <string name="settings_player_display">Pantalla del reproductor</string>
     <string name="settings_player_display_desc">Elige dónde aparece el mini reproductor.</string>
     <string name="settings_player_display_bottom">Reproductor inferior</string>
@@ -152,6 +152,7 @@
     <string name="settings_theme_amoled">Negro AMOLED</string>
     <string name="settings_theme_glass">Cristal esmerilado</string>
     <string name="settings_theme_soft_glass">Cristal transparente</string>
+    <string name="settings_theme_liquid_glass">Cristal líquido</string>
     <string name="settings_theme_midnight">Azul medianoche</string>
     <string name="settings_theme_sepia">Papel sepia</string>
     <string name="settings_theme_high_contrast">Alto contraste</string>
@@ -163,6 +164,15 @@
     <string name="settings_background_choose_picture">Elegir una imagen</string>
     <string name="settings_background_choose_video">Elegir un vídeo</string>
     <string name="settings_background_remove">Quitar el fondo</string>
+    <string name="settings_accent_rose">Rosa intenso</string>
+    <string name="settings_accent_green">Verde</string>
+    <string name="settings_accent_coral">Coral</string>
+    <string name="settings_accent_teal">Verde azulado</string>
+    <string name="settings_accent_blue">Azul</string>
+    <string name="settings_accent_purple">Morado</string>
+    <string name="settings_accent_pink">Rosa</string>
+    <string name="settings_accent_orange">Naranja</string>
+    <string name="settings_accent_yellow">Amarillo</string>
     <string name="settings_accent">Color de acento</string>
     <string name="settings_text_size">Tamaño del texto</string>
     <string name="settings_text_size_desc">Qué tan grande es el texto de la app</string>
@@ -206,20 +216,20 @@
     <string name="settings_language_fil">Tagalog</string>
     <string name="settings_language_pt">Português</string>
     <string name="settings_logout">Cerrar sesión</string>
-    <string name="settings_logout_confirm">Tendrás que iniciar sesión con Spotify de nuevo para usar Spotineil.</string>
+    <string name="settings_logout_confirm">Tendrás que iniciar sesión con Spotify de nuevo para usar Vinchord.</string>
     <string name="settings_cancel">Cancelar</string>
     <string name="settings_close">Cerrar</string>
     <string name="settings_about">Acerca de</string>
     <string name="settings_version">Versión</string>
     <string name="settings_licenses">Licencias de código abierto</string>
-    <string name="settings_licenses_desc">Cada biblioteca y servicio que usa Spotineil, con su licencia</string>
+    <string name="settings_licenses_desc">Cada biblioteca y servicio que usa Vinchord, con su licencia</string>
     <string name="settings_source_code">Código fuente</string>
-    <string name="settings_source_code_desc">github.com/freshmens12/Spotineil</string>
+    <string name="settings_source_code_desc">github.com/freshmens12/Vinchord</string>
     <string name="settings_about_desc">Versión, código fuente y licencias de código abierto</string>
-    <string name="settings_share">Compartir Spotineil</string>
+    <string name="settings_share">Compartir Vinchord</string>
     <string name="settings_share_desc">Envía el enlace de descarga a un amigo</string>
-    <string name="settings_share_subject">Spotineil: reproductor de música gratis</string>
-    <string name="settings_share_text">Prueba Spotineil, un reproductor de música gratis para Android, sin cuenta y sin anuncios. Descárgalo aquí: %1$s</string>
+    <string name="settings_share_subject">Vinchord: reproductor de música gratis</string>
+    <string name="settings_share_text">Prueba Vinchord, un reproductor de música gratis para Android, sin cuenta y sin anuncios. Descárgalo aquí: %1$s</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_transition">Transición entre canciones</string>
     <string name="settings_transition_off">Desactivada</string>
@@ -232,8 +242,8 @@
     <string name="settings_licenses_services">Servicios y contenido</string>
     <string name="settings_licenses_note">Gracias a cada proyecto y comunidad de esta lista. La música, las portadas y las letras pertenecen a sus artistas y titulares de derechos.</string>
     <string name="settings_support">Apoya al desarrollador</string>
-    <string name="settings_support_desc">Spotineil es gratis. Si te gusta, puedes invitar un café al desarrollador.</string>
-    <string name="settings_attribution">Spotineil es un reproductor de música. Toda la música, las portadas y las letras pertenecen a sus respectivos artistas y titulares de derechos.</string>
+    <string name="settings_support_desc">Vinchord es gratis. Si te gusta, puedes invitar un café al desarrollador.</string>
+    <string name="settings_attribution">Vinchord es un reproductor de música. Toda la música, las portadas y las letras pertenecen a sus respectivos artistas y titulares de derechos.</string>
     <string name="settings_account">Cuenta</string>
     <string name="settings_spotify">Spotify</string>
     <string name="settings_spotify_desc">Conecta para ver tus playlists privadas y tus canciones favoritas</string>
@@ -248,7 +258,7 @@
     <string name="settings_backup_done">Copia guardada</string>
     <string name="settings_backup_failed">No se pudo guardar la copia</string>
     <string name="settings_restore_done">Restauradas %1$d canciones favoritas y %2$d playlists</string>
-    <string name="settings_restore_failed">Ese archivo no es una copia de Spotineil</string>
+    <string name="settings_restore_failed">Ese archivo no es una copia de Vinchord</string>
     <string name="settings_equalizer">Ecualizador</string>
     <string name="settings_off">Desactivado</string>
     <string name="settings_leveling">Nivelación de volumen</string>
@@ -274,7 +284,7 @@
     <string name="settings_animated_artwork">Portada animada de Apple Music</string>
     <string name="settings_animated_artwork_desc">Si un álbum tiene portada en movimiento en Apple Music, se reproduce en Reproduciendo. Se envían a Apple el nombre de la canción y del artista para encontrarla. Usa algo más de datos; desactivada con Ahorro de datos.</string>
     <string name="settings_download_folder">Guardar en</string>
-    <string name="settings_download_folder_default">Música/Spotineil (predeterminada)</string>
+    <string name="settings_download_folder_default">Música/Vinchord (predeterminada)</string>
     <string name="settings_download_folder_change">Cambiar</string>
     <string name="settings_download_folder_reset">Predeterminada</string>
     <string name="settings_download_folder_unavailable">Este teléfono no tiene selector de carpetas</string>
@@ -285,7 +295,7 @@
     <string name="settings_video_quality_desc">Se elige primero al descargar un video musical. Si el video no existe en ese tamaño, se elige el menor más cercano.</string>
     <string name="settings_video_format">Tipo de archivo de video</string>
     <string name="settings_video_folder">Guardar videos en</string>
-    <string name="settings_video_folder_default">Películas/Spotineil (predeterminada)</string>
+    <string name="settings_video_folder_default">Películas/Vinchord (predeterminada)</string>
     <string name="settings_download_ask">Preguntar siempre</string>
     <string name="settings_download_ask_desc">Elige el tipo de archivo en cada descarga. El de arriba ya aparece elegido.</string>
     <string name="settings_video_ask_desc">Elige la calidad y el tipo de archivo en cada descarga. Si está desactivado, se usan directamente las opciones de arriba.</string>
@@ -301,7 +311,7 @@
     <string name="settings_diagnostics_report">Compartir informe</string>
     <string name="settings_diagnostics_report_desc">Datos de la app, el último fallo y todos los hilos, como texto</string>
     <string name="settings_diagnostics_share">Compartir informe</string>
-    <string name="settings_diagnostics_subject">Diagnóstico de Spotineil</string>
+    <string name="settings_diagnostics_subject">Diagnóstico de Vinchord</string>
     <string name="settings_diagnostics_refresh">Actualizar</string>
     <string name="settings_crash_logs">Guardar registros de fallos</string>
     <string name="settings_crash_logs_desc">Guarda un informe en este teléfono cuando la app se detiene, para que puedas leerlo o compartirlo. No se envía nada por sí solo.</string>
@@ -341,7 +351,7 @@
     <string name="eq_import_failed">Ese archivo no es de presets</string>
     <string name="settings_google">Cuenta de Google</string>
     <string name="settings_google_sign_in">Iniciar sesión con Google</string>
-    <string name="settings_google_desc">Muestra tu correo en el panel de Spotineil, con lo que escuchas</string>
+    <string name="settings_google_desc">Muestra tu correo en el panel de Vinchord, con lo que escuchas</string>
     <string name="settings_google_sign_out">Cerrar sesión</string>
     <string name="settings_google_switch_account">Cambiar de cuenta</string>
     <string name="settings_google_account_options">Opciones de la cuenta</string>
@@ -381,4 +391,6 @@
     <string name="autoplay_blocked_empty">No hay artistas ni canciones bloqueados.</string>
     <string name="autoplay_blocked_unblock">Desbloquear</string>
     <string name="autoplay_blocked_clear">Borrar todo</string>
+    <string name="settings_interface_theme">Diseño</string>
+    <string name="settings_color_palette">Colores</string>
 </resources>

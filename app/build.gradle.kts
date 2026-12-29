@@ -20,23 +20,23 @@ android {
     defaultConfig {
         applicationId = "com.spotineil.app"
         // Releases bump these; -PappVersionName / -PappVersionCode override them (used to test updates).
-        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 37
-        versionName = (findProperty("appVersionName") as String?) ?: "1.29.0"
+        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 38
+        versionName = (findProperty("appVersionName") as String?) ?: "1.30.0"
 
         buildConfigField("String", "SPOTIFY_CLIENT_ID", "\"${secret("SPOTIFY_CLIENT_ID") ?: ""}\"")
         buildConfigField("String", "SPOTIFY_REDIRECT_URI", "\"spotineil://callback\"")
         // Where the app looks for new versions: the latest GitHub release of this repository.
-        buildConfigField("String", "UPDATE_URL", "\"https://api.github.com/repos/freshmens12/Spotineil/releases/latest\"")
+        buildConfigField("String", "UPDATE_URL", "\"https://api.github.com/repos/freshmens12/Vinchord/releases/latest\"")
         // Optional free key from https://devportal.jamendo.com — Jamendo is hidden without it.
         buildConfigField("String", "JAMENDO_CLIENT_ID", "\"${secret("JAMENDO_CLIENT_ID") ?: ""}\"")
         buildConfigField("String", "LASTFM_API_KEY", "\"${secret("LASTFM_API_KEY") ?: ""}\"")
         // The panel (the web app with the listeners, users and messages). The key is the same value
         // the panel has in SPOTINEIL_API_KEY; without it the app just skips the panel.
-        buildConfigField("String", "PANEL_URL", "\"https://spotineil.vercel.app\"")
+        buildConfigField("String", "PANEL_URL", "\"https://vinchord.vercel.app\"")
         buildConfigField("String", "PANEL_API_KEY", "\"${secret("SPOTINEIL_API_KEY") ?: ""}\"")
         // Listen Party real-time socket, straight to the Render party service (Vercel's rewrite
         // proxy carries no WebSocket upgrades). Blank would leave the app on REST polling only.
-        buildConfigField("String", "PARTY_WS_URL", "\"wss://spotineil-party.onrender.com\"")
+        buildConfigField("String", "PARTY_WS_URL", "\"wss://vinchord-party.onrender.com\"")
         // The panel's Google web client id. A client id is public, not a secret. The app uses it so
         // Google's account picker can open inside the app instead of a browser.
         buildConfigField(

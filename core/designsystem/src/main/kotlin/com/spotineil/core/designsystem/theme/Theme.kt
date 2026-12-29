@@ -1,5 +1,6 @@
 package com.spotineil.core.designsystem.theme
 
+import com.spotineil.core.model.InterfaceTheme
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,6 +42,9 @@ import kotlin.math.pow
 
 /** When true, components request smaller images (Settings → Data saver). */
 val LocalDataSaver = staticCompositionLocalOf { false }
+
+/** The layout switch never changes navigation or the playback engine. */
+val LocalVinchord = staticCompositionLocalOf { false }
 
 /** Extra bottom padding scrolling content needs so it isn't hidden by the mini player / nav bar. */
 val LocalBottomContentPadding = staticCompositionLocalOf<Dp> { 0.dp }
@@ -101,6 +105,14 @@ val SpotineilShapes = Shapes(
     medium = RoundedCornerShape(12.dp),
     large = RoundedCornerShape(16.dp),
     extraLarge = RoundedCornerShape(28.dp),
+)
+
+private val VinchordShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp),
 )
 
 private fun darkScheme(accent: Color, amoled: Boolean): ColorScheme {
@@ -207,6 +219,16 @@ private fun glassScheme(accent: Color): ColorScheme {
         onError = Color.Black,
     )
 }
+
+internal fun liquidGlassScheme(accent: Color): ColorScheme = glassScheme(accent).copy(
+    onPrimary = readableOn(accent),
+    onSurfaceVariant = Color(0xFFE3EAFB),
+    secondary = Color(0xFFCCEDFF),
+    surfaceContainerLow = Color.White.copy(alpha = 0.045f),
+    surfaceContainer = Color.White.copy(alpha = 0.08f),
+    surfaceContainerHigh = Color.White.copy(alpha = 0.115f),
+    outlineVariant = Color.White.copy(alpha = 0.23f),
+)
 
 // ---------------------------------------------------------------------------------------------
 // Soft glass: nearly invisible panels, so the person's own picture or video (or the accent
@@ -410,6 +432,7 @@ private fun Modifier.softGlassBackdrop(accent: Color): Modifier = drawBehind {
 @Composable
 fun Modifier.glassPanel(shape: Shape, fill: Float = 0.12f, scrim: Float = 0f): Modifier {
     if (!LocalGlass.current) return this
+    if (LocalLiquidGlass.current) return liquidPanel(shape, floating = true)
     val soft = LocalSoftGlass.current
     return this
         .clip(shape)
@@ -436,6 +459,7 @@ fun Modifier.glassPanel(shape: Shape, fill: Float = 0.12f, scrim: Float = 0f): M
  */
 @Composable
 fun opaqueBackground(): Color = when {
+    LocalLiquidGlass.current -> LiquidBase
     LocalSoftGlass.current -> SoftGlassBase
     LocalGlass.current -> GlassBase
     else -> MaterialTheme.colorScheme.background
@@ -447,6 +471,7 @@ private val SoftGlassOverlay = Color(0xFF15151F).copy(alpha = 0.92f)
 
 @Composable
 fun dialogContainer(): Color = when {
+    LocalLiquidGlass.current -> LiquidOverlay
     LocalSoftGlass.current -> SoftGlassOverlay
     LocalGlass.current -> GlassOverlay
     else -> MaterialTheme.colorScheme.surfaceContainerHigh
@@ -454,6 +479,7 @@ fun dialogContainer(): Color = when {
 
 @Composable
 fun sheetContainer(): Color = when {
+    LocalLiquidGlass.current -> LiquidOverlay
     LocalSoftGlass.current -> SoftGlassOverlay
     LocalGlass.current -> GlassOverlay
     else -> MaterialTheme.colorScheme.surfaceContainerLow
@@ -461,6 +487,7 @@ fun sheetContainer(): Color = when {
 
 @Composable
 fun menuContainer(): Color = when {
+    LocalLiquidGlass.current -> LiquidOverlay
     LocalSoftGlass.current -> SoftGlassOverlay
     LocalGlass.current -> GlassOverlay
     else -> MaterialTheme.colorScheme.surfaceContainer
@@ -482,7 +509,7 @@ private fun Color.darken(fraction: Float) = Color(red * (1 - fraction), green * 
 fun isAppInDarkTheme(mode: ThemeMode): Boolean = when (mode) {
     ThemeMode.System -> isSystemInDarkTheme()
     ThemeMode.Light -> false
-    ThemeMode.Dark, ThemeMode.Amoled, ThemeMode.Glass, ThemeMode.SoftGlass, ThemeMode.Midnight -> true
+    ThemeMode.Dark, ThemeMode.Amoled, ThemeMode.Glass, ThemeMode.SoftGlass, ThemeMode.LiquidGlass, ThemeMode.Midnight -> true
     ThemeMode.HighContrast -> true
     ThemeMode.Sepia -> false
 }
@@ -490,7 +517,7 @@ fun isAppInDarkTheme(mode: ThemeMode): Boolean = when (mode) {
 @Composable
 fun SpotineilTheme(
     themeMode: ThemeMode = ThemeMode.Dark,
-    accent: AccentColor = AccentColor.Green,
+    accent: AccentColor = AccentColor.Coral,
     dataSaver: Boolean = false,
     useSystemColors: Boolean = false,
     font: AppFont = AppFont.Manrope,
@@ -501,17 +528,19 @@ fun SpotineilTheme(
     /** Stops decorative movement (Settings → Appearance → Reduce motion, or the phone's
      * "Remove animations"). Kept at the end of the parameter list. */
     reduceMotion: Boolean = false,
+    interfaceTheme: InterfaceTheme = InterfaceTheme.Vinchord,
     content: @Composable () -> Unit,
 ) {
+    val vinchord = interfaceTheme == InterfaceTheme.Vinchord
     val accentColor = Color(accent.argb)
     val highContrast = themeMode == ThemeMode.HighContrast
     val glass = themeMode == ThemeMode.Glass
     val softGlass = themeMode == ThemeMode.SoftGlass
-    val seeThrough = glass || softGlass
-    // Each glass theme paints its own backdrop, but only when the person has not chosen a
-    // background of their own: Frosted glass the navy one, Soft glass the neutral charcoal one.
+    val liquid = themeMode == ThemeMode.LiquidGlass
+    val seeThrough = glass || softGlass || liquid
+    // Liquid Glass records its wallpaper separately so cards never sample themselves.
     val backdropPaint = when {
-        !seeThrough || customBackground -> Modifier
+        !seeThrough || customBackground || liquid -> Modifier
         softGlass -> Modifier.softGlassBackdrop(accentColor)
         else -> Modifier.glassBackdrop(accentColor)
     }
@@ -519,7 +548,7 @@ fun SpotineilTheme(
     val context = LocalContext.current
     val dynamic = useSystemColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val scheme = when {
-        // Both glass themes are see-through: the picture, video or gradient behind shows through.
+        liquid -> liquidGlassScheme(accentColor)
         glass -> glassScheme(accentColor)
         softGlass -> softGlassScheme(accentColor)
         themeMode == ThemeMode.HighContrast -> highContrastScheme(accentColor)
@@ -527,6 +556,14 @@ fun SpotineilTheme(
         themeMode == ThemeMode.Sepia -> sepiaScheme(accentColor)
         dynamic && dark -> dynamicDarkColorScheme(context)
         dynamic -> dynamicLightColorScheme(context)
+        vinchord && dark && themeMode != ThemeMode.Amoled -> darkScheme(accentColor, false).copy(
+            background = Color(0xFF100F12), surface = Color(0xFF100F12),
+            onSurface = Color(0xFFFFF6E8), onBackground = Color(0xFFFFF6E8),
+            onSurfaceVariant = Color(0xFFC3B8B4), surfaceVariant = Color(0xFF29262B),
+            surfaceContainerLowest = Color(0xFF0D0C0E), surfaceContainerLow = Color(0xFF1A191D),
+            surfaceContainer = Color(0xFF222025), surfaceContainerHigh = Color(0xFF302C30),
+            surfaceContainerHighest = Color(0xFF3A3538), outlineVariant = Color(0xFF433C3D),
+        )
         dark -> darkScheme(accentColor, amoled = themeMode == ThemeMode.Amoled)
         else -> lightScheme(accentColor)
     }
@@ -555,8 +592,11 @@ fun SpotineilTheme(
     }
     val typography = remember(font, textSize) { appTypography(font, textSize.scale) }
     CompositionLocalProvider(
+        LocalVinchord provides vinchord,
         LocalDataSaver provides dataSaver,
         LocalGlass provides seeThrough,
+        LocalLiquidGlass provides liquid,
+        LocalLiquidLayers provides rememberLiquidLayers(liquid),
         LocalSoftGlass provides softGlass,
         LocalReduceMotion provides reduceMotion,
         LocalTextScale provides textSize.scale,
@@ -564,7 +604,7 @@ fun SpotineilTheme(
         MaterialTheme(
             colorScheme = textScheme,
             typography = typography,
-            shapes = SpotineilShapes,
+            shapes = if (vinchord) VinchordShapes else SpotineilShapes,
         ) {
             // Always the same Box: wrapping the content only for one theme would rebuild the whole app
             // (and send it back to Home) every time the theme is switched to or from a glass theme.

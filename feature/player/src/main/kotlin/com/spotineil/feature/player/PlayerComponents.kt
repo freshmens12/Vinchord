@@ -2,6 +2,8 @@
 
 package com.spotineil.feature.player
 
+import androidx.compose.foundation.border
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -10,6 +12,8 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import com.spotineil.core.designsystem.theme.LocalGlass
+import com.spotineil.core.designsystem.theme.LocalLiquidGlass
+import com.spotineil.core.designsystem.theme.liquidPanel
 import com.spotineil.core.designsystem.theme.glassPanel
 import com.spotineil.core.designsystem.theme.opaqueBackground
 import androidx.compose.foundation.background
@@ -139,14 +143,16 @@ fun MiniPlayer(
     // over artwork, always light
     val tint = lerp(dominant.copy(alpha = 1f), Color.Black, 0.45f)
     val glass = LocalGlass.current
-    val shape = RoundedCornerShape(if (glass) 20.dp else 8.dp)
+    val vinchord = LocalVinchord.current
+    val shape = RoundedCornerShape(if (vinchord) 24.dp else if (glass) 20.dp else 8.dp)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp)
+            .padding(horizontal = if (vinchord) 12.dp else 8.dp)
             .heightIn(min = 60.dp)
-            // Soft glass: a frosted panel; otherwise the artwork-tinted bar.
+            // Glass themes sample the screen below the mini player.
             .then(if (glass) Modifier.glassPanel(shape, fill = 0.14f, scrim = 0.94f) else Modifier.clip(shape).background(tint))
+            .then(if (vinchord && !LocalLiquidGlass.current) Modifier.border(1.dp, Color.White.copy(alpha = 0.15f), shape) else Modifier)
             .clickable(onClick = actions.onExpand)
             .pointerInput(Unit) {
                 detectVerticalDragGestures { _, dragAmount -> if (dragAmount < -12) actions.onExpand() }
@@ -154,7 +160,7 @@ fun MiniPlayer(
             .testTag("mini_player"),
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            CoverImage(track.imageUrl, null, artworkModifier.size(44.dp), shape = RoundedCornerShape(6.dp))
+            CoverImage(track.imageUrl, null, artworkModifier.size(44.dp), shape = if (vinchord) CircleShape else RoundedCornerShape(6.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -185,10 +191,12 @@ fun MiniPlayer(
                     )
                 }
             }
-            IconButton(onClick = actions.onTogglePlay, modifier = Modifier.testTag("mini_play_pause")) {
+            IconButton(onClick = actions.onTogglePlay, modifier = Modifier.testTag("mini_play_pause")
+                .then(if (vinchord) Modifier.padding(4.dp).size(40.dp).clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary) else Modifier)) {
                 if (state.playback.isLoading) {
                     CircularProgressIndicator(
-                        color = Color.White,
+                        color = if (vinchord) MaterialTheme.colorScheme.onPrimary else Color.White,
                         strokeWidth = 3.dp,
                         modifier = Modifier.size(32.dp),
                     )
@@ -196,8 +204,8 @@ fun MiniPlayer(
                     Icon(
                         if (state.playback.isPlaying || state.playback.isBuffering) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         stringResource(if (state.playback.isPlaying || state.playback.isBuffering) R.string.player_pause else R.string.player_play),
-                        tint = Color.White,
-                        modifier = Modifier.size(32.dp),
+                        tint = if (vinchord) MaterialTheme.colorScheme.onPrimary else Color.White,
+                        modifier = Modifier.size(if (vinchord) 25.dp else 32.dp),
                     )
                 }
             }
@@ -205,7 +213,7 @@ fun MiniPlayer(
         LinearProgressIndicator(
             progress = { state.progress },
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 8.dp).height(2.dp),
-            color = Color.White,
+            color = if (vinchord) MaterialTheme.colorScheme.primary else Color.White,
             trackColor = Color.White.copy(alpha = 0.22f),
             drawStopIndicator = {},
             gapSize = 0.dp,
@@ -390,7 +398,8 @@ fun FullPlayer(
             )
             Box(
                 Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(listOf(dominant.copy(alpha = 0.85f), background.copy(alpha = 0.9f), background)),
+                    if (LocalVinchord.current) Brush.verticalGradient(listOf(background, dominant.copy(alpha = 0.45f), background, background))
+                    else Brush.verticalGradient(listOf(dominant.copy(alpha = 0.85f), background.copy(alpha = 0.9f), background)),
                 ),
             )
         }
@@ -744,8 +753,8 @@ private fun SeekBar(state: PlayerUiState, onSeek: (Long) -> Unit) {
             },
             enabled = state.playback.restrictions.canSeek && duration > 0,
             colors = SliderDefaults.colors(
-                thumbColor = MaterialTheme.colorScheme.onSurface,
-                activeTrackColor = MaterialTheme.colorScheme.onSurface,
+                thumbColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                activeTrackColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 inactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
             ),
             modifier = Modifier.testTag("seek_bar"),
@@ -766,7 +775,7 @@ private fun Controls(state: PlayerUiState, actions: PlayerActions, layout: com.s
     val active = MaterialTheme.colorScheme.primary
     val normal = MaterialTheme.colorScheme.onSurface
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        Modifier.fillMaxWidth().padding(vertical = 8.dp).liquidPanel(RoundedCornerShape(36.dp)),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -781,8 +790,11 @@ private fun Controls(state: PlayerUiState, actions: PlayerActions, layout: com.s
         FilledIconButton(
             onClick = actions.onTogglePlay,
             modifier = Modifier.size(72.dp).testTag("full_play_pause"),
-            shape = CircleShape,
-            colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.onSurface, contentColor = MaterialTheme.colorScheme.inverseOnSurface),
+            shape = if (LocalVinchord.current) RoundedCornerShape(25.dp) else CircleShape,
+            colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                contentColor = if (LocalVinchord.current) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.inverseOnSurface,
+            ),
         ) {
             if (state.playback.isLoading) {
                 CircularProgressIndicator(

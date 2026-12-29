@@ -251,7 +251,7 @@ internal fun cachedArtwork(url: String, px: Int): Bitmap? = artCache.get(cacheKe
 @Composable
 internal fun Cover(art: Bitmap?, size: Dp, modifier: GlanceModifier = GlanceModifier) {
     Image(
-        provider = if (art != null) ImageProvider(art) else ImageProvider(R.drawable.ic_spotineil_mark),
+        provider = if (art != null) ImageProvider(art) else ImageProvider(com.spotineil.core.designsystem.R.drawable.ic_vinchord),
         contentDescription = null,
         modifier = modifier.size(size),
     )

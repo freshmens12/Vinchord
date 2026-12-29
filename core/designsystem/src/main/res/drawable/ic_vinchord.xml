@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The red gap in the vinyl forms a V down to the spindle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#FF3022"
+        android:pathData="M24,0H76Q100,0 100,24V76Q100,100 76,100H24Q0,100 0,76V24Q0,0 24,0Z" />
+    <path android:fillColor="#0B090A"
+        android:pathData="M36,12.53A40,40 0,0 1,64,12.53L50,44Z M25.4,18.46L44,56L56,56L74.6,18.46A40,40 0,1 1,25.4,18.46Z" />
+    <path android:strokeColor="#FFF6DA" android:strokeWidth="2.4" android:strokeLineCap="round"
+        android:pathData="M21,34Q13,47 19.6,62 M24.5,41Q22,47 23.5,53" />
+    <path android:fillColor="#FFF6DA" android:pathData="M41,59A9,9 0,1 1,59,59A9,9 0,1 1,41,59Z" />
+    <path android:fillColor="#0B090A" android:pathData="M48,59A2,2 0,1 1,52,59A2,2 0,1 1,48,59Z" />
+</vector>

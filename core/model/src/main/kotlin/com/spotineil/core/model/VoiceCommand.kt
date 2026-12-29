@@ -92,9 +92,9 @@ object VoiceCommands {
         for (prefix in listOf("hey google ", "ok google ", "okay google ", "hey spotify ")) {
             text = text.removePrefix(prefix)
         }
-        // The app's name is never part of a title, wherever it sits: "play X on Spotineil".
-        text = text.replace(Regex("\\b(?:on|in|from|sa)\\s+spotineil(?:\\s+app)?\\b"), " ")
-            .replace(Regex("\\bspotineil(?:\\s+app)?\\b"), " ")
+        // The app's name is never part of a title, wherever it sits: "play X on Vinchord".
+        text = text.replace(Regex("\\b(?:on|in|from|sa)\\s+(?:vinchord|spotineil)(?:\\s+app)?\\b"), " ")
+            .replace(Regex("\\b(?:vinchord|spotineil)(?:\\s+app)?\\b"), " ")
             .replace(Regex("\\s+"), " ")
             .trim()
         for (suffix in listOf(" please", " for me", " right now", " now")) {

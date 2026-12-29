@@ -13,4 +13,5 @@
     <string name="ds_play">Play</string>
     <string name="ds_shuffle_play">Shuffle play</string>
     <string name="ds_back">Back</string>
+    <string name="vinchord_brand" translatable="false">Vinchord</string>
 </resources>

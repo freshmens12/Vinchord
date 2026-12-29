@@ -1,5 +1,6 @@
 package com.spotineil.feature.discover.free
 
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -318,6 +319,7 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
         viewModel.onScreenShown()
         onPauseOrDispose { }
     }
+    val vinchord = LocalVinchord.current
     val r = state.remote
     val music = filter == HomeFilter.All || filter == HomeFilter.Music
     val radioOn = filter == HomeFilter.All || filter == HomeFilter.Radio
@@ -391,7 +393,14 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
             item(key = "chips") {
                 val unread by viewModel.unread.collectAsStateWithLifecycle()
                 val account by viewModel.account.collectAsStateWithLifecycle()
-                Row(Modifier.statusBarsPadding().padding(top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (vinchord) {
+                    VinchordHeader(
+                        stringResource(com.spotineil.core.designsystem.R.string.vinchord_brand),
+                        nav.onSettings, Modifier.statusBarsPadding(), account?.name ?: account?.email, account?.pictureUrl,
+                    ) { NotificationsBell(unread, nav.onNotifications) }
+                    FilterPills(HomeFilter.entries, filter, { stringResource(it.label) }, { filter = it },
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
+                } else Row(Modifier.statusBarsPadding().padding(top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     // The profile button and the bell stay put; only the filter pills scroll. The
                     // microphone is a round button that floats on the screen (see FloatingVoiceButton).
                     Box(Modifier.padding(start = 16.dp)) {
@@ -409,7 +418,17 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
                     NotificationsBell(unread = unread, onClick = nav.onNotifications, endPadding = 4.dp)
                 }
             }
-            item(key = "tiles") { HomeTiles(state, filter, viewModel, nav) }
+            if (vinchord && music) {
+                item(key = "records") {
+                    val songs = r.youTube.orEmpty()
+                    RecordShelf(songs, state.likedCount, nav.onLikedSongs) { index ->
+                        viewModel.playYouTube(songs, index)
+                        nav.onYouTubePlayer()
+                    }
+                }
+                item(key = "links") { QuickLinks(nav) }
+            }
+            item(key = "tiles") { HomeTiles(state, filter, viewModel, nav, vinchord) }
             if (music) {
                 item(key = "continue") {
                     val session by viewModel.youTubeSession.collectAsStateWithLifecycle()
@@ -709,7 +728,7 @@ private fun ContinueListeningCard(session: YouTubeSession, onClick: () -> Unit) 
 
 /** Liked Songs + the most recent things you played, as 2-column tiles. */
 @Composable
-private fun HomeTiles(state: FreeHomeUiState, filter: HomeFilter, viewModel: FreeHomeViewModel, nav: FreeNavigation) {
+private fun HomeTiles(state: FreeHomeUiState, filter: HomeFilter, viewModel: FreeHomeViewModel, nav: FreeNavigation, vinchord: Boolean) {
     val recents = state.recents.filter {
         when (filter) {
             HomeFilter.All -> true
@@ -719,7 +738,7 @@ private fun HomeTiles(state: FreeHomeUiState, filter: HomeFilter, viewModel: Fre
         }
     }
     val tiles = buildList<@Composable (Modifier) -> Unit> {
-        if (filter == HomeFilter.All || filter == HomeFilter.Music) {
+        if (!vinchord && (filter == HomeFilter.All || filter == HomeFilter.Music)) {
             add { m -> QuickTile(stringResource(R.string.free_liked_songs), nav.onLikedSongs, m) { LikedArt() } }
         }
         recents.take(if (isEmpty()) 8 else 7).forEach { item ->
@@ -752,5 +771,11 @@ private fun HomeTiles(state: FreeHomeUiState, filter: HomeFilter, viewModel: Fre
             }
         }
     }
-    if (tiles.isNotEmpty()) QuickTileGrid(tiles)
+    if (tiles.isNotEmpty()) {
+        if (vinchord) {
+            Shelf(stringResource(R.string.free_recently_played), tiles.indices.toList(), key = { it }) { index ->
+                tiles[index](Modifier.width(196.dp))
+            }
+        } else QuickTileGrid(tiles)
+    }
 }

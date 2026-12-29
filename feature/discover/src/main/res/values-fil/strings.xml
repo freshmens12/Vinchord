@@ -15,7 +15,7 @@
     <string name="discover_no_stations">Walang nahanap na istasyon</string>
     <string name="discover_free_footnote">Mga buong kantang libreng ibinabahagi ng mga independent na artist. Lalabas lang ang download button kapag pinapayagan ito ng artist.</string>
     <string name="discover_download">I-download</string>
-    <string name="discover_download_started">Dina-download sa Music/Spotineil…</string>
+    <string name="discover_download_started">Dina-download sa Music/Vinchord…</string>
     <string name="discover_download_failed">Hindi ma-download ang track na ito.</string>
     <string name="discover_radio_favorites">Mga istasyon mo</string>
     <string name="discover_radio_local">Sikat sa %1$s</string>
@@ -97,7 +97,7 @@
     <string name="yt_pause">I-pause</string>
     <string name="yt_lyrics">Lyrics</string>
     <string name="yt_up_next">Susunod</string>
-    <string name="yt_trending">Trending na musika sa Spotineil</string>
+    <string name="yt_trending">Trending na musika sa Vinchord</string>
     <string name="yt_songs">Mga kanta</string>
     <string name="yt_genre">%1$s</string>
     <string name="yt_error_embed">Hindi mapapatugtog ang kantang ito ngayon. Lalaktawan.</string>
@@ -183,7 +183,7 @@
     <string name="discovery_because_you_liked">Dahil nagustuhan mo si %1$s</string>
     <string name="discovery_rediscover">Balikan</string>
     <string name="discovery_go_to_artist">Pumunta sa artist</string>
-    <string name="wrapped_title">Spotineil Wrapped</string>
+    <string name="wrapped_title">Vinchord Wrapped</string>
     <string name="wrapped_row_desc">Ang mga nangungunang kanta, artist at minuto mo</string>
     <string name="wrapped_month">Ngayong buwan</string>
     <string name="wrapped_year">Ngayong taon</string>
@@ -196,7 +196,7 @@
     <string name="wrapped_top_artists">Mga nangungunang artist</string>
     <plurals name="wrapped_plays"><item quantity="one">%1$d beses</item><item quantity="other">%1$d beses</item></plurals>
     <string name="wrapped_share">I-share</string>
-    <string name="wrapped_share_text">Ang Spotineil Wrapped ko: %1$d minuto ng musika, nangungunang artist si %2$s.</string>
+    <string name="wrapped_share_text">Ang Vinchord Wrapped ko: %1$d minuto ng musika, nangungunang artist si %2$s.</string>
     <string name="wrapped_play_story">Tingnan ang Wrapped mo</string>
     <string name="wrapped_story_intro_title">Ang musika mo,
 nakabalot</string>
@@ -220,7 +220,7 @@ Wrapped mo</string>
     <string name="wrapped_replay">Tingnan muli</string>
     <string name="free_voice_search">Maghanap gamit ang boses</string>
     <string name="free_voice_prompt">Sabihin ang kanta, o “pause”, “next”, “forward 10 seconds”</string>
-    <string name="free_voice_listening">Nakikinig ang Spotineil</string>
+    <string name="free_voice_listening">Nakikinig ang Vinchord</string>
     <string name="free_voice_unavailable">Walang voice search sa teleponong ito</string>
     <string name="free_find_in_list">Hanapin sa listahang ito</string>
     <string name="discovery_playlist">Playlist</string>
@@ -309,7 +309,7 @@ Wrapped mo</string>
     <string name="party_nothing_playing">Mag-play muna ng kanta, tapos gumawa ng party.</string>
     <string name="party_code_is">Ang party code mo</string>
     <string name="party_members">Mga miyembro: %1$s</string>
-    <string name="party_host_hint">Ang telepono mo ang tumutugtog para sa lahat. Panatilihing bukas ang Spotineil.</string>
+    <string name="party_host_hint">Ang telepono mo ang tumutugtog para sa lahat. Panatilihing bukas ang Vinchord.</string>
     <string name="party_guest_hint">Sinusundan mo ang host. Ang pagplay mo ay sumusunod sa kanila.</string>
     <string name="party_leave">Umalis sa party</string>
     <string name="party_end">Tapusin ang party</string>
@@ -505,7 +505,7 @@ Wrapped mo</string>
     <string name="party_recap_added_by_host">Idinagdag ng host</string>
     <string name="party_recap_share">I-share</string>
     <string name="party_recap_done">Tapos</string>
-    <string name="party_recap_share_text">Ang party recap ko sa Spotineil</string>
+    <string name="party_recap_share_text">Ang party recap ko sa Vinchord</string>
     <string name="party_recap_empty">Walang napatugtog sa party na ito.</string>
     <string name="party_chat_reply">Sagutin</string>
     <string name="party_chat_replying_to">Sagot kay %1$s</string>

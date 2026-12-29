@@ -44,7 +44,7 @@ internal object OggOpusTags {
             if (title.isNotBlank()) add("TITLE=$title")
             if (artist.isNotBlank()) add("ARTIST=$artist")
         }.map { it.toByteArray(Charsets.UTF_8) }
-        val vendor = "Spotineil".toByteArray(Charsets.UTF_8)
+        val vendor = "Vinchord".toByteArray(Charsets.UTF_8)
         val out = ByteArrayOutputStream()
         out.write("OpusTags".toByteArray(Charsets.US_ASCII))
         out.write(le32(vendor.size)); out.write(vendor)

@@ -6,6 +6,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -378,10 +379,18 @@ class PanelClient @Inject constructor(
             if (res.code == 404) return null
             if (!res.isSuccessful) throw java.io.IOException("Account backup: HTTP ${res.code}")
             val text = res.body.string()
-            if (text.isBlank()) return null
-            val obj = json.parseToJsonElement(text).jsonObject
-            _banInfo.value = banInfoFrom(obj)
-            return obj["json"]?.jsonPrimitive?.contentOrNullSafe()
+            val obj = runCatching { json.parseToJsonElement(text) as? JsonObject }.getOrNull()
+                ?: throw java.io.IOException("Invalid account backup response")
+            val ban = banInfoFrom(obj)
+            _banInfo.value = ban
+            if (ban.banned) throw java.io.IOException("Account backup unavailable")
+            // Only an explicit null or a 404 means that the account has no backup.
+            val saved = obj["json"]
+            if (saved === JsonNull) return null
+            if (saved !is JsonPrimitive || !saved.isString || saved.content.isBlank()) {
+                throw java.io.IOException("Missing account backup data")
+            }
+            return saved.content
         }
     }
 

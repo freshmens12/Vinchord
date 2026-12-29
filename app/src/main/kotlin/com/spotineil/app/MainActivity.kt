@@ -1,5 +1,8 @@
 package com.spotineil.app
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.core.view.WindowCompat
+import com.spotineil.core.designsystem.theme.isAppInDarkTheme
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
 import android.app.RemoteAction
@@ -102,9 +105,19 @@ class MainActivity : AppCompatActivity() {
             val ready = state as? MainUiState.Ready
             val settings = ready?.settings
             val context = androidx.compose.ui.platform.LocalContext.current
+            val themeMode = settings?.themeMode ?: com.spotineil.core.model.ThemeMode.Dark
+            // The app's palette can be dark even when Android is set to light, and vice versa.
+            val darkBars = isAppInDarkTheme(themeMode)
+            LaunchedEffect(darkBars) {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !darkBars
+                    isAppearanceLightNavigationBars = !darkBars
+                }
+            }
             SpotineilTheme(
-                themeMode = settings?.themeMode ?: com.spotineil.core.model.ThemeMode.Dark,
-                accent = settings?.accent ?: com.spotineil.core.model.AccentColor.Green,
+                themeMode = themeMode,
+                interfaceTheme = settings?.interfaceTheme ?: com.spotineil.core.model.InterfaceTheme.Vinchord,
+                accent = settings?.accent ?: com.spotineil.core.model.AccentColor.Coral,
                 dataSaver = settings?.dataSaver ?: false,
                 useSystemColors = settings?.useSystemColors ?: false,
                 font = settings?.font ?: com.spotineil.core.model.AppFont.Manrope,
@@ -116,7 +129,7 @@ class MainActivity : AppCompatActivity() {
                 AppBackground(
                     uri = settings?.backgroundUri,
                     isVideo = settings?.backgroundIsVideo == true,
-                    themeMode = settings?.themeMode ?: com.spotineil.core.model.ThemeMode.Dark,
+                    themeMode = themeMode,
                 ) {
                     // Root Surface gives every screen (incl. login, outside any Scaffold) the theme's
                     // background and onBackground content color.
@@ -153,7 +166,8 @@ class MainActivity : AppCompatActivity() {
      */
     private fun handlePanelIntent(intent: Intent?) {
         val data = intent?.data ?: return
-        val appLink = data.scheme == "https" && data.host == "spotineil.vercel.app" &&
+        val appLink = data.scheme == "https" &&
+            (data.host == "vinchord.vercel.app" || data.host == "spotineil.vercel.app") &&
             data.path == "/api/v1/auth/app"
         if (data.scheme != "spotineil" || data.host != "panel") {
             if (!appLink) return

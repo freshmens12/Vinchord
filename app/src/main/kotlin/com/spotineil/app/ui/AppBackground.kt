@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -25,6 +25,7 @@ import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
 import coil.compose.AsyncImage
 import com.spotineil.core.designsystem.theme.LocalReduceMotion
+import com.spotineil.core.designsystem.theme.liquidWallpaper
 import com.spotineil.core.designsystem.theme.isAppInDarkTheme
 import com.spotineil.core.model.ThemeMode
 
@@ -48,26 +49,23 @@ fun AppBackground(
     // The same Box with the same children in the same order whether or not a background is set, so
     // picking one never moves the content to another slot and resets the screen underneath.
     Box(modifier.fillMaxSize()) {
-        if (mediaUri != null) {
-            if (isVideo) {
-                LoopingBackgroundVideo(mediaUri, Modifier.fillMaxSize(), still = reducedMotion)
-            } else {
-                AsyncImage(
-                    model = mediaUri,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                )
+        if (mediaUri != null || themeMode == ThemeMode.LiquidGlass) {
+            Box(Modifier.matchParentSize().liquidWallpaper(custom = mediaUri != null)) {
+                if (mediaUri != null) {
+                    if (isVideo) {
+                        LoopingBackgroundVideo(mediaUri, Modifier.fillMaxSize(), still = reducedMotion)
+                    } else {
+                        AsyncImage(
+                            model = mediaUri,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    val haze = if (dark) Color.Black.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.55f)
+                    Box(Modifier.fillMaxSize().background(haze))
+                }
             }
-            // A haze over the picture or video: the theme's text stays readable, and the media is
-            // still clearly there.
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(
-                        if (dark) Color.Black.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.55f),
-                    ),
-            )
         }
         content()
     }

@@ -56,12 +56,12 @@ private fun PlayerContent(context: Context, now: NowPlaying) {
     val center = TextStyle(color = Fg, fontSize = titleStyle.fontSize, fontWeight = titleStyle.fontWeight, textAlign = TextAlign.Center)
     val centerSub = TextStyle(color = Sub, fontSize = subtitleStyle.fontSize, textAlign = TextAlign.Center)
     val lyricStyle = TextStyle(
-        color = ColorProvider(Color(0xFF1ED760)),
+        color = ColorProvider(Color(0xFFFF624F)),
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
     )
     val centerLyric = TextStyle(
-        color = ColorProvider(Color(0xFF1ED760)),
+        color = ColorProvider(Color(0xFFFF624F)),
         fontSize = subtitleStyle.fontSize,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,

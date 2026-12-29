@@ -1,6 +1,7 @@
 package com.spotineil.core.data
 
 import com.spotineil.core.data.repository.SpotineilBackup
+import com.spotineil.core.data.repository.decodeLibraryBackup
 import kotlinx.serialization.json.Json
 import org.junit.Test
 import org.junit.Assert.assertEquals
@@ -27,9 +28,17 @@ class BackupFoldersTest {
     }
 
     @Test
+    fun invalidLibraryFailsBeforeReplacement() {
+        for (text in listOf("{}", """{"error":"unavailable"}""", """{"format":2,"liked":[]}""")) {
+            org.junit.Assert.assertThrows(IllegalArgumentException::class.java) { json.decodeLibraryBackup(text) }
+        }
+        assertTrue(json.decodeLibraryBackup("""{"liked":[]}""").liked.isEmpty())
+    }
+
+    @Test
     fun oldBackupWithoutFoldersStillDecodes() {
         val old = """{"format":1,"appVersion":"1.27.0","createdAt":5,"playlists":[{"id":"p1","name":"Old","createdAt":1,"updatedAt":2,"source":null}]}"""
-        val back = json.decodeFromString(SpotineilBackup.serializer(), old)
+        val back = json.decodeLibraryBackup(old)
         assertEquals(1, back.playlists.size)
         assertNull(back.playlists.single().folderId)
         assertTrue(back.playlistFolders.isEmpty())

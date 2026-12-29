@@ -1,5 +1,6 @@
 package com.spotineil.feature.discover.free
 
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.ui.text.font.FontWeight
@@ -39,6 +40,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LibraryMusic
@@ -207,23 +209,34 @@ fun FreeLibraryRoute(nav: FreeNavigation, viewModel: FreeLibraryViewModel = hilt
     // arguments (Liked Songs, History, Wrapped, the listening map) fill the right pane
     // instead of opening a new screen; everything else still navigates as before.
     val twoPane = com.spotineil.core.ui.IsTwoPane()
+    val vinchord = LocalVinchord.current
     var pane by remember { mutableStateOf<LibraryPane?>(null) }
     val paneNav = nav.copy(onBack = { pane = null })
 
     val content: @Composable () -> Unit = {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalBottomContentPadding.current + 16.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("library_list"), contentPadding = PaddingValues(bottom = LocalBottomContentPadding.current + 16.dp)) {
         item(key = "title") { ScreenTitle(stringResource(R.string.free_library_title), nav.onSettings, Modifier.statusBarsPadding()) }
         item(key = "filters") {
             FilterPills(LibraryFilter.entries, filter, { stringResource(it.label) }, { filter = it; pane = null }, Modifier.padding(bottom = 8.dp))
         }
         if (filter == LibraryFilter.All) {
-            item(key = "liked") {
-                LibraryRow(stringResource(R.string.free_liked_songs), pluralStringResource(R.plurals.free_liked_count, state.likedCount, state.likedCount), { if (twoPane) pane = LibraryPane.Liked else nav.onLikedSongs() }) { m ->
-                    LikedArt(m)
+            if (vinchord) {
+                item(key = "collection") {
+                    LibraryHighlights(
+                        state.likedCount,
+                        onLiked = { if (twoPane) pane = LibraryPane.Liked else nav.onLikedSongs() },
+                        onHistory = { if (twoPane) pane = LibraryPane.History else nav.onHistory() },
+                    )
                 }
-            }
-            item(key = "history") {
-                LibraryRow(stringResource(R.string.free_history), stringResource(R.string.free_history_desc), { if (twoPane) pane = LibraryPane.History else nav.onHistory() }) { m -> HistoryArt(m) }
+            } else {
+                item(key = "liked") {
+                    LibraryRow(stringResource(R.string.free_liked_songs), pluralStringResource(R.plurals.free_liked_count, state.likedCount, state.likedCount), { if (twoPane) pane = LibraryPane.Liked else nav.onLikedSongs() }) { m ->
+                        LikedArt(m)
+                    }
+                }
+                item(key = "history") {
+                    LibraryRow(stringResource(R.string.free_history), stringResource(R.string.free_history_desc), { if (twoPane) pane = LibraryPane.History else nav.onHistory() }) { m -> HistoryArt(m) }
+                }
             }
             item(key = "onThisDay") {
                 LibraryRow(stringResource(R.string.on_this_day_title), stringResource(R.string.on_this_day_desc), nav.onOnThisDay) { m ->

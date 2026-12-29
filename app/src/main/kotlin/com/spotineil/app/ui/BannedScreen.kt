@@ -55,7 +55,7 @@ fun BannedScreen(deviceId: String, email: String?, supportUrl: String?) {
     val context = LocalContext.current
 
     fun openSupport() {
-        val base = supportUrl?.takeIf { it.isNotBlank() } ?: "https://spotineil.vercel.app/support"
+        val base = supportUrl?.takeIf { it.isNotBlank() } ?: "https://vinchord.vercel.app/support"
         val uri = Uri.parse(base).buildUpon()
             .appendQueryParameter("device_id", deviceId)
             .apply { if (!email.isNullOrBlank()) appendQueryParameter("email", email) }
@@ -100,7 +100,7 @@ fun BannedScreen(deviceId: String, email: String?, supportUrl: String?) {
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
                 )
                 Icon(
-                    painterResource(R.drawable.ic_spotineil_mark),
+                    painterResource(com.spotineil.core.designsystem.R.drawable.ic_vinchord),
                     contentDescription = null,
                     Modifier.size(92.dp),
                     tint = Color.Unspecified,

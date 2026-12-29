@@ -72,11 +72,8 @@ class PanelSync @Inject constructor(
     suspend fun loginUrl(): String? = runCatching { panel.loginUrl() }.getOrNull()
 
     /** The browser came back with a one-time code. Then the account's library is loaded or saved. */
-    suspend fun completeLogin(code: String): PanelAccount? {
-        val account = runCatching { panel.completeLogin(code) }.getOrNull() ?: return null
-        runCatching { panel.syncAccount() }
-        return account
-    }
+    suspend fun completeLogin(code: String): PanelAccount? =
+        runCatching { panel.completeLogin(code) }.getOrNull()
 
     private suspend fun sendHeartbeat() {
         val state = player.state.value

@@ -21,13 +21,11 @@ import kotlinx.coroutines.withContext
 interface LocalMediaRepository {
     suspend fun tracks(): List<LocalTrack>
 
-    /** Songs Spotineil downloaded (Music/Spotineil, and [folder] when one was picked, e.g. "Music/Mine/"). */
-    suspend fun downloads(folder: String? = null): List<LocalTrack> =
-        if (folder.isNullOrBlank()) {
-            tracks(DOWNLOADS_SELECTION, arrayOf("%Music/Spotineil%"))
-        } else {
-            tracks("$DOWNLOADS_SELECTION OR $DOWNLOADS_SELECTION", arrayOf("%Music/Spotineil%", folder.trimEnd('/') + "/%"))
-        }
+    /** Keep earlier downloads discoverable alongside new ones and any chosen folder. */
+    suspend fun downloads(folder: String? = null): List<LocalTrack> {
+        val paths = downloadPaths(folder)
+        return tracks(downloadSelection(paths), paths)
+    }
 
     suspend fun tracks(selection: String, args: Array<String>): List<LocalTrack> = emptyList()
 
@@ -52,26 +50,9 @@ class MediaStoreRepository @Inject constructor(
         queryTracks(selection, args, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")
 
     override fun tracksPaging(downloadsOnly: Boolean, folder: String?): Flow<PagingData<LocalTrack>> {
-        val selection: String
-        val args: Array<String>
-        if (downloadsOnly) {
-            selection = DOWNLOADS_SELECTION
-            args = arrayOf("%Music/Spotineil%")
-        } else {
-            selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
-            args = emptyArray()
-        }
-        // A picked folder adds its downloads too. (A blank one is just the usual place.)
-        val pagingSelection = if (downloadsOnly && !folder.isNullOrBlank()) {
-            "$DOWNLOADS_SELECTION OR $DOWNLOADS_SELECTION"
-        } else {
-            selection
-        }
-        val pagingArgs = if (pagingSelection === selection) {
-            args
-        } else {
-            arrayOf("%Music/Spotineil%", folder!!.trimEnd('/') + "/%")
-        }
+        val pagingArgs = if (downloadsOnly) downloadPaths(folder) else emptyArray()
+        val pagingSelection = if (downloadsOnly) downloadSelection(pagingArgs)
+            else "${MediaStore.Audio.Media.IS_MUSIC} != 0"
         return androidx.paging.Pager(
             androidx.paging.PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false),
         ) {
@@ -167,5 +148,11 @@ class MediaStoreRepository @Inject constructor(
     }
 }
 
-/** MediaStore filter for files in Music/Spotineil (where downloads are saved). */
-private val DOWNLOADS_SELECTION = "${MediaStore.Audio.Media.RELATIVE_PATH} LIKE ?"
+internal fun downloadPaths(folder: String?): Array<String> = buildList {
+    add("Music/Vinchord/%")
+    add("Music/Spotineil/%")
+    if (!folder.isNullOrBlank()) add(folder.trimEnd('/') + "/%")
+}.toTypedArray()
+
+private fun downloadSelection(paths: Array<String>): String =
+    paths.joinToString(" OR ") { "${MediaStore.Audio.Media.RELATIVE_PATH} LIKE ?" }

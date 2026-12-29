@@ -5,6 +5,10 @@ import org.junit.Test
 
 /** What the car mic and the Home mic send; one line per spoken phrase that used to do nothing. */
 class VoiceCommandsTest {
+    @Test fun `new brand is stripped from voice searches`() {
+        assertEquals(VoiceCommand.PlayQuery("summer crush"), VoiceCommands.parse("play summer crush on Vinchord"))
+    }
+
 
     @Test
     fun playsAWholeSentence() {

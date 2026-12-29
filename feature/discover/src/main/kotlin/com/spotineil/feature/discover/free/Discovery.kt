@@ -603,10 +603,10 @@ private fun shareWrapped(context: Context, s: ListeningSummary, periodLabel: Str
         text(a.name, 170f, y, 44f, bold = true)
     }
 
-    text("github.com/freshmens12/Spotineil", 90f, 1860f, 34f, alpha = 165)
+    text("github.com/freshmens12/Vinchord", 90f, 1860f, 34f, alpha = 165)
 
     val dir = File(context.cacheDir, "share").apply { mkdirs() }
-    val file = File(dir, "spotineil-wrapped.png")
+    val file = File(dir, "vinchord-wrapped.png")
     file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     val uri = FileProvider.getUriForFile(context, context.packageName + ".updates", file)
     val send = Intent(Intent.ACTION_SEND).apply {

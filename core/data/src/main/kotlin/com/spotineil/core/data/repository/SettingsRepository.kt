@@ -1,5 +1,6 @@
 package com.spotineil.core.data.repository
 
+import com.spotineil.core.model.InterfaceTheme
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
@@ -32,6 +33,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -39,8 +41,46 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 /** Where the chosen language is stored. Pinned in [SettingsSeedDefaultsTest]: renaming it loses choices. */
 internal val LANGUAGE_KEY = stringPreferencesKey("language")
 
-/** Where the chosen theme is stored. Pinned in [SettingsSeedDefaultsTest]: renaming it loses choices. */
+/** Store layout and palette independently. The original accent belongs to the Spotify layout. */
+internal val INTERFACE_KEY = stringPreferencesKey("interface_theme")
+internal val VINCHORD_ACCENT = stringPreferencesKey("vinchord_accent")
+internal val LEGACY_ACCENT = stringPreferencesKey("accent")
+
+internal fun Preferences.interfaceTheme(): InterfaceTheme =
+    InterfaceTheme.entries.firstOrNull { it.name == this[INTERFACE_KEY] } ?: InterfaceTheme.Vinchord
+
+internal fun InterfaceTheme.accentKey() =
+    if (this == InterfaceTheme.Spotify) LEGACY_ACCENT else VINCHORD_ACCENT
+
 internal val THEME_KEY = stringPreferencesKey("theme_mode")
+
+private fun Preferences.accentFor(layout: InterfaceTheme): AccentColor =
+    AccentColor.entries.firstOrNull { it.name == this[layout.accentKey()] }
+        ?: if (layout == InterfaceTheme.Spotify) AccentColor.Green else AccentColor.Coral
+
+internal fun Preferences.backupAppearance(): Map<String, String> {
+    val layout = interfaceTheme()
+    return mapOf(
+        "interfaceTheme" to layout.name,
+        // Keep the active accent for readers that only understand one color.
+        "accent" to accentFor(layout).name,
+        "vinchordAccent" to accentFor(InterfaceTheme.Vinchord).name,
+        "spotifyAccent" to accentFor(InterfaceTheme.Spotify).name,
+    )
+}
+
+internal fun MutablePreferences.restoreAppearance(values: Map<String, String>) {
+    val layout = InterfaceTheme.entries.firstOrNull { it.name == values["interfaceTheme"] }
+    if (layout != null) this[INTERFACE_KEY] = layout.name
+    // Older Spotineil exports only have "accent". Keep the current layout and assign
+    // that color to its original slot. Unknown future layouts must not overwrite either.
+    val legacyLayout = if ("interfaceTheme" !in values) InterfaceTheme.Spotify else layout
+    for (target in InterfaceTheme.entries) {
+        val key = if (target == InterfaceTheme.Vinchord) "vinchordAccent" else "spotifyAccent"
+        val color = values[key] ?: values["accent"]?.takeIf { target == legacyLayout }
+        if (color != null && AccentColor.entries.any { it.name == color }) this[target.accentKey()] = color
+    }
+}
 
 /** Settings → Appearance → Reduce motion. Absent means off. */
 internal val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
@@ -100,6 +140,9 @@ internal fun MutablePreferences.setLanguageIfUnset(language: AppLanguage): Boole
 
 interface SettingsRepository {
     val settings: Flow<UserSettings>
+    suspend fun setInterfaceTheme(theme: InterfaceTheme)
+    suspend fun backupAppearance(): Map<String, String>
+    suspend fun restoreAppearance(values: Map<String, String>)
     suspend fun setThemeMode(mode: ThemeMode)
 
     /** Stores the picture or video the person picked as the app background; null clears it. */
@@ -197,11 +240,13 @@ class DataStoreSettingsRepository @Inject constructor(
 
     override val settings: Flow<UserSettings> = store.data.map { p ->
         val defaults = UserSettings()
+        val layout = p.interfaceTheme()
         UserSettings(
+            interfaceTheme = layout,
             themeMode = p[THEME_KEY].toEnum(defaults.themeMode),
             backgroundUri = p[BACKGROUND_URI],
             backgroundIsVideo = p[BACKGROUND_IS_VIDEO] ?: false,
-            accent = p[ACCENT].toEnum(defaults.accent),
+            accent = p.accentFor(layout),
             textSize = p[TEXT_SIZE].toEnum(defaults.textSize),
             font = p[FONT].toEnum(defaults.font),
             textColor = p[TEXT_COLOR].toEnum(defaults.textColor),
@@ -511,6 +556,11 @@ class DataStoreSettingsRepository @Inject constructor(
         store.edit { it[DL_WIFI_ONLY] = enabled }
     }
 
+    override suspend fun backupAppearance() = store.data.first().backupAppearance()
+    override suspend fun restoreAppearance(values: Map<String, String>) {
+        store.edit { it.restoreAppearance(values) }
+    }
+    override suspend fun setInterfaceTheme(theme: InterfaceTheme) { store.edit { it[INTERFACE_KEY] = theme.name } }
     override suspend fun setThemeMode(mode: ThemeMode) { store.edit { it[THEME_KEY] = mode.name } }
     override suspend fun setBackground(uri: String?, isVideo: Boolean) {
         store.edit { p ->
@@ -523,7 +573,7 @@ class DataStoreSettingsRepository @Inject constructor(
             }
         }
     }
-    override suspend fun setAccent(accent: AccentColor) { store.edit { it[ACCENT] = accent.name } }
+    override suspend fun setAccent(accent: AccentColor) { store.edit { it[it.interfaceTheme().accentKey()] = accent.name } }
     override suspend fun setTextSize(size: TextSize) { store.edit { it[TEXT_SIZE] = size.name } }
     override suspend fun setFont(font: AppFont) { store.edit { it[FONT] = font.name } }
     override suspend fun setTextColor(color: TextColor) { store.edit { it[TEXT_COLOR] = color.name } }
@@ -547,7 +597,6 @@ class DataStoreSettingsRepository @Inject constructor(
         this?.let { name -> enumValues<E>().firstOrNull { it.name == name } } ?: default
 
     private companion object {
-        val ACCENT = stringPreferencesKey("accent")
         val TEXT_SIZE = stringPreferencesKey("text_size")
         val FONT = stringPreferencesKey("font")
         val TEXT_COLOR = stringPreferencesKey("text_color")

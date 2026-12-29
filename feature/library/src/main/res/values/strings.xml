@@ -19,7 +19,7 @@
     <string name="library_no_liked">Songs you like will appear here.</string>
     <string name="library_no_local">No audio files found on this device.</string>
     <string name="library_permission_title">Allow access to your music</string>
-    <string name="library_permission_body">Spotineil needs permission to read audio files stored on this device to play them.</string>
+    <string name="library_permission_body">Vinchord needs permission to read audio files stored on this device to play them.</string>
     <string name="library_grant">Allow</string>
     <string name="library_create_playlist">Create playlist</string>
     <string name="library_name">Name</string>

@@ -18,7 +18,7 @@
     <string name="player_queue_empty">Nada na fila.</string>
     <string name="player_drag">Arraste para reordenar</string>
     <string name="player_connect_device">Conectar a um aparelho</string>
-    <string name="player_connect_hint">Toque o Spotineil em uma caixa de som Bluetooth, fones, TV ou aparelho de cast.</string>
+    <string name="player_connect_hint">Toque o Vinchord em uma caixa de som Bluetooth, fones, TV ou aparelho de cast.</string>
     <string name="player_no_outputs">Só este celular está disponível agora. Ligue o Bluetooth e pareie uma caixa de som ou fones para vê-los aqui.</string>
     <string name="player_this_phone">Este celular</string>
     <string name="player_available_now">Disponível agora</string>
@@ -69,7 +69,7 @@
     <string name="karaoke_vocals_off">Voz desativada</string>
     <string name="karaoke_vocals_failed">Não foi possível desligar a voz. Verifique sua conexão e tente de novo.</string>
     <string name="karaoke_download_title">Remover a voz do cantor?</string>
-    <string name="karaoke_download_message">O Spotineil usa um modelo de IA no seu celular para tirar a voz das músicas. É um download único de 39 MB; depois disso funciona offline.</string>
+    <string name="karaoke_download_message">O Vinchord usa um modelo de IA no seu celular para tirar a voz das músicas. É um download único de 39 MB; depois disso funciona offline.</string>
     <string name="karaoke_download_ok">Baixar</string>
     <string name="karaoke_download_cancel">Agora não</string>
     <string name="karaoke_vocals_downloading">Baixando o removedor de voz</string>

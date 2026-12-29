@@ -543,7 +543,7 @@ private fun SharedPlaylistDialog(
             } else {
                 TextButton(
                     onClick = {
-                        val clip = android.content.ClipData.newPlainText("Spotineil", code)
+                        val clip = android.content.ClipData.newPlainText("Vinchord", code)
                         (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager)
                             ?.setPrimaryClip(clip)
                         android.widget.Toast.makeText(context, context.getString(R.string.playlist_share_copied), android.widget.Toast.LENGTH_SHORT).show()

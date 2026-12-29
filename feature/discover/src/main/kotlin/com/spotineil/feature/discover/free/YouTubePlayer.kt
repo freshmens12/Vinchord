@@ -2,6 +2,7 @@
 
 package com.spotineil.feature.discover.free
 
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
@@ -440,7 +441,9 @@ fun YouTubePlayerScreen(nav: FreeNavigation, viewModel: YouTubePlayerViewModel =
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(dominant.copy(alpha = 0.85f), background, background))),
+            .background(if (LocalVinchord.current && !immersive)
+                Brush.verticalGradient(listOf(background, dominant.copy(alpha = 0.48f), background, background))
+                else Brush.verticalGradient(listOf(dominant.copy(alpha = 0.85f), background, background))),
     ) {
       if (immersive) {
           ImmersiveFixedLayout(
@@ -509,8 +512,25 @@ fun YouTubePlayerScreen(nav: FreeNavigation, viewModel: YouTubePlayerViewModel =
                 )
             }
 
-            Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp, top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+            val vinchord = LocalVinchord.current
+            val tools: @Composable () -> Unit = {
+                IconButton(onClick = { addToPlaylist = true }, enabled = video != null) {
+                    Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.yt_add_to_playlist))
+                }
+                IconButton(onClick = { downloading = video }, enabled = video != null, modifier = Modifier.testTag("yt_download")) {
+                    Icon(Icons.Rounded.Download, stringResource(com.spotineil.core.ui.R.string.ui_download))
+                }
+                IconButton(onClick = viewModel::toggleLike, modifier = Modifier.testTag("yt_like")) {
+                    Icon(
+                        if (state.isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                        stringResource(if (state.isLiked) R.string.yt_unlike else R.string.yt_like),
+                        tint = if (state.isLiked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+            Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = if (vinchord) 24.dp else 12.dp, top = 20.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), horizontalAlignment = if (vinchord) Alignment.CenterHorizontally else Alignment.Start) {
                     Text(
                         video?.songTitle.orEmpty(),
                         style = MaterialTheme.typography.headlineSmall,
@@ -526,19 +546,7 @@ fun YouTubePlayerScreen(nav: FreeNavigation, viewModel: YouTubePlayerViewModel =
                         modifier = Modifier.clickable(enabled = video != null) { video?.let { nav.onArtist(it.artist, null, null) } },
                     )
                 }
-                IconButton(onClick = { addToPlaylist = true }, enabled = video != null) {
-                    Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.yt_add_to_playlist))
-                }
-                IconButton(onClick = { downloading = video }, enabled = video != null, modifier = Modifier.testTag("yt_download")) {
-                    Icon(Icons.Rounded.Download, stringResource(com.spotineil.core.ui.R.string.ui_download))
-                }
-                IconButton(onClick = viewModel::toggleLike, modifier = Modifier.testTag("yt_like")) {
-                    Icon(
-                        if (state.isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                        stringResource(if (state.isLiked) R.string.yt_unlike else R.string.yt_like),
-                        tint = if (state.isLiked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                    )
-                }
+                if (!vinchord) tools()
             }
 
             // The line being sung (as on the lock screen); tap it for all the lyrics.
@@ -567,6 +575,12 @@ fun YouTubePlayerScreen(nav: FreeNavigation, viewModel: YouTubePlayerViewModel =
                 onTogglePlayPause = viewModel::togglePlayPause,
                 onNext = viewModel::next,
             )
+
+            if (vinchord) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp)
+                    .clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainer),
+                    horizontalArrangement = Arrangement.SpaceEvenly) { tools() }
+            }
 
             // Start radio (same + similar artists) and Play similar (more songs in the same style).
             Row(
@@ -892,14 +906,14 @@ private fun ArtworkFrame(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val side = (maxWidth * 0.82f).coerceAtMost(340.dp)
+        val side = (maxWidth * (if (LocalVinchord.current) 0.76f else 0.82f)).coerceAtMost(340.dp)
         com.spotineil.core.ui.NowPlayingCover(
             songKey = video?.id,
             imageUrl = video?.thumbnailUrl,
             contentDescription = null,
             isPlaying = isPlaying,
             modifier = Modifier.size(side),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(if (LocalVinchord.current) 26.dp else 10.dp),
             index = index,
             onSwipeNext = onNext,
             onSwipePrevious = onPrevious,
@@ -969,8 +983,8 @@ private fun SeekBar(
                     )
                 } else {
                     SliderDefaults.colors(
-                        thumbColor = MaterialTheme.colorScheme.onSurface,
-                        activeTrackColor = MaterialTheme.colorScheme.onSurface,
+                        thumbColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                        activeTrackColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         inactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
                     )
                 },

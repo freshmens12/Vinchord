@@ -4,6 +4,28 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.30.0] - 2026-12-29
+
+**Spotineil is now Vinchord.** Install this update over your existing app to keep your library, playlists, settings and downloads. Look for the red vinyl icon after updating.
+
+### Added
+- Choose **Liquid Glass** in **Settings → Appearance → Theme → Colors** for translucent controls, a record-inspired background and a sliding tab highlight. Both layouts support the theme. Android 13 and newer add lens refraction, Android 12 supports blur, and older phones use tinted surfaces.
+
+### Changed
+- The app uses the Vinchord web and Listen Party addresses. Existing sign-in links still work.
+- The default Vinchord layout adds a record carousel, shortcuts, a new navigation bar and refreshed Search, Library, Settings and player controls. Choose **Settings → Appearance → Theme → Spotify** for the earlier layout. Each layout remembers its accent color.
+- New files use the Vinchord folder by default. Older music and video folders remain visible. Both names still work in voice commands.
+- The project now lives at [freshmens12/Vinchord](https://github.com/freshmens12/Vinchord). Update checks, issue reporting, source links and shared cards use the new address.
+
+### Fixed
+- The Play button now returns after you tap a synced lyric or seek while paused.
+- Screen readers can identify each accent color and announce the selected one in all four languages.
+- Tapping Home from Downloads returns to Home. Downloads excludes unrelated folders with similar names.
+- Backup and restore now preserve both layouts’ accent colors. Older backups keep their original accent in the Spotify layout.
+- An interrupted account switch can no longer start a background upload while the incoming library is still loading. The app checks save confirmations and rejects incomplete backup responses before replacing local data.
+
 ## [1.29.0] - 2026-12-25
 
 ### Added
@@ -16,7 +38,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Reduce motion**: a switch in Appearance that stops decorative movement: moving cover styles and the cover visualizer, animated artwork, skeleton shimmer, the moving background video, Wrapped scale/float/count-up, party light beams and glow, the floating mini player bars and press scale, the Home microphone rings, and lyric line transitions. Scrolling, highlighting and all features still work. The theme list in Settings and the appearance controls follow.
 - **Bigger text sizes**: Appearance → Text size now offers **Extra large** (1.4×) and **Huge** (1.6×) besides Small, Normal, Large and Larger. Full-screen lyrics and karaoke, party chat and party lyrics, the Wrapped story and recap numbers, the free search box and Home tiles now follow the Text size setting too. Fixed-height tiles, buttons and the mini player bar grow with the text instead of clipping, and lyric lines stay within a readable size when the app text size and the lyrics size are both large.
 - **Text colour and Font reach more screens**: the free search box now uses the theme colours and chosen text colour instead of a fixed white box; fixed white text stays only over artwork, video or a dark scrim (party themes, Wrapped story cards, karaoke, mini player bars).
-- **Portuguese language**: a new Language option, **Português**, with translations of every screen in all 14 modules and an entry in Android 13+ per-app language settings. The translations are machine drafts and still need a native review; the recipe for the next language is in `CLAUDE.md`.
+- **Portuguese language**: a new Language option, **Português**, with translations of every screen in all 14 modules and an entry in Android 13+ per-app language settings. The translations are machine drafts and still need a native review; the recipe for the next language is in `AGENTS.md`.
 - **Quick Settings tiles**: three new tiles for the phone's Quick Settings panel. **Shuffle Liked** starts your Liked Songs shuffled without opening the app (when nothing is liked yet, it opens Liked Songs). **Sleep timer** steps through Off, 15, 30 and 60 minutes and End of track, shows how many minutes are left, and stays in step with the sleep timer in the player. **Party mode** opens the player and shows the passcode dialog to start party mode, and says **Locked** while party mode is locked.
 - **Lock screen widgets**: the small widgets (Now playing, Player, Lyrics and Quick actions) can also be offered on the lock screen on phones that support lock screen widgets. Android 13 and 14 phones do not offer third-party lock screen widgets, and Android 15 added them only for tablets; Android 16 QPR1 and later offer them on some phones, depending on the phone maker.
 - **Android Auto**: a **Downloads** folder in the car shows only the songs you saved, next to Liked Songs, Your playlists, Recently played and On this device.

@@ -19,13 +19,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
  * Remembers this phone's panel id and the Google account signed in, and reads the panel's
  * messages. Nothing here is needed for playback: when the panel is off, the app is unchanged.
  */
-@Singleton
 /** What the panel last said about a ban (the admin's reason is never kept or shown). */
 data class BanState(val expiresAt: String?, val supportUrl: String?, val sinceMs: Long)
 
@@ -41,6 +42,7 @@ internal fun stableDeviceId(androidId: String?): String? {
     return digest.joinToString("") { "%02x".format(it) }
 }
 
+@Singleton
 class PanelRepository @Inject constructor(
     @ApplicationContext context: Context,
     private val client: PanelClient,
@@ -49,6 +51,8 @@ class PanelRepository @Inject constructor(
     @ApplicationScope private val scope: CoroutineScope,
 ) {
     private val prefs = context.getSharedPreferences("panel", Context.MODE_PRIVATE)
+    // The panel associates backups with the device. Never let a background save cross a sign-in.
+    private val accountLock = Mutex()
 
     /**
      * Stays the same for this physical phone across reinstalls and clear-data (derived from
@@ -199,44 +203,45 @@ class PanelRepository @Inject constructor(
         client.loginUrl(deviceId)
     }
 
-    /** The browser came back with a code: keep the account and tell the panel who this phone is. */
-    suspend fun completeLogin(code: String): PanelAccount? = withContext(Dispatchers.IO) {
-        if (!client.isConfigured || isBanned()) return@withContext null
-        val previousId = previousAccountId()
-        val account = client.exchange(code, deviceId) ?: return@withContext null
-        // The exchange itself may be the first word of a ban: sign-in must not complete.
-        if (client.banInfo.value?.banned == true) return@withContext null
-        remember(account)
-        runCatching { applyAccountLibrary(previousId, account) }
-        account
+    suspend fun completeLogin(code: String): PanelAccount? = signIn {
+        client.exchange(code, deviceId)
     }
 
-    /** Google's account picker inside the app gave an ID token: keep that account. */
-    suspend fun completeGoogleSignIn(idToken: String, pictureUrl: String? = null): PanelAccount? =
-        withContext(Dispatchers.IO) {
-            if (!client.isConfigured || isBanned()) return@withContext null
-            val previousId = previousAccountId()
-            val account = client.signInWithIdToken(deviceId, idToken) ?: return@withContext null
-            if (client.banInfo.value?.banned == true) return@withContext null
-            // The picker knows the picture even when the panel does not return one yet.
-            val withPicture =
-                if (account.pictureUrl.isNullOrBlank() && !pictureUrl.isNullOrBlank()) {
-                    account.copy(pictureUrl = pictureUrl)
-                } else {
-                    account
-                }
-            remember(withPicture)
-            runCatching { applyAccountLibrary(previousId, withPicture) }
-            withPicture
+    suspend fun completeGoogleSignIn(idToken: String, pictureUrl: String? = null): PanelAccount? = signIn {
+        client.signInWithIdToken(deviceId, idToken)?.let { account ->
+            if (account.pictureUrl.isNullOrBlank() && !pictureUrl.isNullOrBlank()) {
+                account.copy(pictureUrl = pictureUrl)
+            } else account
         }
+    }
 
-    /**
-     * Saves this phone's library to the account that is signed in right now. Called before a
-     * switch: once the new account is known, the phone no longer belongs to the old one.
-     */
-    suspend fun saveAccountNow(): Unit = withContext(Dispatchers.IO) {
-        if (!client.isConfigured || _account.value == null || isBanned()) return@withContext
-        runCatching { client.saveBackup(deviceId, backup.exportJson(config.appVersion), config.appVersion) }
+    private suspend fun signIn(exchange: () -> PanelAccount?): PanelAccount? = withContext(Dispatchers.IO) {
+        accountLock.withLock {
+            if (!client.isConfigured || isBanned()) return@withLock null
+            val previousId = previousAccountId()
+            val account = exchange() ?: return@withLock null
+            // The device is now linked remotely. Leave it signed out locally until the
+            // incoming library is ready, including if the process exits during restore.
+            if (_account.value != null && previousId != account.userId) forgetAccount()
+            if (client.banInfo.value?.banned == true) return@withLock null
+            applyAccountLibrary(previousId, account)
+            remember(account)
+            runCatching { register() }
+            saveCurrentLibrary()
+            account
+        }
+    }
+
+    private suspend fun saveCurrentLibrary(): Boolean {
+        if (!client.isConfigured || _account.value == null || isBanned()) return false
+        return runCatching {
+            client.saveBackup(deviceId, backup.exportJson(config.appVersion), config.appVersion)
+        }.getOrDefault(false)
+    }
+
+    /** The first sign-in has nothing to save. A switch requires a confirmed save of the old account. */
+    suspend fun saveAccountNow(): Boolean = withContext(Dispatchers.IO) {
+        accountLock.withLock { _account.value == null || saveCurrentLibrary() }
     }
 
     /**
@@ -254,21 +259,17 @@ class PanelRepository @Inject constructor(
         } else if (saved != null) {
             backup.restoreJson(saved)
         }
-        client.saveBackup(deviceId, backup.exportJson(config.appVersion), config.appVersion)
     }
 
-    private fun remember(account: PanelAccount?): PanelAccount? {
-        if (account == null) return null
+    private fun remember(account: PanelAccount) {
         prefs.edit()
             .putString(KEY_USER, account.userId)
             .putString(KEY_EMAIL, account.email)
             .putString(KEY_NAME, account.name)
             .putString(KEY_PICTURE, account.pictureUrl)
+            .remove(KEY_LAST_USER)
             .apply()
-        prefs.edit().remove(KEY_LAST_USER).apply()
         _account.value = account
-        client.register(deviceId, Build.MODEL, "Android ${Build.VERSION.RELEASE}", config.appVersion)
-        return account
     }
 
     /** The account that was signed in before a sign out, so a different account replaces its data. */
@@ -288,21 +289,29 @@ class PanelRepository @Inject constructor(
      * Returns true when something was saved.
      */
     suspend fun syncAccount(): Boolean = withContext(Dispatchers.IO) {
-        if (!client.isConfigured) return@withContext false
-        if (_account.value == null || isBanned()) return@withContext false
-        runCatching {
-            val saved = client.accountBackup(deviceId)
-            if (saved != null && !backup.hasLocalLibrary()) backup.restoreJson(saved)
-            client.saveBackup(deviceId, backup.exportJson(config.appVersion), config.appVersion)
-        }.isSuccess
+        accountLock.withLock {
+            if (!client.isConfigured || _account.value == null || isBanned()) return@withLock false
+            runCatching {
+                val saved = client.accountBackup(deviceId)
+                if (saved != null && !backup.hasLocalLibrary()) backup.restoreJson(saved)
+                saveCurrentLibrary()
+            }.getOrDefault(false)
+        }
     }
 
     /** Leaves the panel account, but keeps this phone's own id and history. */
-    fun signOut() {
-        val last = _account.value?.userId
-        prefs.edit().remove(KEY_USER).remove(KEY_EMAIL).remove(KEY_NAME).remove(KEY_PICTURE).apply()
-        if (last != null) prefs.edit().putString(KEY_LAST_USER, last).apply()
+    suspend fun signOut() = withContext(Dispatchers.IO) {
+        accountLock.withLock { forgetAccount() }
+    }
+
+    private fun forgetAccount() {
+        val last = previousAccountId()
+        val editor = prefs.edit().remove(KEY_USER).remove(KEY_EMAIL).remove(KEY_NAME).remove(KEY_PICTURE)
+        if (last != null) editor.putString(KEY_LAST_USER, last)
+        // This write must reach disk before another account's library replaces the local copy.
+        val persisted = editor.commit()
         _account.value = null
+        check(persisted) { "Could not persist sign-out" }
     }
 
     private companion object {

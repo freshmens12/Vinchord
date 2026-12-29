@@ -13,7 +13,7 @@ plugins {
 /**
  * `./gradlew detekt` reads the Kotlin sources of every module. The config in
  * `config/detekt/detekt.yml` is deliberately small: only rule sets the code passes today are on,
- * so this gate catches regressions without failing on old debt (see CLAUDE.md §3).
+ * so this gate catches regressions without failing on old debt (see AGENTS.md §3).
  */
 val detektSources = fileTree(projectDir) {
     include("app/src/**/*.kt", "core/*/src/**/*.kt", "feature/*/src/**/*.kt")

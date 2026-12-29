@@ -7,7 +7,7 @@
     <string name="settings_search">Maghanap ng mga setting</string>
     <string name="settings_search_empty">Walang nahanap na setting</string>
     <string name="settings_search_close">Isara ang paghahanap</string>
-    <string name="settings_visit_site">Bisitahin ang site ng Spotineil</string>
+    <string name="settings_visit_site">Bisitahin ang site ng Vinchord</string>
     <string name="settings_player_display">Display ng music player</string>
     <string name="settings_player_display_desc">Piliin kung saan lalabas ang mini player.</string>
     <string name="settings_player_display_bottom">Bottom player</string>
@@ -152,6 +152,7 @@
     <string name="settings_theme_amoled">AMOLED na itim</string>
     <string name="settings_theme_glass">Frosted glass</string>
     <string name="settings_theme_soft_glass">Soft glass</string>
+    <string name="settings_theme_liquid_glass">Liquid Glass</string>
     <string name="settings_theme_midnight">Asul na hatinggabi</string>
     <string name="settings_theme_sepia">Sepia na papel</string>
     <string name="settings_theme_high_contrast">Mataas na kontrast</string>
@@ -163,6 +164,15 @@
     <string name="settings_background_choose_picture">Pumili ng larawan</string>
     <string name="settings_background_choose_video">Pumili ng video</string>
     <string name="settings_background_remove">Alisin ang background</string>
+    <string name="settings_accent_rose">Matingkad na rosas</string>
+    <string name="settings_accent_green">Berde</string>
+    <string name="settings_accent_coral">Koral</string>
+    <string name="settings_accent_teal">Berdeng bughaw</string>
+    <string name="settings_accent_blue">Asul</string>
+    <string name="settings_accent_purple">Lila</string>
+    <string name="settings_accent_pink">Rosas</string>
+    <string name="settings_accent_orange">Kahel</string>
+    <string name="settings_accent_yellow">Dilaw</string>
     <string name="settings_accent">Kulay ng accent</string>
     <string name="settings_text_size">Laki ng teksto</string>
     <string name="settings_text_size_desc">Kung gaano kalaki ang teksto sa app</string>
@@ -206,23 +216,23 @@
     <string name="settings_language_fil">Tagalog</string>
     <string name="settings_language_pt">Português</string>
     <string name="settings_logout">Mag-log out</string>
-    <string name="settings_logout_confirm">Kailangan mong mag-log in muli gamit ang Spotify para magamit ang Spotineil.</string>
+    <string name="settings_logout_confirm">Kailangan mong mag-log in muli gamit ang Spotify para magamit ang Vinchord.</string>
     <string name="settings_cancel">Kanselahin</string>
     <string name="settings_close">Isara</string>
     <string name="settings_about">Tungkol</string>
     <string name="settings_about_desc">Bersyon, source code at mga open-source na lisensya</string>
     <string name="settings_version">Bersyon</string>
     <string name="settings_licenses">Mga open-source na lisensya</string>
-    <string name="settings_licenses_desc">Lahat ng library at serbisyong ginagamit ng Spotineil, kasama ang lisensya nito</string>
+    <string name="settings_licenses_desc">Lahat ng library at serbisyong ginagamit ng Vinchord, kasama ang lisensya nito</string>
     <string name="settings_licenses_libraries">Open-source na software</string>
     <string name="settings_licenses_services">Mga serbisyo at nilalaman</string>
     <string name="settings_licenses_note">Salamat sa bawat proyekto at komunidad na nakalista rito. Ang musika, artwork at lyrics ay pag-aari ng kani-kanilang artist at may-ari ng karapatan.</string>
     <string name="settings_source_code">Source code</string>
-    <string name="settings_source_code_desc">github.com/freshmens12/Spotineil</string>
-    <string name="settings_share">I-share ang Spotineil</string>
+    <string name="settings_source_code_desc">github.com/freshmens12/Vinchord</string>
+    <string name="settings_share">I-share ang Vinchord</string>
     <string name="settings_share_desc">Ipadala ang download link sa kaibigan</string>
-    <string name="settings_share_subject">Spotineil: libreng music player</string>
-    <string name="settings_share_text">Subukan ang Spotineil, isang libreng music player para sa Android na walang account at walang ads. I-download dito: %1$s</string>
+    <string name="settings_share_subject">Vinchord: libreng music player</string>
+    <string name="settings_share_text">Subukan ang Vinchord, isang libreng music player para sa Android na walang account at walang ads. I-download dito: %1$s</string>
     <string name="settings_playback">Pag-play</string>
     <string name="settings_transition">Paglipat ng kanta</string>
     <string name="settings_transition_off">Naka-off</string>
@@ -232,8 +242,8 @@
     <string name="settings_transition_automix">AutoMix</string>
     <string name="settings_transition_automix_desc">Mas mahaba at mas maayos na paghahalo ng mga kanta, parang DJ mix.</string>
     <string name="settings_support">Suportahan ang developer</string>
-    <string name="settings_support_desc">Libre ang Spotineil. Kung nagustuhan mo ito, maaari mong ibili ng kape ang developer.</string>
-    <string name="settings_attribution">Ang Spotineil ay isang music player. Ang lahat ng musika, artwork at lyrics ay pag-aari ng kani-kanilang artist at may-ari ng karapatan.</string>
+    <string name="settings_support_desc">Libre ang Vinchord. Kung nagustuhan mo ito, maaari mong ibili ng kape ang developer.</string>
+    <string name="settings_attribution">Ang Vinchord ay isang music player. Ang lahat ng musika, artwork at lyrics ay pag-aari ng kani-kanilang artist at may-ari ng karapatan.</string>
     <string name="settings_account">Account</string>
     <string name="settings_spotify">Spotify</string>
     <string name="settings_spotify_desc">Kumonekta para makita ang iyong mga pribadong playlist at Mga Paboritong Kanta</string>
@@ -248,7 +258,7 @@
     <string name="settings_backup_done">Na-save ang backup</string>
     <string name="settings_backup_failed">Hindi ma-save ang backup</string>
     <string name="settings_restore_done">Naibalik ang %1$d paboritong kanta at %2$d playlist</string>
-    <string name="settings_restore_failed">Hindi Spotineil backup ang file na iyon</string>
+    <string name="settings_restore_failed">Hindi Vinchord backup ang file na iyon</string>
     <string name="settings_equalizer">Equalizer</string>
     <string name="settings_off">Naka-off</string>
     <string name="settings_leveling">Pagpantay ng volume</string>
@@ -274,7 +284,7 @@
     <string name="settings_animated_artwork">Gumagalaw na artwork</string>
     <string name="settings_animated_artwork_desc">Kapag may gumagalaw na cover ang album sa Apple Music, ipe-play ito sa Now playing. Ipinapadala sa Apple ang pangalan ng kanta at artist para mahanap ito. Gumagamit ng kaunting dagdag na data; naka-off kapag naka-Data saver.</string>
     <string name="settings_download_folder">I-save sa</string>
-    <string name="settings_download_folder_default">Music/Spotineil (default)</string>
+    <string name="settings_download_folder_default">Music/Vinchord (default)</string>
     <string name="settings_download_folder_change">Palitan</string>
     <string name="settings_download_folder_reset">Default</string>
     <string name="settings_download_folder_unavailable">Walang folder picker ang phone na ito</string>
@@ -285,7 +295,7 @@
     <string name="settings_video_quality_desc">Ito ang unang napipili kapag nag-download ka ng music video. Kung wala sa lakíng ito ang video, pipiliin ang pinakamalapit na mas maliit.</string>
     <string name="settings_video_format">Uri ng video file</string>
     <string name="settings_video_folder">I-save ang mga video sa</string>
-    <string name="settings_video_folder_default">Movies/Spotineil (default)</string>
+    <string name="settings_video_folder_default">Movies/Vinchord (default)</string>
     <string name="settings_download_ask">Magtanong palagi</string>
     <string name="settings_download_ask_desc">Piliin ang uri ng file sa bawat download. Nakapili na ang nasa itaas.</string>
     <string name="settings_video_ask_desc">Piliin ang kalidad at uri ng file sa bawat download. Kapag naka-off, agad gagamitin ang mga pinili mo sa itaas.</string>
@@ -301,7 +311,7 @@
     <string name="settings_diagnostics_report">Ibahagi ang report</string>
     <string name="settings_diagnostics_report_desc">Impormasyon ng app, huling pag-crash at lahat ng thread, bilang teksto</string>
     <string name="settings_diagnostics_share">Ibahagi ang report</string>
-    <string name="settings_diagnostics_subject">Diagnostics ng Spotineil</string>
+    <string name="settings_diagnostics_subject">Diagnostics ng Vinchord</string>
     <string name="settings_diagnostics_refresh">I-refresh</string>
     <string name="settings_crash_logs">Itago ang crash logs</string>
     <string name="settings_crash_logs_desc">Mag-save ng report sa teleponong ito kapag huminto ang app, para mabasa o maibahagi mo ito. Walang ipinapadala nang kusa.</string>
@@ -341,7 +351,7 @@
     <string name="eq_import_failed">Hindi preset file ang file na iyon</string>
     <string name="settings_google">Google account</string>
     <string name="settings_google_sign_in">Mag-sign in gamit ang Google</string>
-    <string name="settings_google_desc">Ipinapakita ang email mo sa panel ng Spotineil, kasama ang pinapakinggan mo</string>
+    <string name="settings_google_desc">Ipinapakita ang email mo sa panel ng Vinchord, kasama ang pinapakinggan mo</string>
     <string name="settings_google_sign_out">Mag-sign out</string>
     <string name="settings_google_switch_account">Magpalit ng account</string>
     <string name="settings_google_account_options">Mga opsyon ng account</string>
@@ -381,4 +391,6 @@
     <string name="autoplay_blocked_empty">Walang naka-block na artist o kanta.</string>
     <string name="autoplay_blocked_unblock">I-unblock</string>
     <string name="autoplay_blocked_clear">Alisin lahat</string>
+    <string name="settings_interface_theme">Layout</string>
+    <string name="settings_color_palette">Mga kulay</string>
 </resources>

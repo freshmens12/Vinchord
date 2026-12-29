@@ -1,5 +1,9 @@
 package com.spotineil.feature.discover.free
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.selection.selectable
+import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.IconButton
@@ -435,8 +439,10 @@ class FreePlayer @Inject constructor(
  */
 @Composable
 internal fun ProfileButton(onClick: () -> Unit, initial: String? = null, pictureUrl: String? = null) {
+    val settingsLabel = stringResource(R.string.free_settings)
     Box(
-        Modifier.size(34.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary).clickable(onClick = onClick),
+        Modifier.size(34.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary)
+            .semantics { contentDescription = settingsLabel }.clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         val letter = initial?.trim()?.firstOrNull()?.uppercaseChar()
@@ -455,7 +461,7 @@ internal fun ProfileButton(onClick: () -> Unit, initial: String? = null, picture
                 color = MaterialTheme.colorScheme.onPrimary,
             )
         } else {
-            Icon(Icons.Rounded.Person, stringResource(R.string.free_settings), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(22.dp))
+            Icon(Icons.Rounded.Person, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(22.dp))
         }
     }
 }
@@ -481,7 +487,19 @@ internal fun <T> FilterPills(
     ) {
         items(options, key = { it.toString() }) { option ->
             val isSelected = option == selected
-            Text(
+            if (LocalVinchord.current) {
+                Column(
+                    Modifier.clip(MaterialTheme.shapes.small)
+                        .selectable(isSelected, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(option) }
+                        .padding(horizontal = 7.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(label(option), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                        color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Box(Modifier.padding(top = 6.dp).size(24.dp, 3.dp).clip(CircleShape)
+                        .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent))
+                }
+            } else Text(
                 label(option),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
@@ -501,7 +519,7 @@ internal fun QuickTile(title: String, onClick: () -> Unit, modifier: Modifier = 
     Row(
         modifier
             .heightIn(min = 56.dp)
-            .clip(RoundedCornerShape(4.dp))
+            .clip(if (LocalVinchord.current) MaterialTheme.shapes.medium else RoundedCornerShape(4.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
@@ -534,7 +552,8 @@ internal fun QuickTileGrid(tiles: List<@Composable (Modifier) -> Unit>) {
 @Composable
 internal fun LikedArt(modifier: Modifier = Modifier.fillMaxSize(), iconSize: Dp = 24.dp) {
     Box(
-        modifier.background(Brush.linearGradient(listOf(Color(0xFF450AF5), Color(0xFF8E8EE5), Color(0xFFC4EFD9)))),
+        modifier.background(Brush.linearGradient(if (LocalVinchord.current) listOf(Color(0xFFB32632), Color(0xFFF25845), Color(0xFFFFAB76))
+            else listOf(Color(0xFF450AF5), Color(0xFF8E8EE5), Color(0xFFC4EFD9)))),
         contentAlignment = Alignment.Center,
     ) {
         Icon(Icons.Rounded.Favorite, null, tint = Color.White, modifier = Modifier.size(iconSize))
@@ -547,13 +566,16 @@ internal fun <T> Shelf(title: String, items: List<T>, key: (T) -> Any, content: 
     if (items.isEmpty()) return
     // Online sources can list the same thing twice, and a row with the same key twice closes the app.
     val shown = remember(items) { items.distinctBy(key) }
-    Column(Modifier.padding(top = 20.dp)) {
-        Text(
-            title,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
+    val vinchord = LocalVinchord.current
+    Column(Modifier.padding(top = if (vinchord) 12.dp else 20.dp)) {
+        Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (vinchord) {
+                Box(Modifier.size(4.dp, 19.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                Spacer(Modifier.width(9.dp))
+            }
+            Text(title, style = if (vinchord) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold)
+        }
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -579,7 +601,7 @@ internal fun BigCard(
 ) {
     Column(modifier.width(size).clickable(onClick = onClick)) {
         Box(Modifier.size(size)) {
-            val shape = if (circle) CircleShape else RoundedCornerShape(4.dp)
+            val shape = if (circle) CircleShape else if (LocalVinchord.current) MaterialTheme.shapes.medium else RoundedCornerShape(4.dp)
             if (placeholderIcon != null) {
                 CoverImage(imageUrl, title, Modifier.fillMaxSize(), shape = shape, placeholderIcon = placeholderIcon)
             } else {
@@ -633,19 +655,28 @@ internal fun BigCard(
 @Composable
 internal fun LibraryRow(title: String, subtitle: String, onClick: () -> Unit, circle: Boolean = false, art: @Composable (Modifier) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
+        if (LocalVinchord.current) Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)
+            .clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clickable(onClick = onClick).padding(10.dp)
+        else Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        art(Modifier.size(64.dp).clip(if (circle) CircleShape else RoundedCornerShape(4.dp)))
+        art(Modifier.size(if (LocalVinchord.current) 48.dp else 64.dp).clip(
+            if (circle) CircleShape else if (LocalVinchord.current) MaterialTheme.shapes.small else RoundedCornerShape(4.dp)))
         Column(Modifier.padding(start = 12.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = if (LocalVinchord.current) 2 else 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
 @Composable
 internal fun ScreenTitle(title: String, onProfileClick: () -> Unit, modifier: Modifier = Modifier) {
+    if (LocalVinchord.current) {
+        VinchordHeader(title, onProfileClick, modifier.padding(bottom = 6.dp))
+        return
+    }
     Row(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         ProfileButton(onProfileClick)
         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 12.dp))

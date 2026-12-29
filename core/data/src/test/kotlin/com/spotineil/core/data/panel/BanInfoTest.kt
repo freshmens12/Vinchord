@@ -22,11 +22,11 @@ class BanInfoTest {
     @Test
     fun `banned true carries expiry and support url, and no reason field exists to show`() {
         val info = banInfoFrom(
-            obj("""{"banned":true,"reason":"internal note","expires_at":"2026-12-18T00:00:00Z","support_url":"https://spotineil.vercel.app/support"}"""),
+            obj("""{"banned":true,"reason":"internal note","expires_at":"2026-12-18T00:00:00Z","support_url":"https://vinchord.vercel.app/support"}"""),
         )
         assertTrue(info.banned)
         assertEquals("2026-12-18T00:00:00Z", info.expiresAt)
-        assertEquals("https://spotineil.vercel.app/support", info.supportUrl)
+        assertEquals("https://vinchord.vercel.app/support", info.supportUrl)
     }
 
     @Test

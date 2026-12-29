@@ -1,5 +1,6 @@
 package com.spotineil.feature.settings
 
+import com.spotineil.core.model.InterfaceTheme
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -173,6 +174,7 @@ class SettingsViewModel @Inject constructor(
     private val _cacheCleared = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val cacheCleared: SharedFlow<Unit> = _cacheCleared.asSharedFlow()
 
+    fun setInterfaceTheme(theme: InterfaceTheme) = viewModelScope.launch { settings.setInterfaceTheme(theme) }
     fun setTheme(mode: ThemeMode) = viewModelScope.launch { settings.setThemeMode(mode) }
 
     /** Stores the picture or video chosen behind the app; null removes it. */

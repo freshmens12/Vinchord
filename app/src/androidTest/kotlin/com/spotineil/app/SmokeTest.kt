@@ -3,6 +3,8 @@ package com.spotineil.app
 import android.Manifest
 import android.os.Build
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -53,6 +55,7 @@ class SmokeTest {
 
         compose.onAllNodesWithText("Your Library").onFirst().performClick()
         waitFor("Liked Songs")
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Create playlist")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("library_list").performScrollToNode(hasText("Create playlist"))
+        waitFor("Create playlist")
     }
 }

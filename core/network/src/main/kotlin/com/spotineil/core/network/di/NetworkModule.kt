@@ -72,7 +72,7 @@ object NetworkModule {
         .addInterceptor { chain ->
             chain.proceed(
                 chain.request().newBuilder()
-                    .header("User-Agent", "Spotineil/${config.appVersion} (Android; unofficial client)")
+                    .header("User-Agent", "Vinchord/${config.appVersion} (Android; unofficial client)")
                     .build(),
             )
         }

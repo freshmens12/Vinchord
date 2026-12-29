@@ -196,7 +196,7 @@ class SpotifyWebRepository @Inject constructor(
     private suspend fun hashFor(op: String, forceRefresh: Boolean): String {
         val stale = System.currentTimeMillis() - prefs.getLong(KEY_TIME, 0L) > HASHES_MAX_AGE_MS
         if (forceRefresh || (stale && hashes[op] == null)) refreshHashes()
-        return hashes[op] ?: FALLBACK_HASHES[op] ?: throw SpotifyWebException("Spotify changed its web player; update Spotineil")
+        return hashes[op] ?: FALLBACK_HASHES[op] ?: throw SpotifyWebException("Spotify changed its web player; update Vinchord")
     }
 
     /** Reads every query hash from the web player's JavaScript (open.spotify.com → web-player.*.js). */

@@ -33,9 +33,9 @@ class SystemDownloadRepository @Inject constructor(
         val request = DownloadManager.Request(Uri.parse(url))
             .setTitle(track.title)
             .setDescription("${track.artist} • ${track.source.label}")
-            .addRequestHeader("User-Agent", "Spotineil/${config.appVersion} (Android)")
+            .addRequestHeader("User-Agent", "Vinchord/${config.appVersion} (Android)")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Spotineil/$fileName")
+            .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Vinchord/$fileName")
         val manager = context.getSystemService(DownloadManager::class.java) ?: return false
         return runCatching { manager.enqueue(request); true }.getOrDefault(false)
     }

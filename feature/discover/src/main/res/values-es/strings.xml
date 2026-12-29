@@ -15,7 +15,7 @@
     <string name="discover_no_stations">No se encontraron emisoras</string>
     <string name="discover_free_footnote">Canciones completas compartidas gratis por artistas independientes en Audius y Jamendo. El botón de descarga solo aparece si el artista lo permite.</string>
     <string name="discover_download">Descargar</string>
-    <string name="discover_download_started">Descargando en Música/Spotineil…</string>
+    <string name="discover_download_started">Descargando en Música/Vinchord…</string>
     <string name="discover_download_failed">Esta canción no se puede descargar.</string>
     <string name="discover_radio_favorites">Tus emisoras</string>
     <string name="discover_radio_local">Popular en %1$s</string>
@@ -100,7 +100,7 @@
     <string name="yt_pause">Pausar</string>
     <string name="yt_lyrics">Letra</string>
     <string name="yt_up_next">A continuación</string>
-    <string name="yt_trending">Música en tendencia en Spotineil</string>
+    <string name="yt_trending">Música en tendencia en Vinchord</string>
     <string name="yt_songs">Canciones</string>
     <string name="yt_genre">%1$s</string>
     <string name="yt_error_embed">Esta canción no se puede reproducir ahora. Saltando.</string>
@@ -186,7 +186,7 @@
     <string name="discovery_because_you_liked">Porque te gustó %1$s</string>
     <string name="discovery_rediscover">Redescubre</string>
     <string name="discovery_go_to_artist">Ir al artista</string>
-    <string name="wrapped_title">Spotineil Wrapped</string>
+    <string name="wrapped_title">Vinchord Wrapped</string>
     <string name="wrapped_row_desc">Tus canciones, artistas y minutos</string>
     <string name="wrapped_month">Este mes</string>
     <string name="wrapped_year">Este año</string>
@@ -199,7 +199,7 @@
     <string name="wrapped_top_artists">Artistas más escuchados</string>
     <plurals name="wrapped_plays"><item quantity="one">%1$d reproducción</item><item quantity="many">%1$d reproducciones</item><item quantity="other">%1$d reproducciones</item></plurals>
     <string name="wrapped_share">Compartir</string>
-    <string name="wrapped_share_text">Mi Spotineil Wrapped: %1$d minutos de música, artista favorito %2$s.</string>
+    <string name="wrapped_share_text">Mi Vinchord Wrapped: %1$d minutos de música, artista favorito %2$s.</string>
     <string name="wrapped_play_story">Ver tu Wrapped</string>
     <string name="wrapped_story_intro_title">Tu música,
 resumida</string>
@@ -223,7 +223,7 @@ Wrapped</string>
     <string name="wrapped_replay">Ver de nuevo</string>
     <string name="free_voice_search">Buscar por voz</string>
     <string name="free_voice_prompt">Di una canción, o “pausa”, “siguiente”, “avanza 10 segundos”</string>
-    <string name="free_voice_listening">Spotineil está escuchando</string>
+    <string name="free_voice_listening">Vinchord está escuchando</string>
     <string name="free_voice_unavailable">La búsqueda por voz no está disponible en este teléfono</string>
     <string name="free_find_in_list">Buscar en esta lista</string>
     <string name="discovery_playlist">Playlist</string>
@@ -312,7 +312,7 @@ Wrapped</string>
     <string name="party_nothing_playing">Reproduce una canción primero, luego crea la fiesta.</string>
     <string name="party_code_is">Tu código de fiesta</string>
     <string name="party_members">Miembros: %1$s</string>
-    <string name="party_host_hint">Tu teléfono está tocando para todos. Mantén Spotineil abierto.</string>
+    <string name="party_host_hint">Tu teléfono está tocando para todos. Mantén Vinchord abierto.</string>
     <string name="party_guest_hint">Estás siguiendo al anfitrión. Tu reproducción sigue la suya.</string>
     <string name="party_leave">Salir de la fiesta</string>
     <string name="party_end">Terminar la fiesta</string>
@@ -508,7 +508,7 @@ Wrapped</string>
     <string name="party_recap_added_by_host">Agregada por el anfitrión</string>
     <string name="party_recap_share">Compartir</string>
     <string name="party_recap_done">Listo</string>
-    <string name="party_recap_share_text">Mi resumen de fiesta en Spotineil</string>
+    <string name="party_recap_share_text">Mi resumen de fiesta en Vinchord</string>
     <string name="party_recap_empty">No se reprodujo ninguna canción en esta fiesta.</string>
     <string name="party_chat_reply">Responder</string>
     <string name="party_chat_replying_to">Respondiendo a %1$s</string>

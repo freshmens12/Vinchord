@@ -16,7 +16,7 @@ import java.util.Locale
  */
 object CrashReporter {
     private const val FILE_NAME = "last_crash.txt"
-    private const val ISSUES_URL = "https://github.com/freshmens12/Spotineil/issues/new"
+    private const val ISSUES_URL = "https://github.com/freshmens12/Vinchord/issues/new"
     private const val MAX_TRACE_LINES = 60
 
     /** Off until crash logs are turned on in Settings → About. Nothing is written while it is off. */
@@ -63,7 +63,7 @@ object CrashReporter {
         val trace = error.stackTraceToString().lineSequence().take(MAX_TRACE_LINES).joinToString("\n")
         val root = generateSequence(error) { it.cause }.last()
         return buildString {
-            appendLine("App: Spotineil ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            appendLine("App: Vinchord ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             appendLine("Phone: ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Time: ${SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())}")

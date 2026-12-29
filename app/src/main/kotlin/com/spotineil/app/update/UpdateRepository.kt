@@ -63,7 +63,7 @@ class UpdateRepository @Inject constructor(
     suspend fun download(update: AppUpdate, onProgress: (Float) -> Unit): File = withContext(Dispatchers.IO) {
         dir.deleteRecursively()
         dir.mkdirs()
-        val target = File(dir, "Spotineil-${update.versionName}.apk")
+        val target = File(dir, "Vinchord-${update.versionName}.apk")
         val partial = File(dir, "download.part")
         try {
             client.newCall(Request.Builder().url(update.apkUrl).build()).execute().use { response ->

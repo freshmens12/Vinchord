@@ -21,7 +21,7 @@
 
 Swipe through the records on **Home** or jump straight to **Liked Songs**, **Downloads**, **Listen Party**, and **History**.
 
-> These screenshots preview the Vinchord redesign. Releases through **v1.29.0** use the previous name and layout.
+> The Vinchord layout is the default from **v1.30.0**. For the previous layout, choose **Settings → Appearance → Theme → Spotify**.
 
 <table>
   <tr>
@@ -37,6 +37,8 @@ Swipe through the records on **Home** or jump straight to **Liked Songs**, **Dow
 </table>
 
 The player and lyrics screenshots use a silent demo track with original sample lyrics.
+
+Preview **Liquid Glass** on [Home](docs/screenshots/vinchord-liquid-home.png) and in [Now playing](docs/screenshots/vinchord-liquid-player.png). To try it, go to **Settings → Appearance → Theme** and choose **Liquid Glass** under **Colors**.
 
 **Vinchord** is the default layout in the redesign. To use the earlier layout, tap your profile picture and open **Settings → Appearance → Theme → Spotify**. Each layout remembers its own accent color. Both share your library, queue, and playback position. You can switch layouts without linking a Spotify account.
 
@@ -99,7 +101,8 @@ The player and lyrics screenshots use a silent demo track with original sample l
 <details>
 <summary><strong>Appearance, accessibility, and widgets</strong></summary>
 
-- Choose from nine color schemes including AMOLED black, Soft glass, Sepia paper, and High contrast. Set a photo or video background, change the font and text size, or turn on **Reduce motion**.
+- Choose from ten color schemes in the redesign. **Liquid Glass** adds translucent controls to either layout. Android 13 and newer add lens refraction. Android 12 uses blur, and older phones use tinted panels.
+- Set a photo or video background, change the font and text size, or turn on **Reduce motion** to switch tabs without the sliding animation.
 - Choose English, Portuguese, Spanish, or Tagalog, or follow your phone’s language.
 - Add home screen widgets for playback, playlists, lyrics, recent tracks, quick picks, and shortcuts. Quick Settings tiles can shuffle Liked Songs, set a sleep timer, or open party mode.
 
@@ -166,6 +169,6 @@ When you start a song from Home, Search, or a widget, `PlaybackController` passe
 
 Vinchord is free software under the [GNU General Public License v3.0](LICENSE). Copyright © 2026 the Vinchord contributors.
 
-The project uses [InnerTube X](https://github.com/MetrolistGroup/innertubex), AndroidX Media3, and the Manrope typeface. Manrope is distributed under the SIL Open Font License 1.1. See **Settings → Open-source licenses** for more credits.
+The project uses [InnerTube X](https://github.com/MetrolistGroup/innertubex), AndroidX Media3, [Backdrop by Kyant](https://github.com/Kyant0/AndroidLiquidGlass), and the Manrope typeface. Manrope is distributed under the SIL Open Font License 1.1. See **Settings → Open-source licenses** for more credits.
 
 Vinchord is an independent project with no affiliation to YouTube, Google, Spotify, or other music services. It plays YouTube content in its own player. Music, artwork, and lyrics belong to their respective rights holders. Respect each service’s terms and download only content you have permission to save.

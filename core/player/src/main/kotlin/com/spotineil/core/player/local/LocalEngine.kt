@@ -48,9 +48,6 @@ class LocalEngine @Inject constructor(
 
     private val _state = MutableStateFlow<PlaybackState?>(null)
     val state: StateFlow<PlaybackState?> = _state.asStateFlow()
-    /** True while the player is loading a new track after next/previous/seek. */
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     /** Mirrors the controller's item count; MediaController itself may only be touched on the main thread. */
     @Volatile private var mediaItemCount = 0
@@ -99,7 +96,6 @@ class LocalEngine @Inject constructor(
     }
 
     suspend fun play(items: List<PlayableMedia>, startIndex: Int, startPositionMs: Long = 0L) = withContext(Dispatchers.Main) {
-        _isLoading.value = true
         val c = controller()
         c.setMediaItems(items.map { it.toMediaItem() }, startIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0)), startPositionMs.coerceAtLeast(0L))
         c.prepare()
@@ -142,18 +138,13 @@ class LocalEngine @Inject constructor(
 
     /** Volume of the on-device player, 0..1 (used for the sleep timer fade-out). */
     suspend fun setVolume(volume: Float) = withContext(Dispatchers.Main) { controller?.volume = volume.coerceIn(0f, 1f); Unit }
-    // Skipping and seeking show the spinner on the play button until the new song (or music
-    // video) is ready, whether or not it is playing.
     suspend fun next() = withContext(Dispatchers.Main) {
-        _isLoading.value = true
         controller().seekToNext()
     }
     suspend fun previous() = withContext(Dispatchers.Main) {
-        _isLoading.value = true
         controller().seekToPrevious()
     }
     suspend fun seekTo(ms: Long) = withContext(Dispatchers.Main) {
-        _isLoading.value = true
         controller().seekTo(ms)
     }
 
@@ -281,6 +272,9 @@ class LocalEngine @Inject constructor(
             isEpisode = isEpisode,
             podcastFeedUrl = extras?.getString(EXTRA_PODCAST_FEED),
         )
+        // A paused seek can finish with a single READY event. Publish the settled
+        // play button immediately, even if there is no later isPlaying change.
+        val buffering = player.playbackState == Player.STATE_BUFFERING
         _state.value = PlaybackState(
             source = PlaybackSource.Local,
             track = NowPlayingTrack(
@@ -304,11 +298,8 @@ class LocalEngine @Inject constructor(
                 canRepeat = !isLive,
             ),
             isPlaying = player.isPlaying,
-            isBuffering = player.playWhenReady && player.playbackState == Player.STATE_BUFFERING,
-            // The spinner shows while a song or video is really being loaded: either we just
-            // asked for one, or the player itself is still fetching. Reading the player's own
-            // state is what keeps it from sticking once the track is ready.
-            isLoading = (_isLoading.value || player.playbackState == Player.STATE_BUFFERING) && !player.isPlaying,
+            isBuffering = player.playWhenReady && buffering,
+            isLoading = buffering,
             positionMs = player.currentPosition,
             positionTimestamp = clock.now(),
             shuffle = player.shuffleModeEnabled,
@@ -319,15 +310,6 @@ class LocalEngine @Inject constructor(
             },
             deviceName = null,
         )
-        // Drop the "we asked for a track" flag as soon as the player settles: the song is ready,
-        // it finished, or it failed. Waiting only for isPlaying left the spinner stuck forever
-        // when the song was paused or could not be loaded at all.
-        val settled = player.isPlaying ||
-            player.playbackState == Player.STATE_READY ||
-            player.playbackState == Player.STATE_IDLE ||
-            player.playbackState == Player.STATE_ENDED
-        if (settled) _isLoading.value = false
-
     }
 }
 

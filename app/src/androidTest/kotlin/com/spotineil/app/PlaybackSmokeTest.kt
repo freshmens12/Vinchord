@@ -9,8 +9,10 @@ import dagger.hilt.android.EntryPointAccessors
 import java.io.File
 import java.io.RandomAccessFile
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.sin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertTrue
@@ -34,7 +36,7 @@ class PlaybackSmokeTest {
             mediaId = "smoke:tone",
             uri = file.toURI().toString(),
             title = "Smoke test tone",
-            artist = "Spotineil",
+            artist = "Vinchord",
             durationMs = 8_000,
         )
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { player.playMedia(listOf(media), 0) }
@@ -45,6 +47,21 @@ class PlaybackSmokeTest {
         } ?: false
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { player.pause() }
         assertTrue("The test tone never started playing (state: ${player.state.value})", playing)
+
+        // A lyric tap while paused should leave Play available at the new position.
+        val paused = withTimeoutOrNull(10_000) {
+            player.state.first { it.track?.uri == media.mediaId && !it.isPlaying }
+        }
+        assertTrue("The test tone never paused", paused != null)
+        val target = if (player.state.value.positionMs < 4_000L) 6_000L else 2_000L
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { player.seekTo(target) }
+        val settled = withTimeoutOrNull(10_000) {
+            player.state.first {
+                it.track?.uri == media.mediaId && abs(it.positionMs - target) < 100L &&
+                    !it.isPlaying && !it.isBuffering && !it.isLoading
+            }
+        }
+        assertTrue("Paused seek never settled (state: ${player.state.value})", settled != null)
     }
 
     /** A 440 Hz mono 16-bit WAV file. */

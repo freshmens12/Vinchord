@@ -15,7 +15,7 @@
     <string name="discover_no_stations">No stations found</string>
     <string name="discover_free_footnote">Full songs shared for free by independent artists. A download button appears only when the artist allows downloads.</string>
     <string name="discover_download">Download</string>
-    <string name="discover_download_started">Downloading to Music/Spotineil…</string>
+    <string name="discover_download_started">Downloading to Music/Vinchord…</string>
     <string name="discover_download_failed">This track can\'t be downloaded.</string>
     <string name="discover_radio_favorites">Your stations</string>
     <string name="discover_radio_local">Popular in %1$s</string>
@@ -99,7 +99,7 @@
     <string name="yt_pause">Pause</string>
     <string name="yt_lyrics">Lyrics</string>
     <string name="yt_up_next">Up next</string>
-    <string name="yt_trending">Trending music in Spotineil</string>
+    <string name="yt_trending">Trending music in Vinchord</string>
     <string name="yt_songs">Songs</string>
     <string name="yt_genre">%1$s</string>
     <string name="yt_error_embed">This song cannot be played right now. Skipping.</string>
@@ -185,7 +185,7 @@
     <string name="discovery_because_you_liked">Because you liked %1$s</string>
     <string name="discovery_rediscover">Rediscover</string>
     <string name="discovery_go_to_artist">Go to artist</string>
-    <string name="wrapped_title">Spotineil Wrapped</string>
+    <string name="wrapped_title">Vinchord Wrapped</string>
     <string name="wrapped_row_desc">Your top songs, artists and minutes</string>
     <string name="wrapped_month">This month</string>
     <string name="wrapped_year">This year</string>
@@ -198,7 +198,7 @@
     <string name="wrapped_top_artists">Top artists</string>
     <plurals name="wrapped_plays"><item quantity="one">%1$d play</item><item quantity="other">%1$d plays</item></plurals>
     <string name="wrapped_share">Share</string>
-    <string name="wrapped_share_text">My Spotineil Wrapped: %1$d minutes of music, top artist %2$s.</string>
+    <string name="wrapped_share_text">My Vinchord Wrapped: %1$d minutes of music, top artist %2$s.</string>
     <string name="wrapped_play_story">Play your Wrapped</string>
     <string name="wrapped_story_intro_title">Your music,
 wrapped</string>
@@ -222,7 +222,7 @@ Wrapped</string>
     <string name="wrapped_replay">Watch again</string>
     <string name="free_voice_search">Search by voice</string>
     <string name="free_voice_prompt">Say a song, or “pause”, “next”, “forward 10 seconds”</string>
-    <string name="free_voice_listening">Spotineil is listening</string>
+    <string name="free_voice_listening">Vinchord is listening</string>
     <string name="free_voice_unavailable">Voice search isn\'t available on this phone</string>
     <string name="free_find_in_list">Find in this list</string>
     <string name="discovery_playlist">Playlist</string>
@@ -311,7 +311,7 @@ Wrapped</string>
     <string name="party_nothing_playing">Play a song first, then create the party.</string>
     <string name="party_code_is">Your party code</string>
     <string name="party_members">Members: %1$s</string>
-    <string name="party_host_hint">Your phone is playing for everyone. Keep Spotineil open.</string>
+    <string name="party_host_hint">Your phone is playing for everyone. Keep Vinchord open.</string>
     <string name="party_guest_hint">You are following the host. Your playback follows theirs.</string>
     <string name="party_leave">Leave party</string>
     <string name="party_end">End party</string>
@@ -507,7 +507,7 @@ Wrapped</string>
     <string name="party_recap_added_by_host">Added by the host</string>
     <string name="party_recap_share">Share</string>
     <string name="party_recap_done">Done</string>
-    <string name="party_recap_share_text">My party recap on Spotineil</string>
+    <string name="party_recap_share_text">My party recap on Vinchord</string>
     <string name="party_recap_empty">No songs played in this party.</string>
     <string name="party_chat_reply">Reply</string>
     <string name="party_chat_replying_to">Replying to %1$s</string>

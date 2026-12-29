@@ -34,7 +34,7 @@
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Spotineil"
+        android:theme="@style/Theme.Vinchord"
         tools:targetApi="34">
 
         <!-- singleTask: Google sign in comes back here from a browser tab. With singleTop a second
@@ -47,7 +47,7 @@
             android:supportsPictureInPicture="true"
             android:resizeableActivity="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden"
-            android:theme="@style/Theme.Spotineil.Splash"
+            android:theme="@style/Theme.Vinchord.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -69,8 +69,10 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="spotineil.vercel.app"
+                    android:host="vinchord.vercel.app"
                     android:path="/api/v1/auth/app" />
+                <!-- Keep the previously registered Google sign-in return host working. -->
+                <data android:host="spotineil.vercel.app" />
             </intent-filter>
             <!-- A YouTube or YouTube Music link tapped in a browser: play it here, audio-only. -->
             <intent-filter>

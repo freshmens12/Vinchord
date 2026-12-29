@@ -1,5 +1,8 @@
 package com.spotineil.core.model
 
+/** Layout and colour scheme are independent, including in high contrast. */
+enum class InterfaceTheme { Vinchord, Spotify }
+
 enum class ThemeMode {
     System,
     Light,
@@ -9,16 +12,19 @@ enum class ThemeMode {
     Glass,
     /** Panels you can see straight through, over a picture, a video or the theme's own colour. */
     SoftGlass,
+    /** Light refracts at the edges of panels and playback controls. */
+    LiquidGlass,
     Midnight,
     Sepia,
     /** Flat pure black with pure white text, a lightened accent and bright borders. */
     HighContrast,
 }
 
-/** Preset accent colors (ARGB). The first one is the default Spotineil green. */
+/** Preset accent colors (ARGB). */
 enum class AccentColor(val argb: Long) {
     Rose(0xFFFF4D6D),
     Green(0xFF1ED760),
+    Coral(0xFFFF654F),
     Teal(0xFF2DD4BF),
     Blue(0xFF4F8CFF),
     Purple(0xFFA78BFA),
@@ -358,7 +364,7 @@ data class PlaylistCleanupSettings(
 
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.Dark,
-    val accent: AccentColor = AccentColor.Green,
+    val accent: AccentColor = AccentColor.Coral,
     /**
      * The picture or video the person picked as the background behind every screen
      * (Settings → Appearance). Null means the theme's own background.
@@ -458,6 +464,7 @@ data class UserSettings(
     val autoBackupIntervalDays: Int = 7,
     /** When the last automatic (or "Back up now") backup succeeded, epoch ms; 0 = never. */
     val autoBackupLastAt: Long = 0L,
+    val interfaceTheme: InterfaceTheme = InterfaceTheme.Vinchord,
 )
 
 /**

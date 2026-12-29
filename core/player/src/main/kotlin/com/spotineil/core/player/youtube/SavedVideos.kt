@@ -57,7 +57,8 @@ class SavedVideos @Inject constructor(
         )
         val result = mutableListOf<SavedVideo>()
         context.contentResolver.query(
-            collection, columns, "${MediaStore.Video.Media.RELATIVE_PATH} = ?", arrayOf(YouTubeDownloader.VIDEO_FOLDER + "/"), null,
+            collection, columns, "${MediaStore.Video.Media.RELATIVE_PATH} IN (?, ?)",
+            arrayOf(YouTubeDownloader.VIDEO_FOLDER + "/", "Movies/Spotineil/"), null,
         )?.use { c ->
             while (c.moveToNext()) {
                 result += SavedVideo(

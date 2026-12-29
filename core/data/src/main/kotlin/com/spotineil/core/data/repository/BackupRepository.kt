@@ -17,7 +17,6 @@ import com.spotineil.core.data.db.RecentSearchEntity
 import com.spotineil.core.data.db.UserPlaylistDao
 import com.spotineil.core.data.db.UserPlaylistEntity
 import com.spotineil.core.data.db.UserPlaylistItemEntity
-import com.spotineil.core.model.AccentColor
 import com.spotineil.core.model.AppLanguage
 import com.spotineil.core.model.CustomSmartPlaylist
 import com.spotineil.core.model.FollowedArtist
@@ -32,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 
 /** Everything in the backup file. Each list keeps the stored JSON of its rows as is. */
 @Serializable
@@ -77,6 +77,18 @@ data class SpotineilBackup(
 
 /** What a restore brought back, for the message shown afterwards. */
 data class RestoreSummary(val liked: Int, val playlists: Int, val history: Int)
+
+/** Validate before clearing local data. All backup fields have defaults, so decoding
+ * an error object alone would otherwise succeed as an empty library. */
+internal fun Json.decodeLibraryBackup(text: String): SpotineilBackup {
+    val root = parseToJsonElement(text) as? JsonObject ?: error("Invalid backup")
+    require(root.keys.any { it in setOf("liked", "playlists", "history", "settings", "plays", "stations", "podcasts", "searches", "queue") }) {
+        "Missing library data"
+    }
+    return decodeFromJsonElement(SpotineilBackup.serializer(), root).also {
+        require(it.format == 1) { "Unsupported backup format" }
+    }
+}
 
 /**
  * Backup & Restore: writes Liked Songs, playlists, history, saved stations, followed podcasts,
@@ -128,9 +140,8 @@ class BackupRepository @Inject constructor(
             plays = playLog.all().map { SpotineilBackup.PlayRow(it.mediaId, it.artist, it.json, it.playedAt, it.listenedMs) },
             eqPresets = settings.eqPresets.first(),
             queue = runCatching { queueStore.load() }.getOrNull(),
-            settings = mapOf(
+            settings = settings.backupAppearance() + mapOf(
                 "theme" to s.themeMode.name,
-                "accent" to s.accent.name,
                 "language" to s.language.name,
                 "dataSaver" to s.dataSaver.toString(),
                 "reduceMotion" to s.reduceMotion.toString(),
@@ -175,7 +186,7 @@ class BackupRepository @Inject constructor(
      */
     suspend fun restoreJson(text: String, clearFirst: Boolean = false): RestoreSummary = withContext(Dispatchers.IO) {
         // Read first: a broken backup must fail before anything on the phone is deleted.
-        val b = json.decodeFromString(SpotineilBackup.serializer(), text)
+        val b = json.decodeLibraryBackup(text)
         if (clearFirst) clearLibrary()
         b.liked.forEach { liked.upsert(LikedMediaEntity(it.key, it.json, it.time)) }
         b.history.forEach { recents.upsert(RecentItemEntity(it.key, it.json, it.time)) }
@@ -188,8 +199,8 @@ class BackupRepository @Inject constructor(
         if (b.playlistItems.isNotEmpty()) {
             playlists.upsertItems(b.playlistItems.map { UserPlaylistItemEntity(it.playlistId, it.mediaId, it.position, it.json, it.addedAt) })
         }
+        settings.restoreAppearance(b.settings)
         b.settings["theme"]?.let { v -> ThemeMode.entries.firstOrNull { it.name == v } }?.let { settings.setThemeMode(it) }
-        b.settings["accent"]?.let { v -> AccentColor.entries.firstOrNull { it.name == v } }?.let { settings.setAccent(it) }
         b.settings["language"]?.let { v -> AppLanguage.entries.firstOrNull { it.name == v } }?.let { settings.setLanguage(it) }
         b.settings["dataSaver"]?.toBooleanStrictOrNull()?.let { settings.setDataSaver(it) }
         b.settings["reduceMotion"]?.toBooleanStrictOrNull()?.let { settings.setReduceMotion(it) }

@@ -156,7 +156,7 @@ internal class MkvWriter(file: File, private val title: String, private val vide
     }
 
     private companion object {
-        const val APP = "Spotineil"
+        const val APP = "Vinchord"
         const val VIDEO = 1L
         const val AUDIO = 2L
         const val MAX_CLUSTER_MS = 5_000L

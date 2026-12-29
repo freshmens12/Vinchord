@@ -1,5 +1,9 @@
 package com.spotineil.feature.discover.free
 
+import androidx.compose.foundation.layout.offset
+import com.spotineil.core.designsystem.theme.LocalVinchord
+import com.spotineil.core.designsystem.theme.liquidPanel
+import com.spotineil.core.designsystem.theme.liquidTile
 import androidx.compose.material.icons.rounded.NorthWest
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.isImeVisible
@@ -424,7 +428,7 @@ fun FreeSearchRoute(nav: FreeNavigation, viewModel: FreeSearchViewModel = hiltVi
                             val mood = moods[i]
                             Box(
                                 Modifier.padding(start = 8.dp, end = 8.dp, bottom = 12.dp).fillMaxWidth().heightIn(min = 64.dp)
-                                    .clip(RoundedCornerShape(6.dp)).background(moodColor(mood, i))
+                                    .clip(if (LocalVinchord.current) MaterialTheme.shapes.medium else RoundedCornerShape(6.dp)).background(moodColor(mood, i))
                                     .clickable { nav.onMood(mood) }.padding(12.dp),
                                 contentAlignment = Alignment.CenterStart,
                             ) {
@@ -537,6 +541,7 @@ private fun SearchField(
     onVoice: (() -> Unit)? = null,
 ) {
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val fieldShape = if (LocalVinchord.current) RoundedCornerShape(24.dp) else RoundedCornerShape(6.dp)
     // The cursor goes to the end when a suggestion fills the box.
     var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length))) }
     if (field.text != value) field = androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length))
@@ -553,7 +558,7 @@ private fun SearchField(
             focusManager.clearFocus()
         }),
         placeholder = { Text(stringResource(R.string.free_search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant) },
-        leadingIcon = { Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurface) },
+        leadingIcon = { Icon(Icons.Rounded.Search, null, tint = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) },
         trailingIcon = {
             if (value.isNotEmpty()) {
                 IconButton(onClick = { onChange("") }) { Icon(Icons.Rounded.Close, null, tint = MaterialTheme.colorScheme.onSurface) }
@@ -561,7 +566,7 @@ private fun SearchField(
                 IconButton(onClick = onVoice) { Icon(Icons.Rounded.Mic, stringResource(R.string.free_voice_search), tint = MaterialTheme.colorScheme.onSurface) }
             }
         },
-        shape = RoundedCornerShape(6.dp),
+        shape = fieldShape,
         colors = TextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -574,6 +579,7 @@ private fun SearchField(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
+            .liquidPanel(fieldShape)
             .onFocusChanged { onFocusChange(it.isFocused) }
             .testTag("free_search_field"),
     )
@@ -642,6 +648,25 @@ private fun highlightRest(text: String, typed: String): androidx.compose.ui.text
 
 @Composable
 private fun GenreTile(tile: BrowseTile, onClick: () -> Unit) {
+    if (LocalVinchord.current) {
+        val colors = MaterialTheme.colorScheme
+        Box(
+            Modifier.padding(horizontal = 8.dp, vertical = 6.dp).fillMaxWidth().heightIn(min = 114.dp)
+                .liquidTile(MaterialTheme.shapes.medium)
+                .clip(MaterialTheme.shapes.medium).background(colors.surfaceContainer)
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(Color.Transparent, Color(tile.color).copy(alpha = 0.22f))))
+                .clickable(onClick = onClick),
+        ) {
+            Vinyl(Modifier.align(Alignment.BottomEnd).size(80.dp).offset(x = 14.dp, y = 25.dp), Color(tile.color))
+            Column(Modifier.padding(14.dp)) {
+                Box(Modifier.size(26.dp, 4.dp).clip(MaterialTheme.shapes.small).background(Color(tile.color)))
+                Text(tile.route.title, Modifier.padding(top = 8.dp, bottom = 34.dp),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+        }
+        return
+    }
     Box(
         Modifier
             .padding(start = 8.dp, end = 8.dp, bottom = 12.dp)

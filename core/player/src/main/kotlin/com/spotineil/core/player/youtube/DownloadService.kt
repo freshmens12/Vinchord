@@ -55,7 +55,7 @@ class DownloadService : Service() {
         running = true
         if (awake == null) {
             awake = getSystemService(PowerManager::class.java)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Spotineil:downloads")
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Vinchord:downloads")
                 .apply {
                     setReferenceCounted(false)
                     acquire(AWAKE_MS)

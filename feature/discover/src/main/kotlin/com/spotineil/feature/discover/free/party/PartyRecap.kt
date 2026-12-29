@@ -270,7 +270,7 @@ fun sharePartyRecap(context: Context, recap: PartyRecap) {
         c.drawText(t.take(34), x, y, paint)
     }
 
-    text("SPOTINEIL PARTY", 90f, 190f, 46f, bold = true, alpha = 215)
+    text("VINCHORD PARTY", 90f, 190f, 46f, bold = true, alpha = 215)
     text(recap.name.ifBlank { recap.code }, 90f, 280f, 56f, bold = true)
     text(recapDate(recap.endedAt), 90f, 350f, 38f, alpha = 175)
     text(context.getString(R.string.party_recap_songs, recap.played.size), 90f, 420f, 40f, bold = true, alpha = 200)
@@ -292,10 +292,10 @@ fun sharePartyRecap(context: Context, recap: PartyRecap) {
         text(added, 130f, y + 32f, 28f, alpha = 160)
     }
 
-    text("github.com/freshmens12/Spotineil", 90f, 1870f, 34f, alpha = 165)
+    text("github.com/freshmens12/Vinchord", 90f, 1870f, 34f, alpha = 165)
 
     val dir = File(context.cacheDir, "share").apply { mkdirs() }
-    val file = File(dir, "spotineil-party-recap.png")
+    val file = File(dir, "vinchord-party-recap.png")
     file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     val uri = FileProvider.getUriForFile(context, context.packageName + ".updates", file)
     val send = Intent(Intent.ACTION_SEND).apply {

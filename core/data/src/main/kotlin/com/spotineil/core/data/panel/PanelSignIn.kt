@@ -51,7 +51,7 @@ class PanelSignIn @Inject constructor(
         // persisted ban state drives is what the person sees.
         if (panel.isBanned()) return SignInResult.Failed
         // Switching accounts: save what is on the phone to the account it still belongs to.
-        runCatching { panel.saveAccountNow() }
+        if (!panel.saveAccountNow()) return SignInResult.Failed
 
         if (config.canSignIn) {
             val idToken = tryPicker(context)
@@ -61,7 +61,6 @@ class PanelSignIn @Inject constructor(
                     val account = runCatching {
                         panel.completeGoogleSignIn(idToken.value, idToken.picture)
                     }.getOrNull() ?: return SignInResult.Failed
-                    runCatching { panel.syncAccount() }
                     return SignInResult.Done(account)
                 }
                 PickerOutcome.Unavailable -> Unit

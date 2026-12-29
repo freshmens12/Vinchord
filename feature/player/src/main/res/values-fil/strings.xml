@@ -18,7 +18,7 @@
     <string name="player_queue_empty">Walang nakapila.</string>
     <string name="player_drag">I-drag para ayusin</string>
     <string name="player_connect_device">Kumonekta sa device</string>
-    <string name="player_connect_hint">Patugtugin ang Spotineil sa Bluetooth speaker, headphones, TV o cast device.</string>
+    <string name="player_connect_hint">Patugtugin ang Vinchord sa Bluetooth speaker, headphones, TV o cast device.</string>
     <string name="player_no_outputs">Ang telepono lang na ito ang available ngayon. I-on ang Bluetooth at i-pair ang speaker o headphones para lumabas dito.</string>
     <string name="player_this_phone">Ang teleponong ito</string>
     <string name="player_available_now">Available ngayon</string>
@@ -69,7 +69,7 @@
     <string name="karaoke_vocals_off">Walang boses</string>
     <string name="karaoke_vocals_failed">Hindi maalis ang boses. Tingnan ang koneksyon mo at subukan ulit.</string>
     <string name="karaoke_download_title">Alisin ang boses ng mang-aawit?</string>
-    <string name="karaoke_download_message">Gumagamit ang Spotineil ng AI model sa iyong telepono para alisin ang boses sa mga kanta. Isang beses lang itong ida-download (39 MB); pagkatapos, gagana ito kahit offline.</string>
+    <string name="karaoke_download_message">Gumagamit ang Vinchord ng AI model sa iyong telepono para alisin ang boses sa mga kanta. Isang beses lang itong ida-download (39 MB); pagkatapos, gagana ito kahit offline.</string>
     <string name="karaoke_download_ok">I-download</string>
     <string name="karaoke_download_cancel">Hindi muna</string>
     <string name="karaoke_vocals_downloading">Dina-download ang pang-alis ng boses</string>

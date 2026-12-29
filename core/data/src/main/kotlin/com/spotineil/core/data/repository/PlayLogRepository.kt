@@ -14,7 +14,7 @@ data class SongStat(val media: PlayableMedia, val plays: Int, val listenedMs: Lo
 /** An artist with how often they were played; [artworkUrl] comes from one of their songs. */
 data class ArtistStat(val name: String, val plays: Int, val listenedMs: Long, val artworkUrl: String?)
 
-/** "Spotineil Wrapped" for a period. */
+/** "Vinchord Wrapped" for a period. */
 data class ListeningSummary(
     val minutes: Long,
     val songCount: Int,
