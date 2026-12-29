@@ -1,236 +1,171 @@
-# Spotineil
+<p align="center">
+  <img src="docs/vinchord.svg" width="92" alt="Vinchord vinyl V logo">
+</p>
 
-A free Android music app, written in Kotlin with Jetpack Compose (Material 3). It opens straight into music: **no account, no sign-in, no ads.**
+<h1 align="center">Vinchord</h1>
 
-[**Download the latest version**](https://github.com/freshmens12/Spotineil/releases/latest) · [Privacy](docs/PRIVACY.md) · [License: GPL-3.0](LICENSE)
+<p align="center">
+  A free music player for Android 10 and later.<br>
+  Discover music, play files from your phone, or start a Listen Party with friends.
+</p>
 
-## Install on your phone
-
-1. On your phone, open the [latest release](https://github.com/freshmens12/Spotineil/releases/latest) and download **Spotineil.apk**.
-2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app.
-3. Tap **Install**, then open **Spotineil**. Android 10 or newer is required.
-
-> Google Play Protect may show "App scan recommended" because the app isn't from the Play Store. Tap **More details → Install without scanning**.
-
-**Updates:** every time the app opens it checks this repository's latest release. If there is a newer version it asks you, and only downloads and installs it when you tap **Update**. Updates install over the app only if they are signed with the same key as the version you have, so always take updates from this page.
-
-**Had Spotineil 1.14.0 or older?** From 1.15.0 on, releases are signed with Spotineil's own key instead of a developer key, so 1.15.0 installs as a new app next to the old one. It explains the move when you open it: in the old app, **Settings → Backup & restore → Back up**; in the new one, **Restore** that file; then uninstall the old app. This is needed only once.
+<p align="center">
+  <a href="https://github.com/freshmens12/Vinchord/releases/latest"><strong>Download the latest APK</strong></a>
+  &nbsp; · &nbsp; <a href="#install-and-update">Installation</a>
+  &nbsp; · &nbsp; <a href="#build-and-test">Build from source</a>
+  &nbsp; · &nbsp; <a href="docs/PRIVACY.md">Privacy</a>
+  &nbsp; · &nbsp; <a href="LICENSE">GPL-3.0</a>
+</p>
 
 ## Screenshots
 
+Swipe through the records on **Home** or jump straight to **Liked Songs**, **Downloads**, **Listen Party**, and **History**.
+
+> These screenshots preview the Vinchord redesign. Releases through **v1.29.0** use the previous name and layout.
+
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/home.jpg" width="250" alt="Home"><br><sub>Home</sub></td>
-    <td align="center"><img src="docs/screenshots/player.jpg" width="250" alt="Player"><br><sub>Player</sub></td>
-    <td align="center"><img src="docs/screenshots/lyrics.jpg" width="250" alt="Synced lyrics"><br><sub>Synced lyrics</sub></td>
+    <td align="center"><a href="docs/screenshots/vinchord-home.png"><img src="docs/screenshots/vinchord-home.png" width="250" alt="Vinchord’s featured record and listening shortcuts"></a><br><sub>Home</sub></td>
+    <td align="center"><a href="docs/screenshots/vinchord-search.png"><img src="docs/screenshots/vinchord-search.png" width="250" alt="Browse genres, concerts, radio, and podcasts"></a><br><sub>Search</sub></td>
+    <td align="center"><a href="docs/screenshots/vinchord-library.png"><img src="docs/screenshots/vinchord-library.png" width="250" alt="Liked Songs, History, Downloads, and Vinchord Wrapped"></a><br><sub>Your Library</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/vinchord-player.png"><img src="docs/screenshots/vinchord-player.png" width="250" alt="Night Ferry with the Vinchord record cover and playback controls"></a><br><sub>Now playing</sub></td>
+    <td align="center"><a href="docs/screenshots/vinchord-lyrics.png"><img src="docs/screenshots/vinchord-lyrics.png" width="250" alt="Lyrics for Night Ferry with the current line highlighted"></a><br><sub>Synced lyrics</sub></td>
+    <td align="center"><a href="docs/screenshots/vinchord-theme.png"><img src="docs/screenshots/vinchord-theme.png" width="250" alt="Theme settings with the Vinchord layout selected"></a><br><sub>Appearance</sub></td>
   </tr>
 </table>
 
-## What you get
+The player and lyrics screenshots use a silent demo track with original sample lyrics.
 
-Everything below is free, with no account and no ads.
+**Vinchord** is the default layout in the redesign. To use the earlier layout, tap your profile picture and open **Settings → Appearance → Theme → Spotify**. Each layout remembers its own accent color. Both share your library, queue, and playback position. You can switch layouts without linking a Spotify account.
 
-### 🎵 Music
-- **Full-length songs from YouTube Music**, played in Spotineil's own audio player, also with the screen off.
-- **Home**: Trending music for your country, Jump back in, **Continue listening** and made-for-you shelves: Your top artists, Because you liked… and Rediscover.
-- **Search** with suggestions as you type, **voice search**, recent searches, and filters for songs, albums, stations and podcasts. YouTube Music results show first, and results from other sources are added as they arrive.
-- **Moods and genres** (OPM, Chill, Workout and more), charts, **artist pages** (popular songs, albums, singles, similar artists) and **album and playlist pages**.
-- **Start radio**, **Play similar**, **playlist radio** and autoplay when the queue runs out.
-- **YouTube links open in Spotineil**: tap or share a YouTube or YouTube Music link and it plays here, audio only.
-- **Listen Party**: start a party or join one with a code (or from the list of public parties), up to 100 people, all hearing the same song. Chat, ask the host for songs, and pick a party look.
-- **Voice control**: the mic on Home, in car mode and in party mode plays any song you name, understands "pause", "next", "forward 10 seconds" and "2x speed", and can shuffle your Liked Songs, play one of your playlists ("play my playlist Road Trip") or like and unlike the song playing ("like this song").
-- **Spotineil Wrapped**: minutes listened, top songs and top artists for this month, this year or all time, with a card you can share. Counted on your phone only.
-- **Listening map**: a calendar of how much you listened each day, and a year-by-year list with minutes, songs and your most-played artist.
-- **Daily timeline and listening goals**: every song you played on any day, with how long you listened, plus daily and weekly minute goals with streaks and an optional reminder.
-- **New releases from followed artists**: follow an artist on their page and see their new albums and singles in Your Library → **Followed artists** and on Home. A daily check (about 09:00) posts a notification when something new appears.
-- **On this day**: Your Library → **On this day** shows the songs you played on this date last year and last month.
-- **Block from autoplay**: in the YouTube player, keep an artist or a song out of radio, Play similar and autoplay; manage the list in Settings → Library → **Blocked from autoplay**.
+## Install and update
 
-### 🎬 Music videos
-- Switch between **Song** and **Video** at the top of Now playing, or tap the cover.
-- The song keeps playing without a break, and the video follows it. Spotineil compares the two soundtracks on your phone to line them up, also when the video has an intro or extra scenes.
-- Tap the video for play/pause and **full screen**, which turns the screen sideways, with a timeline, previous/next, and fill or fit.
-- Uses the whole width of the screen and cuts off black bars that are part of the video.
-- Up to 1080p on Wi-Fi, 720p on mobile data and 480p with Data saver. On a slow connection or phone it switches to a smaller size by itself.
-- Played in Spotineil's own player (streamed from YouTube), so no YouTube ads or controls.
+1. Open the [latest release](https://github.com/freshmens12/Vinchord/releases/latest) on your Android device.
+2. Under **Assets**, download the file ending in `.apk`.
+3. Open the file and follow Android’s installation prompts. If prompted, allow your browser or file manager to install apps from this source.
 
-### ⬇️ Downloads
-- **Download songs** (the Download button on Now playing, next to the heart, or the ⋮ menu of any song) to play without internet, also in other music players.
-- **File types**: as YouTube sends it (.opus or .m4a, best quality, no conversion), **MP3** or **M4A**, with the song and artist written in. Spotineil can ask every time.
-- **Download music videos** in **720p, 1080p, 2K or 4K** (whichever the video comes in) as **MKV** (original quality) or **MP4, MOV or AVI** (converted on the phone).
-- **Whole albums and playlists** into their own folder, numbered in order, with a playlist file.
-- Save to Music/Spotineil and Movies/Spotineil, or **any folder you pick**.
-- Several at once, with progress in the notification. Downloads continue after a lost connection, keep going when you leave the app, and check free space first.
-- **Downloads page**: show All, Music or Videos, watch saved videos, and **Mark all** to delete several at once.
-- **Keep downloaded**: turn it on for Liked Songs or a playlist, and songs you add later are saved by themselves.
-- **Automatic podcast downloads**: new episodes of the shows you follow save by themselves (off at first).
-- **Storage limit**: keep downloads under a size you pick; the songs you played least recently go first. Videos are never removed.
-- **Lyrics downloads** as .lrc or .txt.
+**Already have the app?** Keep it installed. When you open the app online, it checks GitHub for a newer release. The **Update available** dialog shows the release notes. Tap **Update** to download the APK and confirm installation in Android, or choose **Later** to keep listening. After an upgrade, **What’s new** highlights the changes.
 
-### ▶️ Player
-- **9 cover styles** that move with the music: Still, Living, Vinyl, CD, Beat, 3D tilt, Ripples, **Cassette** and **Neon**. Touch and hold the cover to change it.
-- **Apple Music animated artwork** when an album has one.
-- Swipe the cover to skip, slide between songs, mini player and queue (reorder, remove, save as playlist).
-- **Car mode** (just the song and very large buttons, with a mic button to ask for a song), **party mode** (car mode with an optional 4-digit passcode so nobody can skip, pause or leave, also from the notification, lock screen, Bluetooth or widgets), **sleep timer** that fades out, and an output picker (Bluetooth, wired, cast).
-- Controls on the **notification, lock screen and Bluetooth**, with a like button, and **Android Auto** (Liked Songs, **Downloads**, Your playlists, Recently played and On this device). Ask the Assistant to "play … on Spotineil".
-- **Play on a TV or speaker**: songs saved on your phone can play on most smart TVs and network speakers (DLNA).
-- **Unplug your headphones** and the music fades out and pauses, instead of playing on the speaker.
-- **App shortcuts**: touch and hold the Spotineil icon for Liked Songs, Downloads, Wrapped and Shuffle Liked Songs.
-- **Make the player yours**: a floating mini player or music button you can drag anywhere, your own gestures (double-tap, swipe, touch and hold), your own button layout, fades on play, pause and skip, and intro/outro skipping per song.
-- Songs always start from the beginning; podcast episodes continue where you left them.
-- Close the app and open it again: your queue is still there, paused.
+**Upgrading from v1.14.0 or earlier?** Back up your library first. The signing key changed in v1.15.0. If Android installs a separate app, restore your backup and check your library before removing the old installation.
 
-### 🎤 Lyrics and karaoke
-- **Synced lyrics** that follow the song, line by line (from LRCLIB). Tap a line to jump there.
-- **Lyrics your way**: nudge a song's lyrics earlier or later when they are out of time, save your favourite lines into a collection, and pick the lyrics' highlight, animation, background, layout, font and size.
-- The line being sung **under the song name**, in the **notification and on the lock screen**.
-- **Translated lyrics** in your app language, shown under the original.
-- **Karaoke mode** with AI **vocals off**: the singer's voice is removed on your phone, without stopping the music. **A–B repeat** in the karaoke header sets point A, then point B, and loops that part for practice.
-- Share a lyric line as a picture.
+## Listen your way
 
-### 🔊 Sound
-- **Crossfade** or **AutoMix** between songs, gapless within an album.
-- **Equalizer** with presets (Flat, Bass boost, Vocal, Rock, Pop, Treble) or your own 5 bands. Save your own curves by name, and export or import them as a small file.
-- **Hearing protection**: a **Volume cap** (Off, 90%, 80%, 70%, 60% or 50%) that keeps playback below the phone's full volume, and a reminder after an hour of loud listening with a **Lower the volume** button.
-- **Mono audio**: plays left and right channels together, so both are heard in one earphone.
-- **Audio quality**: Low, Normal or High for streamed songs, to use less mobile data.
-- **More sleep timer ends**: stop at the **End of album** or **After 2, 3, 5 or 10 songs**.
-- **Queue history and multi-select**: play a song that already played from the **Played** list, and select several upcoming songs to move them to the top or the end, or remove them.
-- **Volume leveling** that brings quiet songs up, **skip silence**, and **podcast speed** (0.75× to 2×).
+| What you want to do | Where to start |
+| --- | --- |
+| Find a song | Browse charts, moods, and genres on **Search**, or tap the microphone and say a title. Start a radio queue from a song or playlist. |
+| Pick up where you left off | Open **History** or **Continue listening**. Episodes remember your place, and the player keeps your queue between sessions. |
+| Listen together | Start a **Listen Party**, share the room code, and take song requests. Share a playlist so friends can add and remove tracks. |
+| Learn a song | Tap a synced lyric to jump to that line. Use **A–B repeat** to practice a section or reduce the vocals in **Karaoke mode**. |
+| Play offline | Open **Downloads** for saved songs and videos or **On this device** for local audio. |
+| Organize your collection | Create folders, build smart playlists from rules, find duplicates, or search saved tracks by lyrics. |
+| Explore your history | Open **Vinchord Wrapped** for your top artists and listening time. Use **Listening map** to revisit a particular day. |
 
-### 📻 More free music, radio and podcasts
-- Independent artists on **Audius** and **Jamendo**, Creative Commons remixes on **ccMixter**, and live concerts and free albums from the **Internet Archive**.
-- **Thousands of live radio stations** (Radio Browser), with stations near you and your favourites.
-- **Podcasts** from the Apple Podcasts directory, with episodes from each show's own feed. Follow the shows you like.
-- Each episode shows how much is left, or **Played**, and each show can have its own speed.
+<details>
+<summary><strong>Music, radio, and podcasts</strong></summary>
 
-### 📚 Your library
-- **Liked Songs**, **your own playlists** (create, rename, reorder, delete, export and import as .json, .m3u, or a plain text list of Title - Artist lines to move them to another phone), **smart playlists** that fill themselves (Recently added, Never played, Top this month / year / all time, Forgotten gems) and **History** of every song you played, with a filter box.
-- **Smart playlists of your own**: make a list from rules (artist, the year a song was added, played or not played in the last N days, shortest and longest length); it fills itself every time you open it. The six built-in smart playlists are in Your Library too.
-- **Playlist folders and covers**: put your playlists in folders, and pick your own cover picture for a playlist.
-- **Find by lyrics**: search your saved songs by a word in the lyrics.
-- **Automatic backup**: save the backup file to a file you pick, daily, weekly or monthly.
-- Followed podcasts, saved stations, and the **music files on your phone** (which you can also delete from the app).
-- **Shared playlists**: share one of your playlists with a code, and friends who join it can add and remove songs too.
-- **Playlist cleanup**: find duplicates, songs that are no longer available and songs you have not played in 90 days, then choose what to remove (with undo).
-- **Backup & restore**: save everything to a file and bring it back on any phone. Automatic backup saves it on a schedule too.
-- Your library is kept on your phone. If you sign in with Google (optional), it is also saved to that account, so it comes back on another phone.
+- Browse YouTube Music, Audius, Jamendo, ccMixter, and the Internet Archive. Open shared music links in the player.
+- Find nearby stations with Radio Browser. Follow podcasts and choose a playback speed for each show.
+- Follow artists for new releases, set daily or weekly listening goals, and revisit past favorites with **On this day**.
+- Use **Play similar** or let autoplay extend the queue. Block tracks or artists you prefer to skip.
+- Optionally link Spotify to bring playlists and Liked Songs into your library. Playback uses YouTube Music.
 
-### 📱 Widgets
-- Nine home-screen widgets: **Your playlists** (tap to shuffle), **Player** (2×2), **Now playing** (4×1), **Now playing with progress** (4×2), **Quick picks**, **Mini player** (2×1), **Quick actions** (4×1), **Recently played** (4×2) and **Lyrics** (4×2, the line being sung). The player widgets show the sung line too, and have tap-to-jump and −10s / +10s. Long-press your Home screen, tap Widgets and pick Spotineil. On phones that offer lock screen widgets (Android 16 QPR1 and later on some phones), **Now playing**, **Player**, **Lyrics** and **Quick actions** can sit on the lock screen too.
-- **Quick Settings tiles**: **Shuffle Liked** starts your Liked Songs shuffled, **Sleep timer** steps through Off, 15, 30 and 60 minutes and End of track, and **Party mode** opens the player to start party mode. Add them from the Quick Settings edit button.
+</details>
 
-### 🎨 Look and language
-- Themes: System, Light, Dark, AMOLED black, **Frosted glass**, **Soft glass**, **Midnight blue**, **Sepia paper** and **High contrast**, with 8 accent colours.
-- **Your own background**: pick a picture or a video from your phone and it sits behind every screen. A video loops silently while the app is open and pauses when you leave it.
-- **Text size, font and text colour** of your choice, with a preview of each, plus **Reduce motion** to stop decorative movement.
-- **Settings by category**, with a search box to find any setting.
-- English, Spanish, Tagalog and Portuguese, or Automatic (follows your phone).
-- On tablets and wide screens, smart playlists, Liked Songs, History, Wrapped and the listening map open next to the list.
+<details>
+<summary><strong>Playback, video, and sound</strong></summary>
 
-### 🛠️ Updates and help
-- **In-app updates**: Spotineil tells you when a new version is out and shows what changed. **What's new** appears after each update.
-- **Crash logs you control**: off at first. Turn on **Keep crash logs** in Settings and, after a crash, you can read the report and choose to send it as a GitHub issue. Nothing is sent by itself.
-- **Offline screen**: open Spotineil without internet and it lists your downloaded songs, so you can still play them.
-- Share Spotineil, About, credits for every library and service, and Support the developer.
+- Switch between **Song** and **Video** on supported tracks. Watch in full screen and choose fit or fill.
+- Touch and hold the cover to choose one of nine styles, including Vinyl, Cassette, and Neon. Customize player buttons, gestures, and the floating mini player.
+- Reorder several songs at once, replay a track from the **Played** list, or save the queue as a playlist.
+- Choose crossfade, AutoMix, or gapless album playback. Adjust the five-band equalizer, save presets, or turn on volume leveling, mono audio, or a volume cap.
+- Set a sleep timer for a time, a number of tracks, or the end of an album. Adjust podcast speed and skip silence.
+- Use car mode, party mode, Android Auto, Bluetooth, or lock screen controls. Play local files on compatible DLNA speakers and TVs.
 
-### 🟢 Spotify (optional)
-- Connect your Spotify account to see your private playlists and Liked Songs, and save them to Your Library. Songs are played from YouTube Music, so Spotify Premium is not needed.
+</details>
 
-## What Spotineil does *not* do
+<details>
+<summary><strong>Downloads, lyrics, and playlists</strong></summary>
 
-Songs and music videos from YouTube play in Spotineil's own player, not YouTube's, so YouTube's ads and controls don't appear. Its Download buttons save YouTube songs and music videos as files on your phone; YouTube’s terms do not allow downloading except where YouTube offers it, so only download for your own personal use. It is an independent, unofficial project: it is **not affiliated with, endorsed or sponsored by YouTube, Google, Spotify or any music service**, and all music, artwork and lyrics belong to their artists and rights holders. Accessing YouTube Music this way is not something Google officially supports, and Google's terms may restrict it, so use it for personal listening and at your own risk.
+- Save audio in its original format, MP3, or M4A. Choose a video resolution and format when available.
+- New downloads in the redesign go to `Music/Vinchord` and `Movies/Vinchord` by default. You can choose another folder. Files in previous download folders stay visible.
+- Save an album or playlist into its own folder with tracks numbered in order. Use **Keep downloaded** to save new additions automatically.
+- Adjust lyric timing, translate lines, export LRC or text files, or share a favorite line as a picture.
+- Import and export playlists in JSON, M3U, or plain text. Give a playlist its own cover or share it with friends.
 
-## Build it yourself
+</details>
 
-You need **JDK 21** (for example [Temurin 21](https://adoptium.net)) and the Android SDK (platform 37). Android Studio's bundled JDK 17 cannot build the project.
+<details>
+<summary><strong>Appearance, accessibility, and widgets</strong></summary>
+
+- Choose from nine color schemes including AMOLED black, Soft glass, Sepia paper, and High contrast. Set a photo or video background, change the font and text size, or turn on **Reduce motion**.
+- Choose English, Portuguese, Spanish, or Tagalog, or follow your phone’s language.
+- Add home screen widgets for playback, playlists, lyrics, recent tracks, quick picks, and shortcuts. Quick Settings tiles can shuffle Liked Songs, set a sleep timer, or open party mode.
+
+</details>
+
+## Your library and backups
+
+Listen without signing in. To move your library and selected settings to another phone, open **Settings → Data & storage → Backup & restore** and choose **Back up**. On the other phone, choose **Restore** and select the backup file. Keep a separate copy of any local audio and video files you want to move.
+
+Schedule automatic backups daily, weekly, or monthly. Optional Google sign-in enables account backups. See [Privacy](docs/PRIVACY.md) for details about storage and connected services.
+
+## Help and feedback
+
+[Report a problem](https://github.com/freshmens12/Vinchord/issues) with your app version, Android version, and the steps that led to it. If you enable **Keep crash logs** in Settings, you can review a report before deciding whether to share it. Remove personal information before posting.
+
+## Build and test
+
+Use **JDK 21** and **Android SDK platform 37**. Open the project in Android Studio or use the Gradle wrapper. On Windows, run `.\gradlew.bat` in place of `./gradlew`.
 
 ```bash
-./gradlew assembleDebug          # build the APK  → app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease        # optimized (R8) build → app/build/outputs/apk/release/ (unsigned without a keystore)
-./gradlew installDebug           # install on a connected phone
-./gradlew testDebugUnitTest      # unit tests + Robolectric Compose UI tests
+./gradlew :app:assembleDebug
+./gradlew :app:installDebug
+./gradlew testDebugUnitTest :core:model:test :core:separation:test
+./gradlew :app:connectedDebugAndroidTest
 ```
 
-### Optional API keys
+The debug APK goes to `app/build/outputs/apk/debug/`. Installation and connected tests need a device or emulator. Unit tests and Robolectric tests can run on a computer. The [CI workflow](.github/workflows/ci.yml) builds the app and runs automated checks.
 
-Two features use free third-party keys. Without them the app still builds and runs; those features are just hidden or limited. Put your own keys in `local.properties` in the project root. **That file is git-ignored; never commit it.**
+<details>
+<summary><strong>Configuration and release builds</strong></summary>
 
-```properties
-sdk.dir=/path/to/Android/sdk
-LASTFM_API_KEY=your_lastfm_api_key         # https://www.last.fm/api/account/create (similar artists for radio and Play similar)
-JAMENDO_CLIENT_ID=your_jamendo_client_id   # https://devportal.jamendo.com (the Jamendo shelf)
-```
+Set the Android SDK path in `local.properties`. Optional integrations read keys from that file or environment variables. Use `LASTFM_API_KEY` for similar-artist lookups and `JAMENDO_CLIENT_ID` for the Jamendo catalog. Keep credentials and signing material out of Git.
 
-CI and other machines can use environment variables with the same names.
+For release builds, use the exact signing property names from the [app’s Gradle configuration](app/build.gradle.kts). Keep the application ID and release signing key unchanged so existing installations can update.
 
-### About keys and security
+1. Increase both `versionName` and `versionCode`. Build with `./gradlew :app:assembleRelease` and verify the APK is signed with the release key.
+2. Test an upgrade over the previous signed release. Check that saved playlists, settings, and downloads remain accessible.
+3. Publish a stable GitHub release tagged `v<versionName>` with the signed APK attached. Mark it as the latest release and put the most important change first in the release description. The app uses that text for **Update available** and **What’s new**.
 
-- **No key, password or keystore is stored in this repository or its history.** `local.properties`, keystores and built APKs are git-ignored.
-- Any key an app needs at run time ends up inside its APK, and anyone can extract it from there. That is true of every Android app. For this reason only low-risk, free keys are used (a Last.fm API key and a Jamendo client id: no billing, no secret, no account access), and the downloads on the Releases page are built with the maintainer's keys. If you fork the project, use your own.
-- The code still contains an optional, now hidden Spotify mode (App Remote and Web API). It is not reachable from the app's screens, and building it needs a `SPOTIFY_CLIENT_ID` in `local.properties`.
+The [release script](scripts/publish-release.sh) accepts the version, signed APK path, and release notes. See the [changelog](CHANGELOG.md) for previous versions.
 
-## Publishing a release (maintainers)
+</details>
 
-1. Raise `versionCode` and `versionName` in `app/build.gradle.kts` and run `./gradlew assembleRelease`.
-2. Run `scripts/publish-release.sh <version> app/build/outputs/apk/release/app-release.apk "what's new"`. It creates the GitHub release on this repository and uploads the APK as `Spotineil.apk`, using the GitHub sign-in git already has.
-3. Phones with an older version offer the update the next time the app opens.
+<details>
+<summary><strong>Project structure</strong></summary>
 
-Release builds are signed with the project's release keystore. It is kept outside the repository, and the build reads its location and passwords from `local.properties` (or environment variables):
+The app uses Kotlin, Jetpack Compose, Hilt, coroutines, and Flow.
 
-```properties
-SPOTINEIL_KEYSTORE_PATH=/path/to/spotineil-release.jks
-SPOTINEIL_KEYSTORE_PASSWORD=…
-SPOTINEIL_KEY_ALIAS=spotineil
-SPOTINEIL_KEY_PASSWORD=…
-```
+| Module | Responsibility |
+| --- | --- |
+| `:app` | Navigation, app startup, widgets, and in-app updates |
+| `:core:model`, `:core:common` | Shared models and configuration |
+| `:core:network`, `:core:data` | Catalogs, lyrics, Room, and DataStore |
+| `:core:player`, `:core:separation` | Media3 playback, stream routing, and on-device vocal reduction |
+| `:core:designsystem`, `:core:ui` | Themes and shared UI components |
+| `:feature:discover`, `:feature:library`, `:feature:player`, `:feature:settings` | Browsing, collections, playback controls, and preferences |
+| `:core:testing` | Shared test utilities |
 
-Updates only install over an existing app if they are signed with the same key, so **keep at least two backups of the keystore and its password** off the build machine. Losing it means every user has to uninstall and reinstall to get new versions.
+When you start a song from Home, Search, or a widget, `PlaybackController` passes it to the Media3 player in `LocalEngine`. `RoutingDataSource` resolves YouTube Music streams and routes radio, podcasts, and local audio to the appropriate data source.
 
-## Architecture
-
-MVVM + Clean Architecture, split into Gradle modules:
-
-```
-:app                 Navigation, DI wiring, theming, in-app updater, home-screen widgets (Glance)
-:core:model          Plain Kotlin domain models
-:core:common         Dispatchers, application scope, shared config
-:core:network        Retrofit / OkHttp and kotlinx.serialization (LRCLIB, and the optional Spotify mode)
-:core:data           Repositories, the YouTube Music catalog (InnerTube X), free-source clients,
-                     Room cache, DataStore settings, LRC parser
-:core:player         PlaybackController over Media3 (ExoPlayer + MediaLibraryService), stream routing
-:core:designsystem   Themes (incl. Soft glass), Manrope font, shared Compose components
-:core:ui             Shared feature UI (track menu)
-:core:testing        Test fakes and rules
-:feature:discover    The free app: Home, Search, Library, YouTube player, History, details
-:feature:player | settings | library | home | search | album | artist | playlist | profile
-```
-
-- **DI:** Hilt. **Async:** Coroutines and Flow. **Images:** Coil. **Navigation:** Compose Navigation with type-safe routes.
-- **Build:** Gradle Kotlin DSL, a version catalog (`gradle/libs.versions.toml`), convention plugins in `build-logic/`.
-- **Offline-first:** Room caches song lists, charts, lyrics and recent searches; screens show cached data first, then refresh.
-
-### How a song plays
-
-```
-Search / Home / widget ──► FreePlayer ──► PlaybackController ──► LocalEngine (Media3)
-                                                                       │
-              ytmusic://video/<id>  ──►  RoutingDataSource ──► InnerTube X resolves the audio stream
-              any other address     ──►  the normal data source (radio, podcasts, local files, …)
-```
-
-## Testing
-
-Unit tests cover the network layer, repositories, the LRC parser, song ranking and radio mixing, the in-app updater's version logic, and the view models. Compose UI tests run on Robolectric, so CI needs no emulator.
-
-```bash
-./gradlew testDebugUnitTest
-```
-
-`.github/workflows/ci.yml` builds the debug APK and runs all tests on every push and pull request. A second job starts the app on an Android emulator and runs the device smoke tests in `app/src/androidTest` (main screens open, a sound plays through the real player). Run them yourself with `./gradlew connectedDebugAndroidTest` while a phone or emulator is connected.
+</details>
 
 ## Credits and license
 
-Spotineil is free software under the [GNU General Public License v3.0](LICENSE). Copyright (c) 2026 The Spotineil contributors. You may use, study, share and change it; anyone you give a copy to must also be able to get its source code under the same license.
+Vinchord is free software under the [GNU General Public License v3.0](LICENSE). Copyright © 2026 the Vinchord contributors.
 
-It is built on [InnerTube X](https://github.com/MetrolistGroup/innertubex) (GPL-3.0), which is why the whole app is GPL-3.0, and on many open-source libraries and free services. The full list, with licenses, is in the app under **Settings → Open-source licenses**. The Manrope font is under the SIL Open Font License 1.1.
+The project uses [InnerTube X](https://github.com/MetrolistGroup/innertubex), AndroidX Media3, and the Manrope typeface. Manrope is distributed under the SIL Open Font License 1.1. See **Settings → Open-source licenses** for more credits.
+
+Vinchord is an independent project with no affiliation to YouTube, Google, Spotify, or other music services. It plays YouTube content in its own player. Music, artwork, and lyrics belong to their respective rights holders. Respect each service’s terms and download only content you have permission to save.
