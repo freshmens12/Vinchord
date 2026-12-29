@@ -1,5 +1,6 @@
 package com.spotineil.core.ui
 
+import androidx.compose.ui.platform.LocalResources
 import com.spotineil.core.designsystem.theme.sheetContainer
 import android.content.Intent
 import androidx.compose.foundation.clickable
@@ -163,10 +164,11 @@ fun TrackActionsSheet(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     LaunchedEffect(target.id) { viewModel.load(target) }
-    LaunchedEffect(Unit) { viewModel.messages.collect { onMessage(context.getString(it)) } }
+    LaunchedEffect(Unit) { viewModel.messages.collect { onMessage(resources.getString(it)) } }
 
     ModalBottomSheet(containerColor = sheetContainer(), onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 8.dp)) {

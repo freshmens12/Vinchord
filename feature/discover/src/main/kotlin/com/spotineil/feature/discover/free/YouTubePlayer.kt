@@ -2,6 +2,7 @@
 
 package com.spotineil.feature.discover.free
 
+import androidx.compose.ui.platform.LocalResources
 import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -89,7 +90,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -370,7 +370,7 @@ fun YouTubePlayerScreen(nav: FreeNavigation, viewModel: YouTubePlayerViewModel =
     val playback by viewModel.playback.collectAsStateWithLifecycle()
     val video = state.current
     val busy by viewModel.busy.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
     val lyricsOffset by viewModel.lyricsOffsetMs.collectAsStateWithLifecycle()
     val immersive = userSettings.coverStyle == CoverStyle.Immersive
@@ -403,7 +403,7 @@ fun YouTubePlayerScreen(nav: FreeNavigation, viewModel: YouTubePlayerViewModel =
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is YouTubePlayerEvent.Message -> nav.onMessage(context.getString(event.text, event.arg.orEmpty()))
+                is YouTubePlayerEvent.Message -> nav.onMessage(resources.getString(event.text, event.arg.orEmpty()))
                 YouTubePlayerEvent.LeftForFreeSource -> nav.onBack()
             }
         }

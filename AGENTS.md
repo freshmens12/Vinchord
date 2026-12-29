@@ -83,7 +83,7 @@ Prefer running Gradle through PowerShell.
 | Gradle | 9.8 |
 | Kotlin | 2.4.21 (KSP 2.3.14) |
 | compileSdk / targetSdk / minSdk | 37 / 35 / **29** |
-| Compose BOM | 2024.12.01 |
+| Compose BOM | 2026.02.00 |
 | Media3 | 1.5.1 |
 | Hilt | 2.60.1 |
 | Room | 2.8.5 |
@@ -118,6 +118,8 @@ What this means:
   lint failure at once instead of discovering them one build at a time.
 
 ### Lint traps that have cost real time
+
+- In Compose use `stringResource` for labels and `LocalResources.current` for strings needed in callbacks. Keep `LocalContext.current` for Android operations such as launching activities.
 
 - **`MissingTranslation` is an error.** Every string you add to `values/strings.xml` must also be
   added to `values-es/` **and** `values-fil/` of that same module, or the module's lint fails. Only

@@ -1,5 +1,6 @@
 package com.spotineil.feature.settings
 
+import androidx.compose.ui.platform.LocalResources
 import com.spotineil.core.designsystem.theme.LocalVinchord
 import com.spotineil.core.designsystem.theme.liquidPanel
 import androidx.compose.foundation.selection.selectable
@@ -249,12 +250,13 @@ fun SettingsRoute(
     BackHandler(enabled = !searchOpen && page != SettingsPage.Root) { pageName = SettingsPage.Root.name }
     val clearedMsg = stringResource(R.string.settings_cache_cleared)
     val context = LocalContext.current
+    val resources = LocalResources.current
     var shown = 0
     // While searching, a category's header waits here until its first matching row, so
     // categories with no match show no empty header.
     var pendingHeader: Int? = null
     fun LazyListScope.settingItem(vararg keywords: Int, content: @Composable () -> Unit) {
-        if (!searching || keywords.any { context.getString(it).contains(search, ignoreCase = true) }) {
+        if (!searching || keywords.any { resources.getString(it).contains(search, ignoreCase = true) }) {
             shown++
             pendingHeader?.let { header -> item { Header(stringResource(header)) } }
             pendingHeader = null
@@ -1058,7 +1060,7 @@ fun SettingsRoute(
                             try {
                                 folderLauncher.launch(null)
                             } catch (_: android.content.ActivityNotFoundException) {
-                                onMessage(context.getString(R.string.settings_download_folder_unavailable))
+                                onMessage(resources.getString(R.string.settings_download_folder_unavailable))
                             }
                         }
                         .testTag("settings_download_folder"),
@@ -1175,7 +1177,7 @@ fun SettingsRoute(
                             try {
                                 videoFolderLauncher.launch(null)
                             } catch (_: android.content.ActivityNotFoundException) {
-                                onMessage(context.getString(R.string.settings_download_folder_unavailable))
+                                onMessage(resources.getString(R.string.settings_download_folder_unavailable))
                             }
                         }
                         .testTag("settings_video_folder"),

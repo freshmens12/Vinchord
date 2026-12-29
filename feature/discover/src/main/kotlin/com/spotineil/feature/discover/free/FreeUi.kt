@@ -1,5 +1,6 @@
 package com.spotineil.feature.discover.free
 
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.selection.selectable
@@ -687,7 +688,7 @@ internal fun ScreenTitle(title: String, onProfileClick: () -> Unit, modifier: Mo
 @Composable
 internal fun PlaylistRadioButton(nav: FreeNavigation, start: suspend () -> Boolean) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val resources = LocalResources.current
     var busy by remember { mutableStateOf(false) }
     IconButton(
         onClick = {
@@ -696,7 +697,7 @@ internal fun PlaylistRadioButton(nav: FreeNavigation, start: suspend () -> Boole
             scope.launch {
                 val ok = runCatching { start() }.getOrDefault(false)
                 busy = false
-                if (ok) nav.onYouTubePlayer() else nav.onMessage(context.getString(R.string.yt_radio_empty))
+                if (ok) nav.onYouTubePlayer() else nav.onMessage(resources.getString(R.string.yt_radio_empty))
             }
         },
     ) {

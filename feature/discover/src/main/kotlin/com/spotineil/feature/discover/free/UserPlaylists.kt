@@ -53,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -506,6 +507,7 @@ private fun SharedPlaylistDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     androidx.compose.material3.AlertDialog(
         containerColor = com.spotineil.core.designsystem.theme.dialogContainer(),
         onDismissRequest = onDismiss,
@@ -546,7 +548,7 @@ private fun SharedPlaylistDialog(
                         val clip = android.content.ClipData.newPlainText("Vinchord", code)
                         (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager)
                             ?.setPrimaryClip(clip)
-                        android.widget.Toast.makeText(context, context.getString(R.string.playlist_share_copied), android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, resources.getString(R.string.playlist_share_copied), android.widget.Toast.LENGTH_SHORT).show()
                     },
                 ) { Text(stringResource(R.string.playlist_share_copy)) }
             }

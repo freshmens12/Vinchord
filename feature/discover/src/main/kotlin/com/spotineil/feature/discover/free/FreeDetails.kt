@@ -53,7 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -480,7 +480,7 @@ class CollectionViewModel @Inject constructor(
 fun CollectionScreen(nav: FreeNavigation, viewModel: CollectionViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val nowPlaying by viewModel.nowPlayingId.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val detail = (state as? LoadState.Loaded)?.data
     val c = detail?.collection ?: viewModel.collection
     val subtitle = stringResource(
@@ -505,7 +505,7 @@ fun CollectionScreen(nav: FreeNavigation, viewModel: CollectionViewModel = hiltV
                 itemsIndexed(tracks, key = { i, t -> "$i:${t.id}" }) { i, t ->
                     StreamTrackRow(t, nowPlaying == t.toPlayable().mediaId, { viewModel.play(tracks, i) }, if (t.canDownload) ({
                         val ok = viewModel.download(t)
-                        nav.onMessage(context.getString(if (ok) R.string.discover_download_started else R.string.discover_download_failed))
+                        nav.onMessage(resources.getString(if (ok) R.string.discover_download_started else R.string.discover_download_failed))
                     }) else null)
                 }
                 s.data.description?.let { item(key = "desc") { ExpandableText(it) } }
@@ -594,7 +594,7 @@ fun BrowseScreen(nav: FreeNavigation, viewModel: BrowseViewModel = hiltViewModel
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
     val nowPlaying by viewModel.nowPlayingId.collectAsStateWithLifecycle()
     val favoriteIds = favorites.map { it.id }.toSet()
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val title = viewModel.route.title
 
     LazyVerticalGrid(
@@ -626,7 +626,7 @@ fun BrowseScreen(nav: FreeNavigation, viewModel: BrowseViewModel = hiltViewModel
                     val t = d.tracks[i]
                     StreamTrackRow(t, nowPlaying == t.toPlayable().mediaId, { viewModel.playTracks(d.tracks, i) }, if (t.canDownload) ({
                         val ok = viewModel.download(t)
-                        nav.onMessage(context.getString(if (ok) R.string.discover_download_started else R.string.discover_download_failed))
+                        nav.onMessage(resources.getString(if (ok) R.string.discover_download_started else R.string.discover_download_failed))
                     }) else null)
                 }
                 if (d.stations.isNotEmpty() && viewModel.kind == BrowseKind.Genre) {

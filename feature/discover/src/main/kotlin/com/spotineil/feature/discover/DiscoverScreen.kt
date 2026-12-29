@@ -50,7 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -113,8 +113,8 @@ private fun FreeMusicTab(onMessage: (String) -> Unit, viewModel: FreeMusicViewMo
     val query by viewModel.query.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val nowPlaying by viewModel.nowPlayingId.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    LaunchedEffect(Unit) { viewModel.messages.collect { onMessage(context.getString(it)) } }
+    val resources = LocalResources.current
+    LaunchedEffect(Unit) { viewModel.messages.collect { onMessage(resources.getString(it)) } }
 
     Column {
         DiscoverSearchField(query, viewModel::onQueryChange, stringResource(R.string.discover_free_hint))

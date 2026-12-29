@@ -4,6 +4,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.ui.platform.LocalResources
 import com.spotineil.core.designsystem.theme.sheetContainer
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -91,6 +92,7 @@ fun QueueSheet(viewModel: PlayerViewModel, onDismiss: () -> Unit) {
         Column(Modifier.navigationBarsPadding().heightIn(min = 240.dp)) {
             var naming by remember { mutableStateOf(false) }
             val context = LocalContext.current
+            val resources = LocalResources.current
             val q = queue
             val reorderable = q?.isReorderable == true
             val canSelect = reorderable && q?.upcoming?.isNotEmpty() == true
@@ -144,7 +146,7 @@ fun QueueSheet(viewModel: PlayerViewModel, onDismiss: () -> Unit) {
                     onConfirm = { name ->
                         naming = false
                         viewModel.saveQueueAsPlaylist(name) {
-                            android.widget.Toast.makeText(context, context.getString(R.string.player_queue_saved), android.widget.Toast.LENGTH_SHORT).show()
+                            android.widget.Toast.makeText(context, resources.getString(R.string.player_queue_saved), android.widget.Toast.LENGTH_SHORT).show()
                         }
                     },
                 )

@@ -5,6 +5,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.activity.compose.BackHandler
 import com.spotineil.core.player.message
@@ -105,6 +106,7 @@ fun PlayerHost(
     // player does it — a song ("play Summer Crush") or a control ("pause", "forward 10 seconds",
     // "2x speed"). Nothing is recorded or sent anywhere by Spotineil itself.
     val voiceContext = androidx.compose.ui.platform.LocalContext.current
+    val resources = LocalResources.current
     val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val said = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
         if (!said.isNullOrBlank()) {
@@ -119,7 +121,7 @@ fun PlayerHost(
                 Intent().apply {
                     action = RecognizerIntent.ACTION_RECOGNIZE_SPEECH
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_PROMPT, voiceContext.getString(R.string.player_voice_prompt))
+                    putExtra(RecognizerIntent.EXTRA_PROMPT, resources.getString(R.string.player_voice_prompt))
                 },
             )
         }.onFailure {

@@ -1,5 +1,6 @@
 package com.spotineil.feature.discover.free
 
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -487,13 +488,13 @@ fun SpotifyPlaylistScreen(nav: FreeNavigation, viewModel: SpotifyPlaylistViewMod
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val saving by viewModel.saving.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val resources = LocalResources.current
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
                 SpotifyPlayEvent.OpenPlayer -> nav.onYouTubePlayer()
-                is SpotifyPlayEvent.Message -> nav.onMessage(context.getString(event.resId))
-                is SpotifyPlayEvent.Saved -> nav.onMessage(context.resources.getQuantityString(R.plurals.spotify_saved, event.count, event.count))
+                is SpotifyPlayEvent.Message -> nav.onMessage(resources.getString(event.resId))
+                is SpotifyPlayEvent.Saved -> nav.onMessage(resources.getQuantityString(R.plurals.spotify_saved, event.count, event.count))
             }
         }
     }

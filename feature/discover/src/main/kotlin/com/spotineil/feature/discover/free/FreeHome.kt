@@ -1,5 +1,6 @@
 package com.spotineil.feature.discover.free
 
+import androidx.compose.ui.platform.LocalResources
 import com.spotineil.core.designsystem.theme.LocalVinchord
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -360,6 +361,7 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
     }
 
     val context = LocalContext.current
+    val resources = LocalResources.current
     // True from the tap until the speech screen comes back: the mic pulses and says it listens.
     var listening by remember { mutableStateOf(false) }
     val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -378,7 +380,7 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
                 Intent().apply {
                     action = RecognizerIntent.ACTION_RECOGNIZE_SPEECH
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.free_voice_prompt))
+                    putExtra(RecognizerIntent.EXTRA_PROMPT, resources.getString(R.string.free_voice_prompt))
                 },
             )
         }.onFailure {

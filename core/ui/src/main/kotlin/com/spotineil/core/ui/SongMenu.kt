@@ -40,7 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -118,7 +118,7 @@ fun SongActionsSheet(
     onDownload: (() -> Unit)? = null,
     viewModel: SongActionsViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     var picking by remember { mutableStateOf(false) }
     if (picking) {
         AddToPlaylistSheet(listOf(media), onDismiss = onDismiss, onMessage = onMessage, viewModel = viewModel)
@@ -153,10 +153,10 @@ fun SongActionsSheet(
             }
             if (!media.isLive) {
                 ActionRow(Icons.Rounded.PlaylistPlay, stringResource(R.string.ui_play_next)) {
-                    viewModel.playNext(listOf(media)); onMessage(context.getString(R.string.ui_will_play_next)); onDismiss()
+                    viewModel.playNext(listOf(media)); onMessage(resources.getString(R.string.ui_will_play_next)); onDismiss()
                 }
                 ActionRow(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.ui_add_queue)) {
-                    viewModel.addToQueue(listOf(media)); onMessage(context.getString(R.string.ui_added_queue)); onDismiss()
+                    viewModel.addToQueue(listOf(media)); onMessage(resources.getString(R.string.ui_added_queue)); onDismiss()
                 }
                 ActionRow(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.ui_add_playlist)) { picking = true }
             }
@@ -175,7 +175,7 @@ fun SongActionsSheet(
                 stringResource(if (isLiked) R.string.ui_remove_liked else R.string.ui_add_liked),
             ) {
                 viewModel.setLiked(media, !isLiked)
-                onMessage(context.getString(if (isLiked) R.string.ui_removed_liked else R.string.ui_added_liked))
+                onMessage(resources.getString(if (isLiked) R.string.ui_removed_liked else R.string.ui_added_liked))
                 onDismiss()
             }
             val artist = media.artist.substringBefore(",").trim()
@@ -198,7 +198,7 @@ fun AddToPlaylistSheet(
     onMessage: (String) -> Unit,
     viewModel: SongActionsViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     var naming by remember { mutableStateOf(false) }
     if (naming) {
@@ -208,7 +208,7 @@ fun AddToPlaylistSheet(
             onDismiss = { naming = false },
             onConfirm = { name ->
                 viewModel.createPlaylist(name, songs) {
-                    onMessage(context.getString(R.string.ui_added_playlist))
+                    onMessage(resources.getString(R.string.ui_added_playlist))
                     onDismiss()
                 }
             },
@@ -224,8 +224,8 @@ fun AddToPlaylistSheet(
                         Modifier.fillMaxWidth().clickable {
                             viewModel.addToPlaylist(p.id, songs) { added ->
                                 onMessage(
-                                    if (added > 0) context.getString(R.string.ui_added_to_named, p.name)
-                                    else context.getString(R.string.ui_already_in_playlist, p.name),
+                                    if (added > 0) resources.getString(R.string.ui_added_to_named, p.name)
+                                    else resources.getString(R.string.ui_already_in_playlist, p.name),
                                 )
                                 onDismiss()
                             }

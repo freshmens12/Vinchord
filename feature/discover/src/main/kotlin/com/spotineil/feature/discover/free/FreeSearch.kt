@@ -1,6 +1,7 @@
 package com.spotineil.feature.discover.free
 
 import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.platform.LocalResources
 import com.spotineil.core.designsystem.theme.LocalVinchord
 import com.spotineil.core.designsystem.theme.liquidPanel
 import com.spotineil.core.designsystem.theme.liquidTile
@@ -57,7 +58,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -331,13 +331,13 @@ fun FreeSearchRoute(nav: FreeNavigation, viewModel: FreeSearchViewModel = hiltVi
     val moods by moodsViewModel.moods.collectAsStateWithLifecycle()
     var filter by rememberSaveable { mutableStateOf(SearchFilter.All) }
     LaunchedEffect(query) { if (query.isBlank()) filter = SearchFilter.All }
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val favoriteIds = favorites.map { it.id }.toSet()
     val bottom = LocalBottomContentPadding.current + 16.dp
 
     val download: (StreamTrack) -> Unit = { t ->
         val ok = viewModel.download(t)
-        nav.onMessage(context.getString(if (ok) R.string.discover_download_started else R.string.discover_download_failed))
+        nav.onMessage(resources.getString(if (ok) R.string.discover_download_started else R.string.discover_download_failed))
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -350,8 +350,8 @@ fun FreeSearchRoute(nav: FreeNavigation, viewModel: FreeSearchViewModel = hiltVi
     SearchField(query, viewModel::onQueryChange, onSearch = viewModel::submit, onFocusChange = { fieldFocused = it }, onVoice = {
         val intent = android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.free_search_hint))
-        try { voice.launch(intent) } catch (_: android.content.ActivityNotFoundException) { nav.onMessage(context.getString(R.string.free_voice_unavailable)) }
+            .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, resources.getString(R.string.free_search_hint))
+        try { voice.launch(intent) } catch (_: android.content.ActivityNotFoundException) { nav.onMessage(resources.getString(R.string.free_voice_unavailable)) }
     })
     if (showSuggestions) {
         SuggestionList(
