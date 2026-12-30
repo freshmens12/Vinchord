@@ -393,4 +393,6 @@
     <string name="autoplay_blocked_clear">Borrar todo</string>
     <string name="settings_interface_theme">Diseño</string>
     <string name="settings_color_palette">Colores</string>
+    <string name="settings_launch_animation">Animación de inicio</string>
+    <string name="settings_launch_animation_desc">El logo se desliza a la izquierda y aparece el nombre Vinchord. Reducir movimiento desactiva la animación.</string>
 </resources>

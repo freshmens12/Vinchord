@@ -1,7 +1,7 @@
 package com.spotineil.app.ui
 
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawBehind
 import com.spotineil.core.designsystem.theme.LocalVinchord
 import android.Manifest
 import android.os.Build
@@ -435,17 +435,13 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
     val selectedTab = tabs.indexOfFirst { tab -> destination?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true }
     val highlight = if (liquid) Modifier.liquidSelection(selectedTab, tabs.size) else Modifier
     Row(
-        if (vinchord) {
-            val shape = RoundedCornerShape(27.dp)
-            modifier.fillMaxWidth()
-                .then(if (glass) Modifier else Modifier.background(
-                    Brush.verticalGradient(listOf(background.copy(alpha = 0.3f), background, background)))
-                )
-                .navigationBarsPadding().height(NavBarHeight)
-                .padding(horizontal = 12.dp, vertical = 3.dp)
-                .then(if (glass) Modifier.glassPanel(shape, fill = 0.14f, scrim = 0.94f)
-                    else Modifier.clip(shape).background(colors.surfaceContainer).border(1.dp, colors.outlineVariant, shape))
-                .padding(4.dp).then(highlight).selectableGroup()
+        if (vinchord && !glass) {
+            modifier.fillMaxWidth().background(colors.surfaceContainerLow)
+                .drawBehind {
+                    drawLine(colors.onSurface.copy(alpha = 0.12f), androidx.compose.ui.geometry.Offset.Zero,
+                        androidx.compose.ui.geometry.Offset(size.width, 0f), 1.dp.toPx())
+                }
+                .navigationBarsPadding().height(NavBarHeight).selectableGroup()
         } else if (glass) {
             // A floating frosted bar instead of the fade-out gradient.
             modifier
@@ -471,7 +467,7 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
             val color = if (liquid) {
                 if (selected) colors.onSurface else colors.onSurfaceVariant
             } else if (vinchord) {
-                if (selected) colors.onPrimary else colors.onSurfaceVariant
+                if (selected) colors.primary else colors.onSurfaceVariant
             } else {
                 animateColorAsState(
                     if (selected) colors.onSurface else colors.onSurfaceVariant,
@@ -482,9 +478,7 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
                 Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .then(if (liquid) Modifier.clip(RoundedCornerShape(24.dp))
-                    else if (vinchord) Modifier.clip(RoundedCornerShape(24.dp))
-                        .background(if (selected) colors.primary else androidx.compose.ui.graphics.Color.Transparent) else Modifier)
+                    .then(if (liquid) Modifier.clip(RoundedCornerShape(24.dp)) else Modifier)
                     .selectable(
                         selected = selected,
                         role = Role.Tab,
@@ -505,7 +499,7 @@ private fun BottomBar(navController: NavHostController, tabs: List<TopLevel>, mo
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Icon(if (selected) item.selectedIcon else item.icon, null, tint = color, modifier = Modifier.size(if (vinchord) 21.dp else 26.dp))
+                Icon(if (selected) item.selectedIcon else item.icon, null, tint = color, modifier = Modifier.size(if (vinchord) 24.dp else 26.dp))
                 Text(
                     stringResource(item.label),
                     style = MaterialTheme.typography.labelSmall,

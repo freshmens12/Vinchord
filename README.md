@@ -27,7 +27,7 @@ Swipe through the records on **Home** or jump straight to **Liked Songs**, **Dow
   <tr>
     <td align="center"><a href="docs/screenshots/vinchord-home.png"><img src="docs/screenshots/vinchord-home.png" width="250" alt="Vinchord’s featured record and listening shortcuts"></a><br><sub>Home</sub></td>
     <td align="center"><a href="docs/screenshots/vinchord-search.png"><img src="docs/screenshots/vinchord-search.png" width="250" alt="Browse genres, concerts, radio, and podcasts"></a><br><sub>Search</sub></td>
-    <td align="center"><a href="docs/screenshots/vinchord-library.png"><img src="docs/screenshots/vinchord-library.png" width="250" alt="Liked Songs, History, Downloads, and Vinchord Wrapped"></a><br><sub>Your Library</sub></td>
+    <td align="center"><a href="docs/screenshots/vinchord-pressings.png"><img src="docs/screenshots/vinchord-pressings.png" width="250" alt="Vinchord Pressings with the monthly record and top songs"></a><br><sub>Vinchord Pressings</sub></td>
   </tr>
   <tr>
     <td align="center"><a href="docs/screenshots/vinchord-player.png"><img src="docs/screenshots/vinchord-player.png" width="250" alt="Night Ferry with the Vinchord record cover and playback controls"></a><br><sub>Now playing</sub></td>
@@ -36,7 +36,7 @@ Swipe through the records on **Home** or jump straight to **Liked Songs**, **Dow
   </tr>
 </table>
 
-The player and lyrics screenshots use a silent demo track with original sample lyrics.
+Pressings shows sample listening history. The player and lyrics screenshots use a silent demo track with original sample lyrics.
 
 Preview **Liquid Glass** on [Home](docs/screenshots/vinchord-liquid-home.png) and in [Now playing](docs/screenshots/vinchord-liquid-player.png). To try it, go to **Settings → Appearance → Theme** and choose **Liquid Glass** under **Colors**.
 
@@ -62,7 +62,7 @@ Preview **Liquid Glass** on [Home](docs/screenshots/vinchord-liquid-home.png) an
 | Learn a song | Tap a synced lyric to jump to that line. Use **A–B repeat** to practice a section or reduce the vocals in **Karaoke mode**. |
 | Play offline | Open **Downloads** for saved songs and videos or **On this device** for local audio. |
 | Organize your collection | Create folders, build smart playlists from rules, find duplicates, or search saved tracks by lyrics. |
-| Explore your history | Open **Vinchord Wrapped** for your top artists and listening time. Use **Listening map** to revisit a particular day. |
+| Explore your history | Open **Vinchord Pressings** for your top tracks, artists and listening time. Share a personal record based on your plays. Use **Listening map** to revisit a particular day. |
 
 <details>
 <summary><strong>Music, radio, and podcasts</strong></summary>

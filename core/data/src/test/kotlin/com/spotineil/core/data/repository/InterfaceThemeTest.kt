@@ -9,6 +9,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class InterfaceThemeTest {
+    @Test fun launchAnimationHasItsOwnOptOut() {
+        val defaults = UserSettings()
+        assertEquals(true, defaults.launchAnimation)
+        val settings = defaults.copy(launchAnimation = false)
+        assertEquals(false, settings.reduceMotion)
+        assertEquals(false, settings.copy(interfaceTheme = InterfaceTheme.Spotify).launchAnimation)
+    }
+
     @Test fun defaultAndUpgradeUseVinchord() {
         val prefs = mutablePreferencesOf(THEME_KEY to "HighContrast", LEGACY_ACCENT to "Green")
         assertEquals(InterfaceTheme.Vinchord, prefs.interfaceTheme())

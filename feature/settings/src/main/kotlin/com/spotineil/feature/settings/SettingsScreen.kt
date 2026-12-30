@@ -69,6 +69,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.SolidColor
 import com.spotineil.core.designsystem.theme.appFontFamily
 import androidx.compose.material.icons.rounded.Favorite
@@ -488,6 +489,14 @@ fun SettingsRoute(
                     supportingContent = { Text(stringResource(R.string.settings_reduce_motion_desc)) },
                     trailingContent = { Switch(settings.reduceMotion, viewModel::setReduceMotion) },
                     modifier = Modifier.clickable { viewModel.setReduceMotion(!settings.reduceMotion) }.testTag("settings_reduce_motion"),
+                )
+            }
+            settingItem(R.string.settings_launch_animation, R.string.settings_launch_animation_desc) {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.settings_launch_animation)) },
+                    supportingContent = { Text(stringResource(R.string.settings_launch_animation_desc)) },
+                    trailingContent = { Switch(settings.launchAnimation, viewModel::setLaunchAnimation) },
+                    modifier = Modifier.clickable { viewModel.setLaunchAnimation(!settings.launchAnimation) }.testTag("settings_launch_animation"),
                 )
             }
             settingItem(R.string.settings_accent, R.string.settings_theme) {
@@ -2437,14 +2446,24 @@ private fun CategoryRow(
     subtitle: String,
     onClick: () -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
+    val tint = when (icon) {
+        Icons.Rounded.MusicNote, Icons.Rounded.LibraryMusic -> Color(0xFF71DBC8)
+        Icons.Rounded.Palette, Icons.Rounded.Timeline -> Color(0xFFC1A8FF)
+        Icons.Rounded.Storage, Icons.Rounded.Tune -> Color(0xFFFFBE66)
+        else -> colors.primary
+    }
     ListItem(
-        headlineContent = { Text(title) },
+        headlineContent = { Text(title, fontWeight = if (LocalVinchord.current) androidx.compose.ui.text.font.FontWeight.Bold else null) },
         supportingContent = { Text(subtitle) },
         leadingContent = {
             if (LocalVinchord.current) {
-                Box(Modifier.size(42.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                Box(Modifier.size(44.dp).clip(MaterialTheme.shapes.small)
+                    .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.25f), tint.copy(alpha = 0.08f))))
+                    .border(1.dp, tint.copy(alpha = 0.3f), MaterialTheme.shapes.small),
                     contentAlignment = Alignment.Center) {
-                    Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(icon, null, tint = if (colors.onSurface.luminance() > 0.50f) tint
+                        else androidx.compose.ui.graphics.lerp(tint, Color.Black, 0.55f))
                 }
             } else Icon(icon, null)
         },

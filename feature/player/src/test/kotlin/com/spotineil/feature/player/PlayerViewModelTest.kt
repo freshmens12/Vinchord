@@ -111,6 +111,7 @@ private class FakeSettingsRepository : com.spotineil.core.data.repository.Settin
     override suspend fun setTextColor(color: com.spotineil.core.model.TextColor) = Unit
     override suspend fun setDataSaver(enabled: Boolean) = Unit
     override suspend fun setReduceMotion(enabled: Boolean) = Unit
+    override suspend fun setLaunchAnimation(enabled: Boolean) = Unit
     override suspend fun setLanguage(language: com.spotineil.core.model.AppLanguage) = Unit
     override suspend fun setLanguageIfUnset(language: com.spotineil.core.model.AppLanguage) = false
     override suspend fun setLibrarySort(sort: com.spotineil.core.model.LibrarySort) = Unit

@@ -268,9 +268,7 @@ fun FreeLibraryRoute(nav: FreeNavigation, viewModel: FreeLibraryViewModel = hilt
             }
             item(key = "wrapped") {
                 LibraryRow(stringResource(R.string.wrapped_title), stringResource(R.string.wrapped_row_desc), { if (twoPane) pane = LibraryPane.Wrapped else nav.onWrapped() }) { m ->
-                    Box(m.background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(androidx.compose.ui.graphics.Color(0xFF450AF5), androidx.compose.ui.graphics.Color(0xFFE8115B)))), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.AutoAwesome, null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(28.dp))
-                    }
+                    com.spotineil.feature.discover.free.wrapped.RecordPrint(null, m.background(androidx.compose.ui.graphics.Color(0xFFFFB985)).padding(3.dp))
                 }
             }
             item(key = "listenParty") {

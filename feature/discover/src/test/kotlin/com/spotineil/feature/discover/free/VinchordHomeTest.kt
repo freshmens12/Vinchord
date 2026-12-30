@@ -3,6 +3,7 @@ package com.spotineil.feature.discover.free
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -39,14 +40,29 @@ class VinchordHomeTest {
     @Test fun recordShelfWorksBeforeAndAfterChartsLoad() {
         val songs = mutableStateOf(emptyList<YouTubeVideo>())
         val calls = mutableListOf<String>()
+        val liked = mutableStateOf(emptySet<String>())
         compose.setContent {
             SpotineilTheme {
-                RecordShelf(songs.value, 2, { calls += "liked" }) { calls += "song $it" }
+                RecordShelf(songs.value, liked.value, { calls += "liked" }, { video, selected ->
+                    calls += "like ${video.id} $selected"
+                    liked.value = if (selected) setOf(com.spotineil.core.model.YOUTUBE_MEDIA_PREFIX + video.id) else emptySet()
+                }) { calls += "song $it" }
             }
         }
         compose.onNodeWithText("Liked Songs").performClick()
-        compose.runOnIdle { songs.value = listOf(YouTubeVideo("1", "Test Song", "Artist", null, 120000)) }
-        compose.onNodeWithText("Play").performClick()
-        assertEquals(listOf("liked", "song 0"), calls)
+        compose.runOnIdle {
+            songs.value = listOf(
+                YouTubeVideo("1", "Test Song", "Artist", null, 120000),
+                YouTubeVideo("2", "Next Song", "Artist", null, 120000),
+            )
+        }
+        compose.onNodeWithContentDescription("Play").performClick()
+        compose.onNodeWithContentDescription("Next").performClick()
+        compose.onNodeWithContentDescription("Add to Liked Songs").performClick()
+        compose.onNodeWithContentDescription("Remove from Liked Songs").performClick()
+        compose.onNodeWithContentDescription("Play").performClick()
+        compose.onNodeWithContentDescription("Previous").performClick()
+        compose.onNodeWithContentDescription("Play").performClick()
+        assertEquals(listOf("liked", "song 0", "like 2 true", "like 2 false", "song 1", "song 0"), calls)
     }
 }

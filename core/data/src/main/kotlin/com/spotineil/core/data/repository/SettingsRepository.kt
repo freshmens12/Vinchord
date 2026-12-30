@@ -84,6 +84,7 @@ internal fun MutablePreferences.restoreAppearance(values: Map<String, String>) {
 
 /** Settings → Appearance → Reduce motion. Absent means off. */
 internal val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
+internal val LAUNCH_ANIMATION = booleanPreferencesKey("launch_animation")
 
 /** The picture or video chosen as the app background. Absent means the theme's own. */
 internal val BACKGROUND_URI = stringPreferencesKey("background_uri")
@@ -153,6 +154,7 @@ interface SettingsRepository {
     suspend fun setTextColor(color: TextColor)
     suspend fun setDataSaver(enabled: Boolean)
     suspend fun setReduceMotion(enabled: Boolean)
+    suspend fun setLaunchAnimation(enabled: Boolean)
     suspend fun setLanguage(language: AppLanguage)
 
     /**
@@ -252,6 +254,7 @@ class DataStoreSettingsRepository @Inject constructor(
             textColor = p[TEXT_COLOR].toEnum(defaults.textColor),
             dataSaver = p[DATA_SAVER] ?: defaults.dataSaver,
             reduceMotion = p[REDUCE_MOTION] ?: defaults.reduceMotion,
+            launchAnimation = p[LAUNCH_ANIMATION] ?: defaults.launchAnimation,
             language = p[LANGUAGE_KEY].toEnum(defaults.language),
             librarySort = p[LIB_SORT].toEnum(defaults.librarySort),
             libraryGrid = p[LIB_GRID] ?: defaults.libraryGrid,
@@ -579,6 +582,7 @@ class DataStoreSettingsRepository @Inject constructor(
     override suspend fun setTextColor(color: TextColor) { store.edit { it[TEXT_COLOR] = color.name } }
     override suspend fun setDataSaver(enabled: Boolean) { store.edit { it[DATA_SAVER] = enabled } }
     override suspend fun setReduceMotion(enabled: Boolean) { store.edit { it[REDUCE_MOTION] = enabled } }
+    override suspend fun setLaunchAnimation(enabled: Boolean) { store.edit { it[LAUNCH_ANIMATION] = enabled } }
     override suspend fun setLanguage(language: AppLanguage) { store.edit { it[LANGUAGE_KEY] = language.name } }
     override suspend fun setLanguageIfUnset(language: AppLanguage): Boolean {
         var wrote = false

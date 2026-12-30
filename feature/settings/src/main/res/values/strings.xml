@@ -393,4 +393,6 @@
     <string name="autoplay_blocked_clear">Clear all</string>
     <string name="settings_interface_theme">Layout</string>
     <string name="settings_color_palette">Colors</string>
+    <string name="settings_launch_animation">Launch animation</string>
+    <string name="settings_launch_animation_desc">The logo slides left to reveal Vinchord. Reduce motion turns it off.</string>
 </resources>

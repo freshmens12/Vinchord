@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-30
+
+**Swipe through records on Home, play a track or save it to Liked Songs.** Open **Your Library → Vinchord Pressings** to explore your listening history and share your personal record.
+
+### Added
+- The vinyl logo slides left to reveal Vinchord in 0.6 seconds on launch. Turn it off in **Settings → Appearance → Launch animation**. Reduce motion also disables it.
+
+### Changed
+- The default interface has a swipeable record sleeve with Like and Play controls, underlined filters, simpler shortcuts, updated library cards and new playback controls. The Spotify layout remains available.
+- **Vinchord Pressings** replaces the previous listening recap with a personal record, a two-sided track and artist list, a turntable view and a matching share image.
+
+### Fixed
+- The listening recap includes qualifying plays shorter than a minute and counts the full first minute of each month and year.
+
 ## [1.30.0] - 2026-12-29
 
 **Spotineil is now Vinchord.** Install this update over your existing app to keep your library, playlists, settings and downloads. Look for the red vinyl icon after updating.

@@ -145,6 +145,7 @@ class BackupRepository @Inject constructor(
                 "language" to s.language.name,
                 "dataSaver" to s.dataSaver.toString(),
                 "reduceMotion" to s.reduceMotion.toString(),
+                "launchAnimation" to s.launchAnimation.toString(),
                 "transition" to s.transition.name,
             ),
         )
@@ -204,6 +205,7 @@ class BackupRepository @Inject constructor(
         b.settings["language"]?.let { v -> AppLanguage.entries.firstOrNull { it.name == v } }?.let { settings.setLanguage(it) }
         b.settings["dataSaver"]?.toBooleanStrictOrNull()?.let { settings.setDataSaver(it) }
         b.settings["reduceMotion"]?.toBooleanStrictOrNull()?.let { settings.setReduceMotion(it) }
+        b.settings["launchAnimation"]?.toBooleanStrictOrNull()?.let { settings.setLaunchAnimation(it) }
         b.settings["transition"]?.let { v -> TransitionMode.entries.firstOrNull { it.name == v } }?.let { settings.setTransition(it) }
         // The queue the backup carries becomes this phone's saved queue: the normal startup
         // restore then brings it back paused, at the same place (songs still start from 0 when

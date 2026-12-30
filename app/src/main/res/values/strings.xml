@@ -109,8 +109,8 @@
     <string name="shortcut_liked_long">Open Liked Songs</string>
     <string name="shortcut_downloads">Downloads</string>
     <string name="shortcut_downloads_long">Open Downloads</string>
-    <string name="shortcut_wrapped">Wrapped</string>
-    <string name="shortcut_wrapped_long">Open your Wrapped</string>
+    <string name="shortcut_wrapped">Pressings</string>
+    <string name="shortcut_wrapped_long">Open Vinchord Pressings</string>
     <string name="shortcut_shuffle">Shuffle Liked</string>
     <string name="shortcut_shuffle_long">Play Liked Songs shuffled</string>
     <string name="support_popup_title">Enjoying Vinchord?</string>

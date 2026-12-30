@@ -185,12 +185,12 @@
     <string name="discovery_because_you_liked">Because you liked %1$s</string>
     <string name="discovery_rediscover">Rediscover</string>
     <string name="discovery_go_to_artist">Go to artist</string>
-    <string name="wrapped_title">Vinchord Wrapped</string>
+    <string name="wrapped_title">Vinchord Pressings</string>
     <string name="wrapped_row_desc">Your top songs, artists and minutes</string>
     <string name="wrapped_month">This month</string>
     <string name="wrapped_year">This year</string>
     <string name="wrapped_all">All time</string>
-    <string name="wrapped_empty">Listen to some music first: songs you play for at least 30 seconds are counted here.</string>
+    <string name="wrapped_empty">Your first groove starts after 30 seconds of listening. Play a song to begin.</string>
     <string name="wrapped_minutes_label">Minutes listened</string>
     <string name="wrapped_songs_count">%1$d different songs</string>
     <string name="wrapped_top_artist_is">Top artist: %1$s</string>
@@ -198,22 +198,10 @@
     <string name="wrapped_top_artists">Top artists</string>
     <plurals name="wrapped_plays"><item quantity="one">%1$d play</item><item quantity="other">%1$d plays</item></plurals>
     <string name="wrapped_share">Share</string>
-    <string name="wrapped_share_text">My Vinchord Wrapped: %1$d minutes of music, top artist %2$s.</string>
-    <string name="wrapped_play_story">Play your Wrapped</string>
-    <string name="wrapped_story_intro_title">Your music,
-wrapped</string>
-    <string name="wrapped_story_intro_sub">Here is what %1$s sounded like.</string>
-    <string name="wrapped_story_tap_hint">Tap to keep going</string>
+    <string name="wrapped_share_text">My Vinchord Pressings: %1$d minutes of music, top artist %2$s.</string>
+    <string name="wrapped_play_story">Spin your record</string>
+    <string name="pressing_grooves">Each ring is a song. Longer arcs mean more plays.</string>
     <string name="wrapped_story_minutes_sub">That is %1$s hours of music.</string>
-    <string name="wrapped_story_songs_title">You explored</string>
-    <string name="wrapped_story_songs_unit">different songs</string>
-    <string name="wrapped_story_top_song">Your number one song</string>
-    <string name="wrapped_story_top_songs_title">Your top songs</string>
-    <string name="wrapped_story_top_artist">Your top artist</string>
-    <string name="wrapped_story_top_artists_title">Your top artists</string>
-    <string name="wrapped_story_outro_title">That is your
-Wrapped</string>
-    <string name="wrapped_story_outro_sub">Share it with your friends.</string>
     <string name="wrapped_close">Close</string>
     <string name="wrapped_next">Next card</string>
     <string name="wrapped_previous">Previous card</string>

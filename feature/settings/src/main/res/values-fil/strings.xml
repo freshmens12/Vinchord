@@ -393,4 +393,6 @@
     <string name="autoplay_blocked_clear">Alisin lahat</string>
     <string name="settings_interface_theme">Layout</string>
     <string name="settings_color_palette">Mga kulay</string>
+    <string name="settings_launch_animation">Animasyon sa pagbukas</string>
+    <string name="settings_launch_animation_desc">Dudulas pakaliwa ang logo at lilitaw ang pangalang Vinchord. Hindi ito gagana kapag binawasan ang galaw.</string>
 </resources>

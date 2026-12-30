@@ -9,6 +9,12 @@
 
 ## 1. What Vinchord is
 
+Vinchord 1.31.0 UI changes. On launcher starts the existing Android splash shrinks the vinyl V and slides it left to reveal the Manrope wordmark in 600 ms. Keep the pair centred and measure the visible mark using the masked icon width on Android 12+ or the inset foreground on Android 10–11. Settings → Appearance → Launch animation is on by default, persisted independently and included in backups. Reduce motion, the system animation switch, recreation and direct links skip the effect. Check both interface layouts, the independent launch switch and the Reduce motion override before handoff.
+
+Vinchord Home features a swipeable record sleeve with previous and next controls, a heart synced with Liked Songs, and a direct play button. Check the library fallback with no charts, the active filter underline and the draggable voice shortcut.
+
+Vinchord Pressings is the listening recap. Keep the Wrapped route, shortcut ID, widget action and history schema compatible with installed copies. The sleeve and share print reuse PressingArt. Each of the five outer-to-inner arcs encodes a top song’s plays relative to the highest play count. Test an empty history, month/year/all time, turntable playback and pausing, artist links, offline sharing and short screens.
+
 **Vinchord 1.30.0 rebrand from Spotineil.** The Gradle project, launcher, widgets, share cards and release APK are named Vinchord. Historical sections below still use Spotineil. Keep com.spotineil.app, the signing keys, Room database, preference names, device IDs, playlist format, and existing deep links stable. The new download folders use Vinchord and MediaStore queries also include the old Spotineil folders.
 
 **Settings → Appearance → Theme** has two independent choices. InterfaceTheme.Vinchord is the default layout on first install and upgrade. InterfaceTheme.Spotify restores the former layout with the old accent preference. Both use the same ten ThemeMode palettes, playback service, navigation and existing media sources. The layout and both accents are stored in DataStore. Backups include both colors and retain the active accent for old readers. A backup from before the rebrand restores its color to the Spotify layout. LocalVinchord switches Compose layouts. The vinyl V is in core/designsystem/src/main/res/drawable/ic_vinchord.xml. The launcher foreground and splash reuse it. The legacy Spotify account mode is unrelated to the layout switch.
@@ -38,7 +44,7 @@ heartbeat's track fields are sent empty on purpose (`PanelSync.sendHeartbeat`); 
 | GitHub | [`freshmens12/Vinchord`](https://github.com/freshmens12/Vinchord) — public, GPL-3.0 |
 | Default branch | `main` |
 | Owner / sole contributor | `freshmens12 <204819485+freshmens12@users.noreply.github.com>` |
-| Last tagged version | **1.30.0** (versionCode 38) |
+| Last tagged version | **1.31.0** (versionCode 39) |
 | Package | `com.spotineil.app` (debug: `com.spotineil.app.debug`) |
 | Languages | English, Spanish (`es`), Filipino/Tagalog (`fil`), Portuguese (`pt`, machine draft) |
 

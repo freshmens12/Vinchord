@@ -68,6 +68,17 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         splash.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading }
 
+        if (savedInstanceState == null && intent.action == Intent.ACTION_MAIN) {
+            splash.setOnExitAnimationListener { screen ->
+                val prefs = (viewModel.uiState.value as? MainUiState.Ready)?.settings
+                if (prefs?.launchAnimation == true && !prefs.reduceMotion && !systemAnimationsOff(this)) {
+                    screen.playVinchordExit()
+                } else {
+                    screen.remove()
+                }
+            }
+        }
+
         addOnPictureInPictureModeChangedListener { info ->
             pip.isInPip = info.isInPictureInPictureMode
         }

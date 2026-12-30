@@ -44,7 +44,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -480,26 +484,28 @@ internal fun <T> FilterPills(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
 ) {
+    val vinchord = LocalVinchord.current
+    val colors = MaterialTheme.colorScheme
     LazyRow(
-        modifier = modifier.clipToBounds(),
+        modifier = modifier.clipToBounds().then(if (vinchord) Modifier.drawBehind {
+            drawLine(colors.onSurface.copy(alpha = 0.14f), Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx())
+        } else Modifier),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(options, key = { it.toString() }) { option ->
             val isSelected = option == selected
-            if (LocalVinchord.current) {
-                Column(
-                    Modifier.clip(MaterialTheme.shapes.small)
-                        .selectable(isSelected, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(option) }
-                        .padding(horizontal = 7.dp, vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(label(option), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                        color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
-                    Box(Modifier.padding(top = 6.dp).size(24.dp, 3.dp).clip(CircleShape)
-                        .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent))
-                }
+            if (vinchord) {
+                Text(
+                    label(option), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+                    color = if (isSelected) colors.onSurface else colors.onSurfaceVariant,
+                    modifier = Modifier.selectable(isSelected, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(option) }
+                        .padding(horizontal = 7.dp)
+                        .drawBehind {
+                            if (isSelected) drawRect(colors.primary, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx()))
+                        }.padding(vertical = 14.dp),
+                )
             } else Text(
                 label(option),
                 style = MaterialTheme.typography.labelLarge,
@@ -570,10 +576,6 @@ internal fun <T> Shelf(title: String, items: List<T>, key: (T) -> Any, content: 
     val vinchord = LocalVinchord.current
     Column(Modifier.padding(top = if (vinchord) 12.dp else 20.dp)) {
         Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (vinchord) {
-                Box(Modifier.size(4.dp, 19.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
-                Spacer(Modifier.width(9.dp))
-            }
             Text(title, style = if (vinchord) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold)
         }
@@ -594,7 +596,7 @@ internal fun BigCard(
     imageUrl: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    size: Dp = 150.dp,
+    size: Dp = if (LocalVinchord.current) 122.dp else 150.dp,
     circle: Boolean = false,
     badge: String? = null,
     isPlaying: Boolean = false,
@@ -602,7 +604,7 @@ internal fun BigCard(
 ) {
     Column(modifier.width(size).clickable(onClick = onClick)) {
         Box(Modifier.size(size)) {
-            val shape = if (circle) CircleShape else if (LocalVinchord.current) MaterialTheme.shapes.medium else RoundedCornerShape(4.dp)
+            val shape = if (circle) CircleShape else if (LocalVinchord.current) RoundedCornerShape(6.dp) else RoundedCornerShape(4.dp)
             if (placeholderIcon != null) {
                 CoverImage(imageUrl, title, Modifier.fillMaxSize(), shape = shape, placeholderIcon = placeholderIcon)
             } else {
@@ -658,7 +660,8 @@ internal fun LibraryRow(title: String, subtitle: String, onClick: () -> Unit, ci
     Row(
         if (LocalVinchord.current) Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)
             .clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .clickable(onClick = onClick).padding(10.dp)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f), MaterialTheme.shapes.medium)
+            .clickable(onClick = onClick).padding(12.dp)
         else Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

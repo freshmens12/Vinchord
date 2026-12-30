@@ -559,10 +559,10 @@ fun SpotineilTheme(
         vinchord && dark && themeMode != ThemeMode.Amoled -> darkScheme(accentColor, false).copy(
             background = Color(0xFF100F12), surface = Color(0xFF100F12),
             onSurface = Color(0xFFFFF6E8), onBackground = Color(0xFFFFF6E8),
-            onSurfaceVariant = Color(0xFFC3B8B4), surfaceVariant = Color(0xFF29262B),
-            surfaceContainerLowest = Color(0xFF0D0C0E), surfaceContainerLow = Color(0xFF1A191D),
-            surfaceContainer = Color(0xFF222025), surfaceContainerHigh = Color(0xFF302C30),
-            surfaceContainerHighest = Color(0xFF3A3538), outlineVariant = Color(0xFF433C3D),
+            onSurfaceVariant = Color(0xFFC5BEBB), surfaceVariant = Color(0xFF2D292B),
+            surfaceContainerLowest = Color(0xFF0D0C0E), surfaceContainerLow = Color(0xFF19181B),
+            surfaceContainer = Color(0xFF242225), surfaceContainerHigh = Color(0xFF302D31),
+            surfaceContainerHighest = Color(0xFF39353A), outlineVariant = Color(0xFF484246),
         )
         dark -> darkScheme(accentColor, amoled = themeMode == ThemeMode.Amoled)
         else -> lightScheme(accentColor)

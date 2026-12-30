@@ -774,6 +774,15 @@ private fun Controls(state: PlayerUiState, actions: PlayerActions, layout: com.s
     val r = state.playback.restrictions
     val active = MaterialTheme.colorScheme.primary
     val normal = MaterialTheme.colorScheme.onSurface
+    val vinyl = LocalVinchord.current && !LocalLiquidGlass.current
+    val skip = if (vinyl) Modifier.size(52.dp).clip(CircleShape)
+        .background(normal.copy(alpha = 0.08f)).border(1.dp, normal.copy(alpha = 0.15f), CircleShape)
+    else Modifier.size(56.dp)
+    val pad = RoundedCornerShape(25.dp)
+    val play = if (vinyl) Modifier.clip(pad)
+        .background(Brush.linearGradient(listOf(lerp(active, Color.White, 0.26f), active, lerp(active, Color.Black, 0.07f))))
+        .border(1.dp, normal.copy(alpha = 0.24f), pad)
+    else Modifier
     Row(
         Modifier.fillMaxWidth().padding(vertical = 8.dp).liquidPanel(RoundedCornerShape(36.dp)),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -784,21 +793,21 @@ private fun Controls(state: PlayerUiState, actions: PlayerActions, layout: com.s
                 Icon(Icons.Rounded.Shuffle, stringResource(R.string.player_shuffle), tint = if (state.playback.shuffle) active else normal)
             }
         }
-        IconButton(onClick = actions.onPrevious, enabled = r.canSkipPrevious, modifier = Modifier.size(56.dp)) {
+        IconButton(onClick = actions.onPrevious, enabled = r.canSkipPrevious, modifier = skip) {
             Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.player_previous), Modifier.size(40.dp))
         }
         FilledIconButton(
             onClick = actions.onTogglePlay,
-            modifier = Modifier.size(72.dp).testTag("full_play_pause"),
+            modifier = Modifier.size(72.dp).then(play).testTag("full_play_pause"),
             shape = if (LocalVinchord.current) RoundedCornerShape(25.dp) else CircleShape,
             colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = if (LocalVinchord.current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                containerColor = if (vinyl) Color.Transparent else if (LocalVinchord.current) active else normal,
                 contentColor = if (LocalVinchord.current) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.inverseOnSurface,
             ),
         ) {
             if (state.playback.isLoading) {
                 CircularProgressIndicator(
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
+                    color = if (LocalVinchord.current) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.inverseOnSurface,
                     strokeWidth = 4.dp,
                     modifier = Modifier.size(40.dp),
                 )
@@ -810,7 +819,7 @@ private fun Controls(state: PlayerUiState, actions: PlayerActions, layout: com.s
                 )
             }
         }
-        IconButton(onClick = actions.onNext, enabled = r.canSkipNext, modifier = Modifier.size(56.dp).testTag("next_button")) {
+        IconButton(onClick = actions.onNext, enabled = r.canSkipNext, modifier = skip.testTag("next_button")) {
             Icon(Icons.Rounded.SkipNext, stringResource(R.string.player_next), Modifier.size(40.dp))
         }
         if (com.spotineil.core.model.PlayerButtonKey.Repeat !in layout.hidden) {

@@ -4,13 +4,14 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,8 +50,6 @@ import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -485,16 +484,20 @@ class WrappedViewModel @Inject constructor(private val playLog: PlayLogRepositor
     private val _summary = MutableStateFlow<ListeningSummary?>(null)
     val summary: StateFlow<ListeningSummary?> = _summary.asStateFlow()
 
+    private var load: kotlinx.coroutines.Job? = null
+
     init { select(WrappedPeriod.Month) }
 
     fun select(p: WrappedPeriod) {
+        if (_period.value == p && _summary.value != null) return
+        load?.cancel()
         _period.value = p
         _summary.value = null
-        viewModelScope.launch { _summary.value = playLog.summary(since(p)) }
+        load = viewModelScope.launch { _summary.value = playLog.summary(since(p)) }
     }
 
     private fun since(p: WrappedPeriod): Long {
-        val c = Calendar.getInstance()
+        val c = Calendar.getInstance().apply { set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
         return when (p) {
             WrappedPeriod.Month -> c.apply { set(Calendar.DAY_OF_MONTH, 1); set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0) }.timeInMillis
             WrappedPeriod.Year -> c.apply { set(Calendar.DAY_OF_YEAR, 1); set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0) }.timeInMillis
@@ -513,11 +516,12 @@ fun WrappedScreen(nav: FreeNavigation, viewModel: WrappedViewModel = hiltViewMod
     val periodLabel = stringResource(period.label)
 
     // The story covers the whole screen, so it replaces the recap rather than sitting over it.
-    if (storyOpen && s != null && s.minutes > 0) {
+    if (storyOpen && s != null && (s.minutes > 0 || s.songCount > 0)) {
         BackHandler { storyOpen = false }
         WrappedStory(
             summary = s,
             periodLabel = periodLabel,
+            bottomPadding = LocalBottomContentPadding.current,
             onClose = { storyOpen = false },
             onShare = { shareWrapped(context, s, periodLabel) },
         )
@@ -529,20 +533,28 @@ fun WrappedScreen(nav: FreeNavigation, viewModel: WrappedViewModel = hiltViewMod
             IconButton(onClick = nav.onListeningMap) {
                 Icon(Icons.Rounded.CalendarMonth, stringResource(R.string.map_title))
             }
-            if (s != null && s.minutes > 0) {
+            if (s != null && (s.minutes > 0 || s.songCount > 0)) {
                 IconButton(onClick = { shareWrapped(context, s, periodLabel) }) {
                     Icon(Icons.Rounded.Share, stringResource(R.string.wrapped_share))
                 }
             }
         }
-        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(horizontal = 16.dp).horizontalScroll(rememberScrollState())
+            .clip(RoundedCornerShape(22.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(4.dp)) {
             WrappedPeriod.entries.forEach { p ->
-                FilterChip(selected = p == period, onClick = { viewModel.select(p) }, label = { Text(stringResource(p.label)) })
+                val active = p == period
+                val colors = MaterialTheme.colorScheme
+                Text(stringResource(p.label), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge,
+                    color = if (active) colors.onPrimary else colors.onSurfaceVariant,
+                    modifier = Modifier.clip(RoundedCornerShape(20.dp))
+                        .background(if (active) colors.primary else Color.Transparent)
+                        .selectable(active, role = androidx.compose.ui.semantics.Role.Tab) { viewModel.select(p) }
+                        .padding(horizontal = 13.dp, vertical = 10.dp))
             }
         }
         when {
             s == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            s.minutes == 0L -> MessageState(Icons.Rounded.AutoAwesome, stringResource(R.string.wrapped_empty), null)
+            s.minutes == 0L && s.songCount == 0 -> com.spotineil.feature.discover.free.wrapped.PressingEmpty(periodLabel, LocalBottomContentPadding.current)
             else -> WrappedRecap(
                 summary = s,
                 periodLabel = periodLabel,
@@ -558,55 +570,50 @@ fun WrappedScreen(nav: FreeNavigation, viewModel: WrappedViewModel = hiltViewMod
 /** Draws a shareable Wrapped card and opens the share sheet with it. */
 private fun shareWrapped(context: Context, s: ListeningSummary, periodLabel: String) {
     val w = 1080
-    val h = 1920
+    val h = 1600
     val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val c = Canvas(bmp)
-    // Deep base, then two soft blobs of light: the same look as the story cards.
-    c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = 0xFF14062E.toInt() })
-    fun blob(cx: Float, cy: Float, r: Float, color: Int) {
-        c.drawCircle(cx, cy, r, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = android.graphics.RadialGradient(cx, cy, r, color, 0x00000000, Shader.TileMode.CLAMP)
-        })
+    val ink = 0xFF15141D.toInt()
+    val paper = 0xFFFFEAC4.toInt()
+    val coral = 0xFFFF775F.toInt()
+    val mint = 0xFF79E0CC.toInt()
+    c.drawColor(paper)
+    val paint = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG)
+    fun text(value: String, x: Float, y: Float, size: Float, width: Float, color: Int, bold: Boolean = true) {
+        paint.color = color
+        paint.textSize = size
+        paint.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        val fitted = android.text.TextUtils.ellipsize(value.replace('\n', ' '), paint, width, android.text.TextUtils.TruncateAt.END)
+        c.drawText(fitted.toString(), x, y, paint)
     }
-    blob(820f, 320f, 880f, 0xCC7C3AED.toInt())
-    blob(180f, 1480f, 820f, 0xB3EC4899.toInt())
-    c.drawRect(0f, h * 0.55f, w.toFloat(), h.toFloat(), Paint().apply {
-        shader = LinearGradient(0f, h * 0.55f, 0f, h.toFloat(), 0x0014062E, 0xDD14062E.toInt(), Shader.TileMode.CLAMP)
-    })
-
-    val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
-    fun text(t: String, x: Float, y: Float, size: Float, bold: Boolean = false, alpha: Int = 255) {
-        white.textSize = size
-        white.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        white.alpha = alpha
-        c.drawText(t.take(34), x, y, white)
+    paint.color = coral
+    c.drawCircle(935f, 76f, 438f, paint)
+    com.spotineil.feature.discover.free.wrapped.PressingArt(s).print(c, 795f, 303f, 257f)
+    text("VINCHORD", 55f, 95f, 61f, 452f, ink)
+    text("P R E S S I N G S", 57f, 152f, 34f, 436f, ink)
+    text(periodLabel, 55f, 252f, 47f, 438f, ink)
+    text("%,d".format(s.minutes), 50f, 398f, 112f, 467f, ink)
+    text(context.getString(R.string.wrapped_minutes_label), 55f, 453f, 37f, 465f, ink, false)
+    text(context.getString(R.string.wrapped_songs_count, s.songCount), 55f, 516f, 35f, 502f, ink)
+    paint.color = ink
+    c.drawRoundRect(22f, 590f, 1058f, 1500f, 40f, 40f, paint)
+    text("A   /   " + context.getString(R.string.wrapped_top_songs).uppercase(), 60f, 674f, 38f, 928f, coral)
+    s.topSongs.take(5).forEachIndexed { index, track ->
+        val y = 756f + index * 73f
+        val color = com.spotineil.feature.discover.free.wrapped.trackInks[index]
+        text("0${index + 1}", 60f, y, 36f, 70f, color)
+        text(track.media.title, 146f, y, 40f, 547f, paper)
+        text(track.media.artist, 718f, y, 29f, 293f, paper, false)
     }
-
-    text(context.getString(R.string.wrapped_title).uppercase(), 90f, 190f, 46f, bold = true, alpha = 215)
-    text(periodLabel, 90f, 260f, 44f, alpha = 170)
-
-    text(context.getString(R.string.wrapped_minutes_label).uppercase(), 90f, 440f, 40f, bold = true, alpha = 200)
-    text("%,d".format(s.minutes), 90f, 610f, 170f, bold = true)
-
-    text(context.getString(R.string.wrapped_top_songs).uppercase(), 90f, 790f, 40f, bold = true, alpha = 200)
-    s.topSongs.take(5).forEachIndexed { i, st ->
-        val y = 880f + i * 86f
-        text("${i + 1}", 90f, y, 52f, bold = true, alpha = 140)
-        text(st.media.title, 170f, y, 48f, bold = true)
-        text(st.media.artist, 170f, y + 40f, 34f, alpha = 170)
+    text("B   /   " + context.getString(R.string.wrapped_top_artists).uppercase(), 60f, 1144f, 38f, 928f, mint)
+    s.topArtists.take(5).forEachIndexed { index, artist ->
+        val y = 1220f + index * 56f
+        text("0${index + 1}", 60f, y, 34f, 70f, mint)
+        text(artist.name, 146f, y, 36f, 844f, paper)
     }
-
-    text(context.getString(R.string.wrapped_top_artists).uppercase(), 90f, 1430f, 40f, bold = true, alpha = 200)
-    s.topArtists.take(5).forEachIndexed { i, a ->
-        val y = 1520f + i * 62f
-        text("${i + 1}", 90f, y, 44f, bold = true, alpha = 140)
-        text(a.name, 170f, y, 44f, bold = true)
-    }
-
-    text("github.com/freshmens12/Vinchord", 90f, 1860f, 34f, alpha = 165)
-
+    text("vinchord.vercel.app", 55f, 1560f, 33f, 948f, ink)
     val dir = File(context.cacheDir, "share").apply { mkdirs() }
-    val file = File(dir, "vinchord-wrapped.png")
+    val file = File(dir, "vinchord-pressings.png")
     file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     val uri = FileProvider.getUriForFile(context, context.packageName + ".updates", file)
     val send = Intent(Intent.ACTION_SEND).apply {

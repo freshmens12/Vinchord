@@ -109,8 +109,8 @@
     <string name="shortcut_liked_long">Abrir Músicas curtidas</string>
     <string name="shortcut_downloads">Downloads</string>
     <string name="shortcut_downloads_long">Abrir Downloads</string>
-    <string name="shortcut_wrapped">Wrapped</string>
-    <string name="shortcut_wrapped_long">Abrir seu Wrapped</string>
+    <string name="shortcut_wrapped">Pressings</string>
+    <string name="shortcut_wrapped_long">Abrir Vinchord Pressings</string>
     <string name="shortcut_shuffle">Aleatório curtidas</string>
     <string name="shortcut_shuffle_long">Tocar Músicas curtidas em aleatório</string>
     <string name="support_popup_title">Gostando do Vinchord?</string>

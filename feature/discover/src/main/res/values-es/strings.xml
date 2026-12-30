@@ -186,12 +186,12 @@
     <string name="discovery_because_you_liked">Porque te gustó %1$s</string>
     <string name="discovery_rediscover">Redescubre</string>
     <string name="discovery_go_to_artist">Ir al artista</string>
-    <string name="wrapped_title">Vinchord Wrapped</string>
+    <string name="wrapped_title">Vinchord Pressings</string>
     <string name="wrapped_row_desc">Tus canciones, artistas y minutos</string>
     <string name="wrapped_month">Este mes</string>
     <string name="wrapped_year">Este año</string>
     <string name="wrapped_all">Siempre</string>
-    <string name="wrapped_empty">Primero escucha algo de música: se cuentan las canciones que suenan al menos 30 segundos.</string>
+    <string name="wrapped_empty">Escucha una canción durante 30 segundos para crear el primer surco.</string>
     <string name="wrapped_minutes_label">Minutos escuchados</string>
     <string name="wrapped_songs_count">%1$d canciones distintas</string>
     <string name="wrapped_top_artist_is">Artista favorito: %1$s</string>
@@ -199,22 +199,10 @@
     <string name="wrapped_top_artists">Artistas más escuchados</string>
     <plurals name="wrapped_plays"><item quantity="one">%1$d reproducción</item><item quantity="many">%1$d reproducciones</item><item quantity="other">%1$d reproducciones</item></plurals>
     <string name="wrapped_share">Compartir</string>
-    <string name="wrapped_share_text">Mi Vinchord Wrapped: %1$d minutos de música, artista favorito %2$s.</string>
-    <string name="wrapped_play_story">Ver tu Wrapped</string>
-    <string name="wrapped_story_intro_title">Tu música,
-resumida</string>
-    <string name="wrapped_story_intro_sub">Así sonó %1$s.</string>
-    <string name="wrapped_story_tap_hint">Toca para continuar</string>
+    <string name="wrapped_share_text">Mi Vinchord Pressings: %1$d minutos de música, artista favorito %2$s.</string>
+    <string name="wrapped_play_story">Gira tu disco</string>
+    <string name="pressing_grooves">Cada anillo es una canción. Cuantas más reproducciones, más largo es el arco.</string>
     <string name="wrapped_story_minutes_sub">Son %1$s horas de música.</string>
-    <string name="wrapped_story_songs_title">Descubriste</string>
-    <string name="wrapped_story_songs_unit">canciones distintas</string>
-    <string name="wrapped_story_top_song">Tu canción número uno</string>
-    <string name="wrapped_story_top_songs_title">Tus canciones favoritas</string>
-    <string name="wrapped_story_top_artist">Tu artista favorito</string>
-    <string name="wrapped_story_top_artists_title">Tus artistas favoritos</string>
-    <string name="wrapped_story_outro_title">Ese es tu
-Wrapped</string>
-    <string name="wrapped_story_outro_sub">Compártelo con tus amigos.</string>
     <string name="wrapped_close">Cerrar</string>
     <string name="wrapped_next">Tarjeta siguiente</string>
     <string name="wrapped_previous">Tarjeta anterior</string>

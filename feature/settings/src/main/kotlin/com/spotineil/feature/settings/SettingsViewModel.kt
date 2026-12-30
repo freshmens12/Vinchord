@@ -185,6 +185,7 @@ class SettingsViewModel @Inject constructor(
     fun setTextColor(color: com.spotineil.core.model.TextColor) = viewModelScope.launch { settings.setTextColor(color) }
     fun setDataSaver(enabled: Boolean) = viewModelScope.launch { settings.setDataSaver(enabled) }
     fun setReduceMotion(enabled: Boolean) = viewModelScope.launch { settings.setReduceMotion(enabled) }
+    fun setLaunchAnimation(enabled: Boolean) = viewModelScope.launch { settings.setLaunchAnimation(enabled) }
     fun setLanguage(language: AppLanguage) = viewModelScope.launch { settings.setLanguage(language) }
     fun setTransition(mode: TransitionMode) = viewModelScope.launch { settings.setTransition(mode) }
 

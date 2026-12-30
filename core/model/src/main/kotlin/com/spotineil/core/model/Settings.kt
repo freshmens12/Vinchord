@@ -452,6 +452,8 @@ data class UserSettings(
     val cleanupLastScanAt: Long = 0,
     /** Stops decorative movement (covers, skeletons, background video and the like). */
     val reduceMotion: Boolean = false,
+    /** Animate the launcher icon on a fresh start unless motion is reduced. */
+    val launchAnimation: Boolean = true,
     /** Maximum playback volume in percent (50..100, 100 = off). Settings → Playback → Volume cap. */
     val hearingCapPercent: Int = 100,
     /** Shows a reminder after an hour of loud listening. */

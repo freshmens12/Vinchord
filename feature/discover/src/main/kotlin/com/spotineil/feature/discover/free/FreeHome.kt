@@ -133,7 +133,7 @@ data class HomeRemote(
 data class FreeHomeUiState(
     val remote: HomeRemote = HomeRemote(),
     val recents: List<RecentItem> = emptyList(),
-    val likedCount: Int = 0,
+    val likedIds: Set<String> = emptySet(),
     val favoriteStations: List<RadioStation> = emptyList(),
     val followedPodcasts: List<Podcast> = emptyList(),
     val nowPlayingId: String? = null,
@@ -156,7 +156,7 @@ class FreeHomeViewModel @Inject constructor(
     private val podcasts: PodcastRepository,
     private val youTube: YouTubeRepository,
     recents: RecentsRepository,
-    liked: LikedMediaRepository,
+    private val liked: LikedMediaRepository,
     panel: com.spotineil.core.data.panel.PanelRepository,
     /** Where the floating widgets are, so the mic and the floating mini player share the screen. */
     val floatingWidgets: com.spotineil.core.data.repository.FloatingWidgetsState,
@@ -189,11 +189,11 @@ class FreeHomeViewModel @Inject constructor(
     val state: StateFlow<FreeHomeUiState> = combine(
         remote,
         tileRecents,
-        combine(liked.liked, radio.favorites, podcasts.followed) { l, s, p -> Triple(l.size, s, p) },
+        combine(liked.liked, radio.favorites, podcasts.followed) { l, s, p -> Triple(l.mapTo(mutableSetOf()) { it.mediaId }, s, p) },
         freePlayer.nowPlayingId,
         refreshing,
-    ) { r, rec, (likedCount, stations, followed), playing, isRefreshing ->
-        FreeHomeUiState(r, rec, likedCount, stations, followed, playing, isRefreshing)
+    ) { r, rec, (likedIds, stations, followed), playing, isRefreshing ->
+        FreeHomeUiState(r, rec, likedIds, stations, followed, playing, isRefreshing)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FreeHomeUiState())
 
     init {
@@ -263,6 +263,10 @@ class FreeHomeViewModel @Inject constructor(
     }
 
     fun playRecent(item: RecentItem.Song): Boolean = freePlayer.playMixed(listOf(item.media), 0)
+    fun setChartLiked(song: YouTubeVideo, selected: Boolean) {
+        viewModelScope.launch { liked.setLiked(song.toPlayable(), selected) }
+    }
+
     fun playYouTube(videos: List<YouTubeVideo>, index: Int) = freePlayer.playYouTube(videos, index)
     fun playStation(station: RadioStation) = freePlayer.playStation(station)
     fun playTracks(tracks: List<StreamTrack>, index: Int) = freePlayer.playTracks(tracks, index)
@@ -401,7 +405,7 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
                         nav.onSettings, Modifier.statusBarsPadding(), account?.name ?: account?.email, account?.pictureUrl,
                     ) { NotificationsBell(unread, nav.onNotifications) }
                     FilterPills(HomeFilter.entries, filter, { stringResource(it.label) }, { filter = it },
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
+                        modifier = Modifier.fillMaxWidth())
                 } else Row(Modifier.statusBarsPadding().padding(top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     // The profile button and the bell stay put; only the filter pills scroll. The
                     // microphone is a round button that floats on the screen (see FloatingVoiceButton).
@@ -423,7 +427,7 @@ fun FreeHomeRoute(nav: FreeNavigation, viewModel: FreeHomeViewModel = hiltViewMo
             if (vinchord && music) {
                 item(key = "records") {
                     val songs = r.youTube.orEmpty()
-                    RecordShelf(songs, state.likedCount, nav.onLikedSongs) { index ->
+                    RecordShelf(songs, state.likedIds, nav.onLikedSongs, viewModel::setChartLiked) { index ->
                         viewModel.playYouTube(songs, index)
                         nav.onYouTubePlayer()
                     }
@@ -504,7 +508,8 @@ private fun FloatingVoiceButton(
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
-        val button = 56.dp
+        val vinchord = LocalVinchord.current
+        val button = if (vinchord) 48.dp else 56.dp
         val margin = 16.dp
         val bottomInset = LocalBottomContentPadding.current
         val maxX = (maxWidth - button).coerceAtLeast(0.dp)
@@ -625,8 +630,8 @@ private fun FloatingVoiceButton(
         }
         Surface(
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            color = if (vinchord) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.primary,
+            contentColor = if (vinchord) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onPrimary,
             shadowElevation = micShadow,
             modifier = Modifier
                 .fillMaxSize()
