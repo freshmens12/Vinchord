@@ -9,6 +9,8 @@
 
 ## 1. What Vinchord is
 
+Vinchord 1.31.1 launch crash fix. On Android 12 and later the platform can supply a splash screen without an icon. Read the nullable platform icon directly. AndroidX core-splashscreen 1.0.1 asserts it is present. Dismiss the splash immediately when the icon is absent or unusable. Keep VinchordLaunchTest and check the regular slide-left animation, disabled animation and Reduce motion on an emulator.
+
 Vinchord 1.31.0 UI changes. On launcher starts the existing Android splash shrinks the vinyl V and slides it left to reveal the Manrope wordmark in 600 ms. Keep the pair centred and measure the visible mark using the masked icon width on Android 12+ or the inset foreground on Android 10–11. Settings → Appearance → Launch animation is on by default, persisted independently and included in backups. Reduce motion, the system animation switch, recreation and direct links skip the effect. Check both interface layouts, the independent launch switch and the Reduce motion override before handoff.
 
 Vinchord Home features a swipeable record sleeve with previous and next controls, a heart synced with Liked Songs, and a direct play button. Check the library fallback with no charts, the active filter underline and the draggable voice shortcut.
@@ -44,7 +46,7 @@ heartbeat's track fields are sent empty on purpose (`PanelSync.sendHeartbeat`); 
 | GitHub | [`freshmens12/Vinchord`](https://github.com/freshmens12/Vinchord) — public, GPL-3.0 |
 | Default branch | `main` |
 | Owner / sole contributor | `freshmens12 <204819485+freshmens12@users.noreply.github.com>` |
-| Last tagged version | **1.31.0** (versionCode 39) |
+| Last tagged version | **1.31.1** (versionCode 40) |
 | Package | `com.spotineil.app` (debug: `com.spotineil.app.debug`) |
 | Languages | English, Spanish (`es`), Filipino/Tagalog (`fil`), Portuguese (`pt`, machine draft) |
 
@@ -67,6 +69,7 @@ These are the owner's rules. Breaking one is worse than not finishing the task.
 | **Clean build leftovers after a build** | Disk space is tight. Once a build is finished and its APK handed off, run `./gradlew --stop`, then delete **generated output only**: every module's `build/`, the project `.gradle/` and `.kotlin/`, and in `%USERPROFILE%\.gradle\` the old Gradle-version caches (`caches\<old version>`), `caches\build-cache-1`, the `daemon\` logs, `jdks\*.zip*` leftovers, and wrapper dists that are not the current version. A clean tree is ~65 MB. The first build after a cleanup recompiles everything and is slower — expected. **Never** delete sources, `.git`, `local.properties`, the current-version cache (`caches\9.8*`, `modules-2`) or the current wrapper dist, and never touch the signing or mappings folders. The Vinchord panel repo (`Desktop\vinchord-web`) cleans the same way: `.next\` is generated output. |
 | **No ripping, no login bypass, no ad blocking** | No cookie or account login to YouTube/Spotify, no circumventing reCAPTCHA or TOTP, no ad blocking. This is a hard line the owner has drawn, independent of what is technically possible. |
 | **Test on the phone, trust the phone** | The emulator has known faults (see §8). If the owner reports a bug from their phone, the phone is right. |
+| **Always clean up after each Vinchord session** | After every build, test, preview or release, including failed attempts, save the requested deliverables and any needed diagnostics. Stop only the temporary emulators you started. Remove verified disposable outputs from the project and temporary folders created for the session, including isolated emulator copies and snapshots, test captures, logs and redundant APK copies. Check exact paths and ownership first. Never delete a folder solely based on its name. Preserve regular AVDs, shared dependencies, user data, backups, requested screenshots and delivered APKs. Leave uncertain or in-use files alone. Verify the intended changes and deliverables are intact, and report any significant leftovers. |
 | **Test every debug build on the emulator before hand-off** | No debug APK goes to the Desktop until it has been installed on `Spotineil_Lite`, launched, and walked through the screens the change touches, with logcat checked for crashes (`FATAL`, `AndroidRuntime`, `MWV`). Fix what the emulator finds, rebuild, and re-test before copying the APK over. Say plainly what the emulator cannot judge (sound, true video smoothness/sync, PiP, real rotation — §8); the phone is still the authority for those. Unit tests passing is not a substitute for opening the app. |
 
 ---
@@ -1226,7 +1229,7 @@ adb shell run-as com.spotineil.app.debug cp /data/local/tmp/whats_new.xml \
 5. `./gradlew lintDebug --continue` if you touched manifests, permissions or resources.
 6. **Stop and report** what you built, what the emulator showed, and what only the phone can
    still judge. **Wait for go.**
-7. Once the APK is handed off, clean the generated outputs (§2, "Clean build leftovers after a build") so the laptop keeps its space.
+7. Finish with the build and temporary file cleanup in §2, even if no APK was handed off.
 
 ### Before committing
 

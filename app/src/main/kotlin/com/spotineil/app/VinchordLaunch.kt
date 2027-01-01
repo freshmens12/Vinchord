@@ -9,14 +9,23 @@ import android.os.Build
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.LinearInterpolator
+import android.window.SplashScreenView
 import androidx.core.splashscreen.SplashScreenViewProvider
 import com.spotineil.core.designsystem.R as DesignR
 
 /** Use the existing splash as the first frame. The icon and word finish centred as a pair. */
 internal fun SplashScreenViewProvider.playVinchordExit() {
     val splash = view as? ViewGroup ?: return remove()
-    val mark = iconView
-    if (mark.width == 0 || splash.width == 0) return remove()
+    // The system may omit the icon. AndroidX 1.0.1 asserts it is non-null
+    // inside getIconView(), before a caller could check the result.
+    val mark = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        (splash as? SplashScreenView)?.iconView ?: return remove()
+    } else {
+        iconView // AndroidX creates the icon itself on Android 10 and 11.
+    }
+    if (mark.width <= 0 || mark.height <= 0 || splash.width <= 0 || splash.height <= 0 ||
+        !mark.isAttachedToWindow || !splash.isAttachedToWindow
+    ) return remove()
     val res = splash.resources
     val dp = res.displayMetrics.density
     val name = res.getString(DesignR.string.vinchord_brand)

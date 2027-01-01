@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.31.1] - 2027-01-01
+
+**Fixes a startup crash reported on Android 17.** Vinchord now skips the launch animation if Android provides no usable splash icon. The slide-left animation stays enabled on supported launches.
+
+If Vinchord closes before you can update, download **Vinchord.apk** and install it over your existing app. Keep the app installed to preserve your library and settings.
+
 ## [1.31.0] - 2026-12-30
 
 **Swipe through records on Home, play a track or save it to Liked Songs.** Open **Your Library → Vinchord Pressings** to explore your listening history and share your personal record.

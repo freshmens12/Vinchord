@@ -20,8 +20,8 @@ android {
     defaultConfig {
         applicationId = "com.spotineil.app"
         // Releases bump these; -PappVersionName / -PappVersionCode override them (used to test updates).
-        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 39
-        versionName = (findProperty("appVersionName") as String?) ?: "1.31.0"
+        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 40
+        versionName = (findProperty("appVersionName") as String?) ?: "1.31.1"
 
         buildConfigField("String", "SPOTIFY_CLIENT_ID", "\"${secret("SPOTIFY_CLIENT_ID") ?: ""}\"")
         buildConfigField("String", "SPOTIFY_REDIRECT_URI", "\"spotineil://callback\"")
@@ -132,6 +132,7 @@ dependencies {
     implementation(libs.appauth)
 
     testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
 
     // Device smoke tests (run on an emulator in CI before each release).
     androidTestImplementation(libs.androidx.test.runner)
